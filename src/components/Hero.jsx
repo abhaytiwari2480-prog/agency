@@ -102,15 +102,15 @@ export default function Hero({ onExploreJourneys }) {
                 </div>
 
                 {/* Mobile Compact Scene Thumbnails */}
-                <div className="mt-4 flex lg:hidden items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+                <div className="mt-4 flex lg:hidden items-center gap-2.5 overflow-x-auto py-1 px-0.5 no-scrollbar">
                   {HERO_SCENES.map((scene, idx) => (
                     <button
                       key={scene.id}
                       onClick={() => setActiveSceneIndex(idx)}
-                      className={`relative w-16 h-14 rounded-xl overflow-hidden shrink-0 border transition-all cursor-pointer ${
+                      className={`relative w-16 h-14 rounded-xl overflow-hidden shrink-0 transition-all cursor-pointer ${
                         activeSceneIndex === idx
-                          ? 'border-white ring-2 ring-white/75 scale-105'
-                          : 'border-white/30 opacity-80'
+                          ? 'scale-105 opacity-100 shadow-lg'
+                          : 'opacity-75 hover:opacity-95'
                       }`}
                     >
                       <img src={scene.image} alt={scene.tag} className="w-full h-full object-cover" />
@@ -130,10 +130,10 @@ export default function Hero({ onExploreJourneys }) {
                 <div
                   key={scene.id}
                   onClick={() => setActiveSceneIndex(idx)}
-                  className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl border ${
+                  className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl ${
                     activeSceneIndex === idx
-                      ? 'w-28 xl:w-32 h-52 xl:h-56 border-white scale-105 z-20 ring-2 ring-white/50'
-                      : 'w-22 xl:w-24 h-42 xl:h-46 border-white/25 opacity-85 hover:opacity-100 hover:scale-100 z-10'
+                      ? 'w-28 xl:w-32 h-52 xl:h-56 scale-105 z-20 opacity-100'
+                      : 'w-22 xl:w-24 h-42 xl:h-46 opacity-80 hover:opacity-100 hover:scale-100 z-10'
                   }`}
                 >
                   <img

@@ -1,9 +1,35 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, MessageSquarePlus, CheckCircle, ThumbsUp, Send, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, MessageSquarePlus, CheckCircle, Send, X } from 'lucide-react';
 import { TESTIMONIALS } from '../data/travelData';
-import { saveGuestReview } from '../lib/supabase';
+import { saveGuestReview, fetchApprovedReviews } from '../lib/supabase';
+
+function renderRatingStars(ratingValue) {
+  const num = Number(ratingValue) || 5;
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${num} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((slot) => {
+        if (num >= slot) {
+          return <Star key={slot} className="w-3.5 h-3.5 text-[#FBBC04] fill-[#FBBC04]" />;
+        }
+        if (num >= slot - 0.5) {
+          return (
+            <span key={slot} className="relative inline-block w-3.5 h-3.5">
+              <Star className="w-3.5 h-3.5 text-slate-300 fill-slate-200" />
+              <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+                <Star className="w-3.5 h-3.5 text-[#FBBC04] fill-[#FBBC04]" />
+              </span>
+            </span>
+          );
+        }
+        return <Star key={slot} className="w-3.5 h-3.5 text-slate-300 fill-slate-200" />;
+      })}
+      <span className="ml-1 text-[11px] font-semibold text-slate-700">{num.toFixed(1)}</span>
+    </div>
+  );
+}
 
 export default function Testimonials() {
+  const [reviews, setReviews] = useState(TESTIMONIALS);
   const [current, setCurrent] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
@@ -17,26 +43,52 @@ export default function Testimonials() {
   });
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    let mounted = true;
+    fetchApprovedReviews().then((approved) => {
+      if (!mounted || !approved.length) return;
+      const mapped = approved.map((r) => ({
+        id: `sb-${r.id}`,
+        name: r.name,
+        initials: (r.name || 'AT')
+          .split(' ')
+          .filter(Boolean)
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase(),
+        location: 'Verified Traveler',
+        trip: r.destination || 'Aura Trills Trip',
+        rating: Number(r.rating) || 5,
+        quote: r.comment
+      }));
+      setReviews([...mapped, ...TESTIMONIALS]);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || reviews.length === 0) return;
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
+      setCurrent((prev) => (prev + 1) % reviews.length);
     }, 6500);
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, reviews.length]);
 
   const prevSlide = () => {
     setIsAutoPlaying(false);
-    setCurrent((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    setCurrent((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
 
   const nextSlide = () => {
     setIsAutoPlaying(false);
-    setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
+    setCurrent((prev) => (prev + 1) % reviews.length);
   };
 
   // Show 3 compact Google-style cards on desktop, 1 on mobile
   const visibleReviews = [0, 1, 2].map(
-    (offset) => TESTIMONIALS[(current + offset) % TESTIMONIALS.length]
+    (offset) => reviews[(current + offset) % reviews.length]
   );
 
   const handleFeedbackSubmit = async (e) => {
@@ -128,11 +180,7 @@ export default function Testimonials() {
 
                 {/* Stars + Trip Tag */}
                 <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 text-[#FBBC04] fill-[#FBBC04]" />
-                    ))}
-                  </div>
+                  {renderRatingStars(review.rating)}
                   <span className="text-[11px] font-medium text-slate-500 truncate">
                     • {review.trip}
                   </span>
@@ -149,7 +197,7 @@ export default function Testimonials() {
 
         {/* Minimal Slide Dots */}
         <div className="flex items-center justify-center gap-1.5 mt-5">
-          {TESTIMONIALS.map((_, idx) => (
+          {reviews.map((_, idx) => (
             <button
               key={idx}
               onClick={() => {
@@ -181,9 +229,9 @@ export default function Testimonials() {
                 <div className="w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600">
                   <CheckCircle className="w-8 h-8" />
                 </div>
-                <h4 className="font-serif text-2xl font-bold text-[#121F2B]">Thank You for Your Feedback!</h4>
+                <h4 className="font-serif text-2xl font-bold text-[#121F2B]">Review Sent for Approval!</h4>
                 <p className="text-sm text-[#121F2B]/70">
-                  Your review has been submitted to the Aura Trills team. Thank you for traveling with us!
+                  Thank you! Your review has been sent to our team for verification and will appear on the website once approved.
                 </p>
               </div>
             ) : (

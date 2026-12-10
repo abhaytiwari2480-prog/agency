@@ -7619,7 +7619,7 @@ export const TESTIMONIALS = [
     initials: "NP",
     location: "Ahmedabad, Gujarat",
     trip: "Kedarnath & Haridwar Yatra",
-    rating: 5,
+    rating: 4.5,
     quote: "I traveled with my parents for Kedarnath and was honestly worried about the trek and stay near Sonprayag. Aura Trills planned the halts really well with clean rooms, hot water, and warm breakfast before our early morning climb. Whenever we had doubts on WhatsApp during the yatra, their team replied within minutes. My parents came back super happy."
   },
   {
@@ -7637,7 +7637,7 @@ export const TESTIMONIALS = [
     initials: "PN",
     location: "Bengaluru, Karnataka",
     trip: "Kerala — Munnar & Alleppey",
-    rating: 5,
+    rating: 4,
     quote: "Booked a 5-day Kerala trip with my cousins through Aura Trills. Loved that they didn't pack too many rushed spots into one day—we actually got time to sit by the Munnar tea gardens and enjoy a quiet houseboat evening in Alleppey. Cab driver politeness and hotel check-ins were handled smoothly without us following up once."
   },
   {
@@ -7646,7 +7646,7 @@ export const TESTIMONIALS = [
     initials: "SV",
     location: "Lucknow, Uttar Pradesh",
     trip: "Kuari Pass Winter Trek",
-    rating: 5,
+    rating: 4.5,
     quote: "Mera first Himalayan snow trek tha isliye thoda nervous tha ki gear aur camp kaisa hoga. Trek leader ne base camp se hi har step guide kiya, garam khana aur sleeping bags bhi bilkul clean mile. Summit morning pe jo snow mountains dikhe uske liye words kam pad jayenge. Aura Trills ki team ne return bus booking tak help ki."
   },
   {
@@ -7655,8 +7655,8 @@ export const TESTIMONIALS = [
     initials: "KD",
     location: "Nagpur, Maharashtra",
     trip: "Goa Friends Escape",
-    rating: 4,
-    quote: "College farewell trip ke liye Goa jana tha aur hum 9 log the, toh budget sabse bada concern tha. Aura Trills ne North Goa beach ke paas decent stay, scooty rentals aur water sports sab ek hi package me fit kar diya. Ek din room ka AC thoda slow laga toh unhone 1 ghante me room shift karwa diya—genuine support mila puri trip me."
+    rating: 3.5,
+    quote: "College farewell trip ke liye Goa jana tha aur hum 9 log the, toh budget sabse bada concern tha. Aura Trills ne North Goa beach ke paas stay aur scooty rentals achhe rate me arrange kar diye. Pehle din room ka AC slow tha aur check-in me thoda wait laga, par call karne par team ne 1 ghante me room shift karwa diya—overall helpful support raha."
   },
   {
     id: 7,
@@ -7664,7 +7664,7 @@ export const TESTIMONIALS = [
     initials: "HJ",
     location: "Jaipur, Rajasthan",
     trip: "Rishikesh & Devprayag Weekend",
-    rating: 5,
+    rating: 4,
     quote: "Picked the Rishikesh weekend trip last minute with office colleagues. River rafting slots, Ganga Aarti timing, and riverside camp with bonfire were sorted right before we arrived from Delhi. No hidden charges when we reached the campsite, which is rare these days. Will definitely plan Ladakh with them next season."
   }
 ];

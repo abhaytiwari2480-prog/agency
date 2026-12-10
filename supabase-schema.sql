@@ -54,16 +54,20 @@ create table if not exists public.brochure_leads (
   age integer
 );
 
--- 5. Guest Reviews & Feedback
+-- 5. Guest Reviews & Feedback (Moderation: pending until owner approves)
 create table if not exists public.guest_reviews (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   name text not null,
   email text,
-  rating integer not null default 5 check (rating between 1 and 5),
+  rating numeric(2,1) not null default 5 check (rating between 1 and 5),
   destination text,
-  comment text not null
+  comment text not null,
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected'))
 );
+
+alter table public.guest_reviews
+  add column if not exists status text not null default 'pending';
 
 -- 6. Newsletter Subscribers (The Private Dispatch)
 create table if not exists public.newsletter_subscribers (
@@ -100,6 +104,11 @@ create policy "Allow public insert brochure_leads"
 drop policy if exists "Allow public insert guest_reviews" on public.guest_reviews;
 create policy "Allow public insert guest_reviews"
   on public.guest_reviews for insert to anon, authenticated with check (true);
+
+drop policy if exists "Allow public read approved guest_reviews" on public.guest_reviews;
+create policy "Allow public read approved guest_reviews"
+  on public.guest_reviews for select to anon, authenticated
+  using (status = 'approved');
 
 drop policy if exists "Allow public insert newsletter_subscribers" on public.newsletter_subscribers;
 create policy "Allow public insert newsletter_subscribers"

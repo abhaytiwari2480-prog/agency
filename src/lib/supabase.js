@@ -208,15 +208,31 @@ export function saveGuestReview({ name, email, rating, destination, comment }) {
       comment
     },
     {
-      lead_type: 'Guest Review',
+      lead_type: 'Guest Review (Pending Approval)',
       name,
       phone: '',
       email: email || '',
       destination: destination || '',
       people_group: `${Number(rating) || 5}/5 Stars`,
-      details: comment
+      details: `[PENDING APPROVAL] ${comment}`
     }
   );
+}
+
+export async function fetchApprovedReviews() {
+  if (!supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from('guest_reviews')
+      .select('id, created_at, name, rating, destination, comment')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false });
+
+    if (error || !Array.isArray(data)) return [];
+    return data;
+  } catch {
+    return [];
+  }
 }
 
 export function saveNewsletterSubscriber({ email }) {
