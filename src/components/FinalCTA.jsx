@@ -1,0 +1,58 @@
+import React from 'react';
+import { ArrowRight, PhoneCall, Sparkles } from 'lucide-react';
+
+export default function FinalCTA({ onPlanJourney, onTalkToExpert }) {
+  return (
+    <section className="relative min-h-[58vh] sm:min-h-[70vh] flex items-center justify-center bg-[#F9FAFB] text-white overflow-hidden transition-colors duration-500">
+      {/* Crisp High-Res Mountain Vista Background */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/hero-alpine-trekker-back.jpg"
+          alt="Hiker overlooking snow-capped peaks and emerald valley"
+          className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.04]"
+        />
+        {/* Soft balanced coastal-slate scrim — preserves bright sky & valley while keeping text crisp */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/45 via-slate-900/50 to-slate-950/65"></div>
+      </div>
+
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-12 py-14 sm:py-20 text-center">
+        {/* Clean Coastal-Sky Frosted Pill */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/60 bg-white/90 backdrop-blur-md shadow-sm mb-5 sm:mb-7">
+          <Sparkles className="w-3.5 h-3.5 text-[#0369A1]" />
+          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0369A1]">
+            TIMELESS EXPEDITIONS AWAIT
+          </span>
+        </div>
+
+        {/* Clean Crisp Title Matching Website Typography */}
+        <h2 className="font-sans text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.5)] mb-4 sm:mb-5">
+          The World Is Waiting.
+        </h2>
+
+        {/* Supporting Text */}
+        <p className="text-sm sm:text-lg text-white/90 font-normal max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10 drop-shadow-xs">
+          Wherever you're dreaming of going, we'll help you get there with verified partners, seamless stays, and memories that endure forever.
+        </p>
+
+        {/* Action Buttons in Site Theme (Ocean Blue + Crisp White) */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <button
+            onClick={onPlanJourney}
+            className="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span>Plan My Journey</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+
+          <button
+            onClick={onTalkToExpert}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/95 hover:bg-white text-slate-900 border border-white/70 font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-full transition-all duration-300 shadow-md hover:-translate-y-0.5 cursor-pointer"
+          >
+            <PhoneCall className="w-4 h-4 text-[#0369A1]" />
+            <span>Talk to an Expert</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

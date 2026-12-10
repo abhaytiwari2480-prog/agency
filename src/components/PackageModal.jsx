@@ -1,0 +1,1091 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { savePackageBooking } from '../lib/supabase';
+import {
+  X,
+  Clock,
+  Star,
+  CheckCircle2,
+  XCircle,
+  ShieldCheck,
+  ArrowRight,
+  Download,
+  MapPin,
+  Calendar,
+  Users,
+  Phone,
+  ChevronDown,
+  ChevronUp,
+  AlertTriangle,
+  Compass,
+  Sparkles,
+  Check,
+  Utensils,
+  Hotel,
+  Bus,
+  MessageCircle,
+  Send,
+  Info,
+  HelpCircle,
+  Lightbulb
+} from 'lucide-react';
+import { AGENCY_NAME } from '../data/travelData';
+
+export default function PackageModal({ packageItem, onClose, onOpenPlanner, onDownloadPackage }) {
+  // Key state hooks
+  const [selectedCityId, setSelectedCityId] = useState('');
+  const [selectedSharingId, setSelectedSharingId] = useState('quad');
+  const [selectedGuests, setSelectedGuests] = useState(1);
+  const [pickupPoint, setPickupPoint] = useState('');
+  const [dropPoint, setDropPoint] = useState('');
+  const [isReadMore, setIsReadMore] = useState(false);
+  const [expandedDays, setExpandedDays] = useState({ 0: true, 1: true });
+  const [allExpanded, setAllExpanded] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [bookingName, setBookingName] = useState('');
+  const [bookingPhone, setBookingPhone] = useState('');
+  const [bookingEmail, setBookingEmail] = useState('');
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  // Close modal on Escape
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  // Comprehensive data preparation with intelligent fallbacks
+  const data = useMemo(() => {
+    if (!packageItem) return null;
+
+    // Departure hubs with city thumbnails and duration pills
+    const departureHubs = packageItem.departureHubs || [
+      {
+        id: 'delhi',
+        city: 'Delhi',
+        days: packageItem.duration || '8 Days / 7 Nights',
+        daysShort: '8 Days',
+        priceINR: packageItem.startingPriceINR,
+        originalPriceINR: packageItem.originalPriceINR || Math.round((packageItem.startingPriceINR * 1.15) / 100) * 100,
+        image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80',
+        pickup: 'Majnu Ka Tila / Kashmere Gate (08:30 PM)',
+        drop: 'Kashmere Gate ISBT (08:00 AM)'
+      },
+      {
+        id: 'chandigarh',
+        city: 'Chandigarh',
+        days: '7 Days / 6 Nights',
+        daysShort: '7 Days',
+        priceINR: Math.max(9999, packageItem.startingPriceINR - 1000),
+        originalPriceINR: Math.round((packageItem.startingPriceINR * 1.1) / 100) * 100,
+        image: 'https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80',
+        pickup: 'Tribune Chowk / Zirakpur (01:00 AM)',
+        drop: 'Tribune Chowk (06:00 AM)'
+      },
+      {
+        id: 'mumbai',
+        city: 'Mumbai',
+        days: '8 Days / 7 Nights',
+        daysShort: '8 Days',
+        priceINR: packageItem.startingPriceINR + 5000,
+        originalPriceINR: Math.round(((packageItem.startingPriceINR + 5000) * 1.15) / 100) * 100,
+        image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80',
+        pickup: 'CSMT / Airport connection to Delhi Hub',
+        drop: 'Mumbai'
+      },
+      {
+        id: 'bangalore',
+        city: 'Bangalore',
+        days: '8 Days / 7 Nights',
+        daysShort: '8 Days',
+        priceINR: packageItem.startingPriceINR + 6000,
+        originalPriceINR: Math.round(((packageItem.startingPriceINR + 6000) * 1.15) / 100) * 100,
+        image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80',
+        pickup: 'Kempegowda Airport to Delhi Hub',
+        drop: 'Bangalore'
+      }
+    ];
+
+    // Sharing pricing tiers matching Image 1
+    const sharingOptions = packageItem.sharingOptions || [
+      { id: 'quad', type: 'Quad Sharing', subtitle: '4 Persons / Room', priceDiffINR: 0, tag: 'Most Popular' },
+      { id: 'triple', type: 'Triple Sharing', subtitle: '3 Persons / Room', priceDiffINR: 1000, tag: 'Recommended' },
+      { id: 'double', type: 'Double Sharing', subtitle: '2 Persons (Couple / Duo)', priceDiffINR: 2000, tag: 'Private Room' }
+    ];
+
+    // Batch months
+    const batchMonths = packageItem.batchMonths || [
+      {
+        month: 'OCTOBER',
+        batches: [
+          { date: '31-Oct To 07-Nov', status: 'Available (4 spots left)', urgent: true },
+          { date: '12 Oct - 19 Oct', status: 'Available', urgent: false },
+          { date: '19 Oct - 26 Oct', status: 'Filling Fast', urgent: true }
+        ]
+      },
+      {
+        month: 'NOVEMBER',
+        batches: [
+          { date: '07-Nov To 14-Nov', status: 'Available (6 spots left)', urgent: false },
+          { date: '14-Nov To 21-Nov', status: 'Filling Fast', urgent: true },
+          { date: '21-Nov To 28-Nov', status: 'Available', urgent: false }
+        ]
+      },
+      {
+        month: 'DECEMBER',
+        batches: [
+          { date: '05-Dec To 12-Dec', status: 'Winter White (Available)', urgent: false },
+          { date: '21-Dec To 28-Dec', status: 'Christmas Special (Filling Fast)', urgent: true },
+          { date: '28-Dec To 04-Jan', status: 'New Year Special (Almost Full)', urgent: true }
+        ]
+      }
+    ];
+
+    // Route breadcrumb
+    const route = packageItem.route || [
+      'Delhi',
+      'Shimla',
+      packageItem.destination,
+      'Alpine Sanctuary',
+      'Delhi'
+    ];
+
+    // Exclusions
+    const exclusions = packageItem.exclusions || [
+      '5% GST applicable on final invoice checkout',
+      'Lunches and personal café / restaurant orders during road transit',
+      'Monument entrance donations, camera passes, or heritage activity tickets',
+      'Room heater charges at high-altitude hotels/homestays (payable directly if requested)',
+      'Any extra transport costs or 4x4 charges incurred due to severe weather, snowfall, or road blockages',
+      'Emergency medical evacuations, hospital expenses, or personal travel insurance',
+      'Tips to chauffeurs, porters, or local guides and personal shopping expenses'
+    ];
+
+    // Cancellation policy
+    const cancellationPolicy = packageItem.cancellationPolicy || [
+      { timing: 'More than 30 Days before departure', refund: '90% Refund', note: 'Or 100% Aura Trills Expedition Voucher valid for 12 months' },
+      { timing: '21 to 30 Days before departure', refund: '75% Refund', note: 'Direct refund to source payment method within 5-7 working days' },
+      { timing: '11 to 20 Days before departure', refund: '50% Refund', note: 'Standard processing deduction applies' },
+      { timing: '0 to 10 Days before departure', refund: 'Non-refundable', note: 'Due to advance fleet and high-camp blocking' }
+    ];
+
+    // Important notes
+    const importantNotes = packageItem.importantNotes || [
+      'Altitude & Acclimatization: High-altitude regions require proper hydration, gradual acclimatization, and warm layered clothing.',
+      'Weather & Mountain Passes: High mountain passes are subject to safety clearances by the Border Roads Organisation (BRO). Route adjustments may be made for guest safety.',
+      'Mobile Connectivity: BSNL and Jio postpaid SIM cards work best in mountain sectors; remote valleys may experience intermittent signal.',
+      'Identity Proof: Valid Government Photo ID (Aadhaar / Voter ID / Passport) is strictly mandatory for Inner Line permit verification.'
+    ];
+
+    return {
+      packageTotalINR: packageItem.packageTotalINR,
+      originalPackageTotalINR: packageItem.originalPackageTotalINR,
+      departureHubs,
+      sharingOptions,
+      batchMonths,
+      route,
+      exclusions,
+      cancellationPolicy,
+      importantNotes
+    };
+  }, [packageItem]);
+
+  // Initialize selectedCity & sharing options once data is loaded
+  useEffect(() => {
+    if (data && data.departureHubs && data.departureHubs.length > 0) {
+      setSelectedCityId(data.departureHubs[0].id);
+      setPickupPoint(data.departureHubs[0].pickup);
+      setDropPoint(data.departureHubs[0].drop);
+    }
+    if (data && data.sharingOptions && data.sharingOptions.length > 0) {
+      setSelectedSharingId(data.sharingOptions[0].id);
+    }
+  }, [packageItem, data]);
+
+  if (!packageItem || !data) return null;
+
+  // Active City
+  const activeCity = data.departureHubs.find((h) => h.id === selectedCityId) || data.departureHubs[0];
+
+  // Active Sharing Tier
+  const activeSharing = data.sharingOptions.find((s) => s.id === selectedSharingId) || data.sharingOptions[0];
+
+  // Price calculations
+  const perPersonPrice = activeSharing?.priceExactINR || ((activeCity.priceINR || packageItem.startingPriceINR) + (activeSharing?.priceDiffINR || 0));
+  const perPersonOriginalPrice = Math.round(perPersonPrice * 1.18 / 100) * 100;
+  const totalPrice = perPersonPrice * selectedGuests;
+
+  // Toggle individual day
+  const toggleDay = (idx) => {
+    setExpandedDays((prev) => ({
+      ...prev,
+      [idx]: !prev[idx]
+    }));
+  };
+
+  // Toggle all days
+  const handleToggleAllDays = () => {
+    const itin = packageItem.itinerary || packageItem.itineraryDays || [];
+    if (allExpanded) {
+      setExpandedDays({});
+      setAllExpanded(false);
+    } else {
+      const all = {};
+      itin.forEach((_, idx) => {
+        all[idx] = true;
+      });
+      setExpandedDays(all);
+      setAllExpanded(true);
+    }
+  };
+
+  // Handle Hub selection
+  const handleSelectCity = (hub) => {
+    setSelectedCityId(hub.id);
+    setPickupPoint(hub.pickup);
+    setDropPoint(hub.drop);
+  };
+
+  // Handle WhatsApp direct booking
+  const handleWhatsAppInquiry = () => {
+    const text = encodeURIComponent(
+      `Hello Aura Trills Concierge, I would like to reserve the *${packageItem.name}* expedition.\n\n` +
+      `• *Departure Location*: ${activeCity.city} (${activeCity.daysShort || activeCity.days})\n` +
+      `• *Sharing Tier*: ${activeSharing.type}\n` +
+      `• *Guests*: ${selectedGuests} Guest(s)\n` +
+      `• *Estimated Investment*: ₹${totalPrice.toLocaleString('en-IN')}\n` +
+      `• *Pickup Point*: ${pickupPoint}\n` +
+      `• *Dropping Point*: ${dropPoint}\n\n` +
+      `Please confirm slot availability and next steps.`
+    );
+    window.open(`https://wa.me/918446345207?text=${text}`, '_blank');
+  };
+
+  // Handle booking form submission
+  const handleBookingSubmit = async (e) => {
+    e.preventDefault();
+    await savePackageBooking({
+      packageId: packageItem.id,
+      packageName: packageItem.name,
+      destination: packageItem.destination,
+      departureCity: activeCity?.city,
+      sharingTier: activeSharing?.type,
+      guests: selectedGuests,
+      pickupPoint,
+      dropPoint,
+      estimatedTotalInr: totalPrice,
+      bookingName: bookingName.trim(),
+      bookingPhone: bookingPhone.trim(),
+      bookingEmail: bookingEmail.trim()
+    });
+    setBookingSubmitted(true);
+    setTimeout(() => {
+      handleWhatsAppInquiry();
+    }, 1200);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-8 pt-6 sm:pt-10 pb-16 animate-fade-in">
+      <div className="relative w-full max-w-7xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 my-2">
+        {/* Prominent High-Visibility Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-40 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105"
+          aria-label="Close modal"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="p-5 sm:p-8 md:p-10 space-y-6">
+
+          {/* =======================================================================
+              TOP HEADER (Matching Image 1: Pin + Destination in red/orange, Title)
+              ======================================================================= */}
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#E11D48] mb-1.5">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[#E11D48]" />
+                <span>{packageItem.destination}</span>
+              </span>
+              {packageItem.difficulty && (
+                <>
+                  <span className="text-slate-300 font-normal">•</span>
+                  <span className="text-slate-600 font-semibold normal-case tracking-normal">Difficulty: {packageItem.difficulty}</span>
+                </>
+              )}
+              {packageItem.groupSize && (
+                <>
+                  <span className="text-slate-300 font-normal">•</span>
+                  <span className="text-slate-600 font-semibold normal-case tracking-normal">Group Size: {packageItem.groupSize}</span>
+                </>
+              )}
+            </div>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 leading-tight">
+              {packageItem.name}
+            </h1>
+          </div>
+
+          {/* =======================================================================
+              2-COLUMN GRID (Matching Image 1: LEFT = Itinerary & Content, RIGHT = Billing Card)
+              ======================================================================= */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            {/* ---------------------------------------------------------------------
+                LEFT COLUMN: Image, Trip Overview, Join Us From, Day-wise Itinerary,
+                Inclusions, Exclusions, Cancellation Policy, Important Notes
+                --------------------------------------------------------------------- */}
+            <div className="lg:col-span-7 xl:col-span-8 space-y-7">
+
+              {/* 1. Large Showcase Photo (Matching Image 1: Buddha / Snow peak photo) */}
+              <div className="relative rounded-2xl overflow-hidden shadow-lg h-72 sm:h-96 md:h-[440px] bg-slate-950">
+                <img
+                  src={packageItem.image}
+                  alt={packageItem.name}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+
+                {/* Bottom Route Pill */}
+                {packageItem.route && (
+                  <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap items-center gap-1 text-[11px] sm:text-xs text-white bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 font-medium">
+                    <Compass className="w-3.5 h-3.5 text-sky-400 shrink-0 mr-1" />
+                    {packageItem.route.map((stop, idx) => (
+                      <React.Fragment key={idx}>
+                        <span>{stop}</span>
+                        {idx < packageItem.route.length - 1 && (
+                          <span className="text-sky-400 font-bold">&gt;</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Trip Overview Card (Matching Image 2) */}
+              <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm">
+                <h3 className="font-serif text-2xl font-bold text-slate-900 mb-3">
+                  Trip Overview
+                </h3>
+                <p className="text-slate-700 text-sm sm:text-base font-normal leading-relaxed">
+                  {packageItem.shortDescription}
+                </p>
+                {isReadMore && (
+                  <p className="mt-3 text-slate-700 text-sm sm:text-base font-normal leading-relaxed animate-fade-in">
+                    {packageItem.overviewExpanded ||
+                      `A winter journey to Spiti Valley, also known as Cold Desert, uncovers a pure Wonderland nestled in the heart of the Himalayas. Snow blankets the rugged terrain, transforming the landscape into a tranquil expanse of white. Despite the biting cold, this season provides dauntless travelers a chance to experience Spiti in its most raw and authentic form, away from the summer crowds.`}
+                  </p>
+                )}
+                <button
+                  onClick={() => setIsReadMore(!isReadMore)}
+                  className="mt-3 text-xs uppercase tracking-[0.16em] font-bold text-[#E11D48] hover:text-[#BE123C] transition-colors inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>{isReadMore ? '– Read Less' : '+ Read More'}</span>
+                </button>
+              </div>
+
+              {/* Day-wise Itinerary Accordions (Matching Image 3) */}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif text-2xl font-bold text-slate-900">
+                    Day-wise itinerary
+                  </h3>
+                  <button
+                    onClick={handleToggleAllDays}
+                    className="text-xs font-bold text-[#E11D48] hover:text-[#BE123C] transition-colors cursor-pointer"
+                  >
+                    {allExpanded ? 'Collapse All' : 'View All'}
+                  </button>
+                </div>
+
+                <div className="space-y-3.5">
+                  {(packageItem.itinerary || packageItem.itineraryDays || []).map((item, idx) => {
+                    const isOpen = !!expandedDays[idx];
+                    const dayNum = String(idx + 1).padStart(2, '0');
+
+                    return (
+                      <div
+                        key={idx}
+                        className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                          isOpen
+                            ? 'bg-white border-[#E11D48]/60 shadow-md ring-1 ring-[#E11D48]/20'
+                            : 'bg-white border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        {/* Day Card Header (Image 3) */}
+                        <div
+                          onClick={() => toggleDay(idx)}
+                          className="p-4 sm:p-5 flex items-center justify-between cursor-pointer select-none"
+                        >
+                          <div className="flex items-center gap-3.5 sm:gap-4">
+                            {/* Distinctive modern numbered badge (DAY + 01) */}
+                            <div className="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-md shrink-0 border border-blue-400/30">
+                              <span className="text-[8.5px] uppercase tracking-widest font-extrabold leading-none text-sky-200">DAY</span>
+                              <span className="font-serif text-lg font-black leading-none mt-1">{dayNum}</span>
+                            </div>
+                            <h4 className="font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                              {item.title}
+                            </h4>
+                          </div>
+
+                          <div className="text-orange-500 shrink-0 ml-2">
+                            {isOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                          </div>
+                        </div>
+
+                        {/* Expanded Day Details (Image 3: Bullet points + Meals & Stay pills) */}
+                        {isOpen && (
+                          <div className="px-5 pb-5 pt-1 border-t border-slate-100 text-slate-700 text-xs sm:text-sm font-normal leading-relaxed animate-fade-in space-y-4">
+                            {/* Description with Clean Bullets */}
+                            <div className="space-y-2 pt-2">
+                              {item.description.split('. ').map((sentence, sIdx) => {
+                                const clean = sentence.trim();
+                                if (!clean) return null;
+                                return (
+                                  <div key={sIdx} className="flex items-start gap-2.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-slate-700 shrink-0 mt-2"></span>
+                                    <span>{clean.endsWith('.') ? clean : `${clean}.`}</span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Bottom Activity Metadata Pills (Image 3) */}
+                            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                              <span className="inline-flex items-center gap-1.5 text-xs bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-xl font-medium">
+                                <Utensils className="w-3.5 h-3.5 text-slate-600" />
+                                <span>Meals: {item.meals || 'Dinner'}</span>
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 text-xs bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-xl font-medium">
+                                <Hotel className="w-3.5 h-3.5 text-slate-600" />
+                                <span>Stay: {item.stay || 'Hotel / Camp'}</span>
+                              </span>
+                              {item.transit && (
+                                <span className="inline-flex items-center gap-1.5 text-xs bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-xl font-medium">
+                                  <Bus className="w-3.5 h-3.5 text-slate-600" />
+                                  <span>{item.transit}</span>
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 5. Inclusions Box (Soft emerald) */}
+              <div className="bg-emerald-50/70 border border-emerald-200/90 rounded-2xl p-6 sm:p-7 shadow-sm">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-emerald-950">
+                      Inclusions
+                    </h3>
+                    <p className="text-xs text-emerald-800 font-medium">Covered in your expedition package</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  {packageItem.inclusions.map((inc, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                      <span>{inc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 6. Exclusions Box (Soft rose) */}
+              <div className="bg-rose-50/70 border border-rose-200/90 rounded-2xl p-6 sm:p-7 shadow-sm">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-sm">
+                    <XCircle className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-rose-950">
+                      Exclusions
+                    </h3>
+                    <p className="text-xs text-rose-800 font-medium">Not covered in your expedition package</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  {data.exclusions.map((exc, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+                      <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                      <span>{exc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 7. Cancellation Policy Box (Light Blue Card - No Dark Blue) */}
+              <div className="bg-[#F0F7FF] border border-sky-200 rounded-2xl p-6 sm:p-7 shadow-sm text-slate-900">
+                <div className="flex items-center gap-2.5 mb-5">
+                  <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 border border-blue-300 flex items-center justify-center">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                      Cancellation Policy
+                    </h3>
+                    <p className="text-xs text-slate-500 font-medium">Clear and transparent refund rules</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  {data.cancellationPolicy.map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white border border-sky-200/80 gap-2 shadow-xs"
+                    >
+                      <div>
+                        <div className="text-sm font-bold text-slate-900">{item.timing}</div>
+                        <div className="text-xs text-slate-500">{item.note}</div>
+                      </div>
+                      <span className="text-xs uppercase tracking-wider font-extrabold px-3 py-1 rounded-full bg-sky-100 text-blue-800 border border-sky-300 shrink-0 text-center">
+                        {item.refund}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 8. Important Notes Box (Soft amber) */}
+              <div className="bg-amber-50/85 border border-amber-200/90 rounded-2xl p-6 sm:p-7 shadow-sm text-slate-800">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                    <AlertTriangle className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950">
+                      Important Expedition Notes
+                    </h3>
+                    <p className="text-xs text-amber-800 font-medium">Please review before reserving your spot</p>
+                  </div>
+                </div>
+
+                <ul className="space-y-2.5 pt-1 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                  {data.importantNotes.map((note, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0 mt-2"></span>
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 9. Adventure Activities During Trip */}
+              {packageItem.adventureActivities && packageItem.adventureActivities.length > 0 && (
+                <div className="bg-sky-50/70 border border-sky-200/90 rounded-2xl p-6 sm:p-7 shadow-sm">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-sm">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-sky-950">
+                        Adventure Activities During the Trip
+                      </h3>
+                      <p className="text-xs text-sky-800 font-medium">Exciting watersports, nightlife, and tropical adventures</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                    {packageItem.adventureActivities.map((act, i) => (
+                      <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-sky-950 leading-relaxed bg-white/80 p-2.5 rounded-xl border border-sky-100 shadow-2xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0 mt-2"></span>
+                        <span>{act}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 10. Travel Tips & Guidelines */}
+              {packageItem.travelTips && packageItem.travelTips.length > 0 && (
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center shadow-sm">
+                      <Lightbulb className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                        Travel Tips for {packageItem.cleanPlaceName || packageItem.destination}
+                      </h3>
+                      <p className="text-xs text-slate-500 font-medium">Essential travel guidelines for a smooth holiday</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-1">
+                    {packageItem.travelTips.map((tip, i) => (
+                      <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                        <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {i + 1}
+                        </span>
+                        <span>{tip}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 11. Frequently Asked Questions */}
+              {packageItem.faqs && packageItem.faqs.length > 0 && (
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+                  <div className="flex items-center gap-2.5 mb-5">
+                    <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center">
+                      <HelpCircle className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                        Frequently Asked Questions
+                      </h3>
+                      <p className="text-xs text-slate-500 font-medium">Clear answers for your upcoming holiday</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {packageItem.faqs.map((faq, idx) => {
+                      const isFaqOpen = openFaq === idx;
+                      return (
+                        <div
+                          key={idx}
+                          className={`rounded-xl border transition-all duration-200 overflow-hidden ${
+                            isFaqOpen
+                              ? 'bg-slate-50 border-sky-300 ring-1 ring-sky-200'
+                              : 'bg-white border-slate-200 hover:border-slate-300'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setOpenFaq(isFaqOpen ? null : idx)}
+                            className="w-full p-4 text-left flex items-center justify-between gap-3 cursor-pointer select-none"
+                          >
+                            <span className="font-bold text-xs sm:text-sm text-slate-900">
+                              {faq.question}
+                            </span>
+                            <span className="text-slate-400 shrink-0">
+                              {isFaqOpen ? <ChevronUp className="w-4 h-4 text-sky-600" /> : <ChevronDown className="w-4 h-4" />}
+                            </span>
+                          </button>
+                          {isFaqOpen && (
+                            <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in">
+                              {faq.answer}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+            </div>
+
+            {/* ---------------------------------------------------------------------
+                RIGHT COLUMN: STICKY BILLING CARD (Matching Image 1 & Image 4 & 5)
+                --------------------------------------------------------------------- */}
+            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-4">
+              {data.packageTotalINR ? (
+                /* Customized Package Total Card (Matching Goa Reference Image) */
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-7 space-y-6">
+                  <p className="text-sm font-semibold text-emerald-700 leading-relaxed">
+                    Customize this trip — choose your package and group size, then send an enquiry.
+                  </p>
+
+                  <div className="border-t border-slate-200/80 pt-6">
+                    <div className="flex items-start justify-between">
+                      <span className="text-base font-semibold text-slate-700 pt-1">Starting from</span>
+                      <div className="text-right">
+                        <div className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
+                          ₹ {data.packageTotalINR.toLocaleString('en-IN')}
+                        </div>
+                        <div className="text-sm text-slate-400 line-through font-medium">
+                          ₹ {(data.originalPackageTotalINR || 23000).toLocaleString('en-IN')}
+                        </div>
+                        <div className="text-xs font-bold text-slate-700 mt-1">Package Total</div>
+                        <div className="text-[11px] text-slate-400 font-medium">+ taxes</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setIsBookingModalOpen(true)}
+                    className="w-full py-4 bg-[#FF5C39] hover:bg-[#E04F2E] text-white font-bold text-base rounded-xl transition-all shadow-md shadow-orange-500/20 active:scale-[0.98] cursor-pointer"
+                  >
+                    Enquire Now
+                  </button>
+
+                  <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                    <button
+                      onClick={handleWhatsAppInquiry}
+                      className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span className="whitespace-nowrap">TALK TO AN EXPERT (+91-8446345207)</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        if (onDownloadPackage) onDownloadPackage(packageItem);
+                      }}
+                      className="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-blue-500 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 font-medium text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>DOWNLOAD ITINERARY (PDF)</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+
+                {/* Dark Navy Card Header (Matching user uploaded image) */}
+                <div className="bg-[#10192A] text-white p-5 sm:p-6 text-center rounded-t-2xl shadow-inner">
+                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">
+                    Starting From
+                  </div>
+                  <div className="flex items-center justify-center gap-3">
+                    <span className="font-serif text-3xl sm:text-4xl font-black text-white tracking-tight">
+                      ₹{perPersonPrice.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div className="text-[10px] uppercase tracking-widest text-slate-400 mt-1 font-semibold">
+                    PER PERSON
+                  </div>
+                </div>
+
+                {/* Billing Card Body (Matching Image 1 & 4) */}
+                <div className="p-5 sm:p-6 space-y-5">
+
+                  {/* Pricing Header with (i) Info Icon */}
+                  <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                    <h4 className="font-bold text-sm text-slate-900">Pricing</h4>
+                    <Info className="w-4 h-4 text-orange-500 cursor-pointer" />
+                  </div>
+
+                  {/* Sharing Pricing Tiers Rows (Matching Image 1) */}
+                  <div className="space-y-2">
+                    {data.sharingOptions.map((tier) => {
+                      const isSelected = tier.id === selectedSharingId;
+                      const tierPrice = tier.priceExactINR || (activeCity.priceINR + tier.priceDiffINR);
+                      const originalTierPrice = Math.round(tierPrice * 1.18 / 100) * 100;
+
+                      return (
+                        <div
+                          key={tier.id}
+                          onClick={() => setSelectedSharingId(tier.id)}
+                          className={`p-3 rounded-xl border transition-all duration-200 cursor-pointer flex items-center justify-between ${
+                            isSelected
+                              ? 'bg-blue-50/80 border-blue-600 shadow-sm'
+                              : 'bg-white border-slate-200 hover:border-slate-300'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${
+                              isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300'
+                            }`}>
+                              {isSelected && <span className="w-1.5 h-1.5 bg-white rounded-full"></span>}
+                            </span>
+                            <span className="text-xs font-bold text-slate-800">{tier.type}</span>
+                          </div>
+
+                          <div className="flex items-baseline gap-1.5 text-xs">
+                            <span className="font-bold text-[#FF5C39]">
+                              ₹{tierPrice.toLocaleString('en-IN')}/-
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Guests Counter & Total Calculation (Starting Point & Dropping Point removed as requested in Image 4) */}
+                  <div className="pt-2 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-xs font-bold text-slate-800">
+                      Guests:
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => setSelectedGuests(Math.max(1, selectedGuests - 1))}
+                        className="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer"
+                      >
+                        −
+                      </button>
+                      <span className="font-bold text-sm text-slate-900 w-4 text-center">
+                        {selectedGuests}
+                      </span>
+                      <button
+                        onClick={() => setSelectedGuests(selectedGuests + 1)}
+                        className="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <span className="text-slate-500 font-medium">Estimated Total:</span>
+                    <span className="font-serif text-xl font-bold text-slate-900">
+                      ₹{totalPrice.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="space-y-3 pt-2">
+                    <button
+                      onClick={() => setIsBookingModalOpen(true)}
+                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all duration-300 shadow-xl hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <span>Book Now</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    {/* STARTING POINT & DROPPING POINT (Matching user reference image) */}
+                    <div className="space-y-2.5 pt-1">
+                      <div>
+                        <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
+                          STARTING POINT <span className="text-rose-500">*</span>
+                        </label>
+                        <div className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 flex items-center justify-between">
+                          <span>{activeCity.city || packageItem.startingCity || 'Phuket'}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
+                          DROPPING POINT <span className="text-rose-500">*</span>
+                        </label>
+                        <div className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 flex items-center justify-between">
+                          <span>{packageItem.droppingCity || activeCity.city || packageItem.startingCity || 'Phuket'}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Talk to an Expert: Single line without wrapping */}
+                    <button
+                      onClick={handleWhatsAppInquiry}
+                      className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span className="whitespace-nowrap">TALK TO AN EXPERT (+91-8446345207)</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        if (onDownloadPackage) onDownloadPackage(packageItem);
+                      }}
+                      className="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-blue-500 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 font-semibold text-xs uppercase tracking-[0.14em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download Trip PDF</span>
+                    </button>
+                  </div>
+
+                  <div className="pt-2 text-center text-xs text-slate-500">
+                    <span>Can't find your dates? </span>
+                    <button
+                      onClick={() => {
+                        onClose();
+                        onOpenPlanner(packageItem.name);
+                      }}
+                      className="font-bold text-blue-600 hover:underline cursor-pointer"
+                    >
+                      Customize your trip →
+                    </button>
+                  </div>
+
+                  <div className="text-[10px] text-slate-400 text-center leading-relaxed">
+                    🔒 100% Verified Stays • 24/7 Road Captain Support
+                  </div>
+
+                </div>
+              </div>
+              )}
+            </div>
+
+          </div>
+
+          {/* Bottom Back Button */}
+          <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
+            <button
+              onClick={onClose}
+              className="text-xs uppercase tracking-[0.18em] font-bold text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2"
+            >
+              <span>← Back to Journeys Collection</span>
+            </button>
+            <div className="text-xs text-slate-400">
+              {AGENCY_NAME} Haute Expeditions
+            </div>
+          </div>
+
+          {/* MOBILE STICKY BOTTOM BAR (Visible only on mobile/phone screens) */}
+          <div className="lg:hidden sticky bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 -mx-5 -mb-5 sm:-mx-8 sm:-mb-8 md:-mx-10 md:-mb-10">
+            <div>
+              <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block leading-none">Starting from</span>
+              <div className="font-serif text-2xl font-black text-slate-900 leading-tight">
+                ₹{perPersonPrice.toLocaleString('en-IN')}
+              </div>
+              <span className="text-[10px] text-slate-500 font-medium">per person</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleWhatsAppInquiry}
+                className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center transition-all shadow-sm cursor-pointer"
+                title="Chat on WhatsApp"
+              >
+                <MessageCircle className="w-5 h-5 text-emerald-600" />
+              </button>
+
+              <button
+                onClick={() => setIsBookingModalOpen(true)}
+                className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Book Now</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* =========================================================================
+          INSTANT BOOKING CONFIRMATION MODAL
+          ========================================================================= */}
+      {isBookingModalOpen && (
+        <div className="fixed inset-0 z-60 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative">
+            <button
+              onClick={() => {
+                setIsBookingModalOpen(false);
+                setBookingSubmitted(false);
+              }}
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {!bookingSubmitted ? (
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-widest mb-1.5">
+                  <Sparkles className="w-4 h-4 text-blue-600" />
+                  <span>RESERVE EXPEDITION SEAT</span>
+                </div>
+                <h3 className="font-serif text-2xl font-bold text-slate-900 mb-2">
+                  Confirm Your Journey Reservation
+                </h3>
+                <p className="text-xs text-slate-600 mb-4">
+                  Provide your traveler details. Our reservation desk will immediately reserve your seats and connect via WhatsApp.
+                </p>
+
+                {/* Booking Summary Box */}
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 mb-5">
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Expedition:</span>
+                    <span className="font-bold text-slate-900 text-right">{packageItem.name}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Departure Location:</span>
+                    <span className="font-bold text-slate-900">{activeCity.city} ({activeCity.daysShort || activeCity.days})</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Sharing Tier:</span>
+                    <span className="font-bold text-slate-900">{activeSharing.type}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Guests:</span>
+                    <span className="font-bold text-slate-900">{selectedGuests} Person(s)</span>
+                  </div>
+                  <div className="pt-2 border-t border-slate-200 flex justify-between text-sm">
+                    <span className="font-bold text-slate-700">Estimated Total:</span>
+                    <span className="font-serif font-black text-blue-700">₹{totalPrice.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+
+                {/* Traveler Contact Form */}
+                <form onSubmit={handleBookingSubmit} className="space-y-3.5">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                      Lead Traveler Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={bookingName}
+                      onChange={(e) => setBookingName(e.target.value)}
+                      placeholder="e.g. Abhay Sharma"
+                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                      WhatsApp Mobile Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={bookingPhone}
+                      onChange={(e) => setBookingPhone(e.target.value)}
+                      placeholder="+91 84463 45207"
+                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                      Email Address (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      value={bookingEmail}
+                      onChange={(e) => setBookingEmail(e.target.value)}
+                      placeholder="traveler@example.com"
+                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2 mt-4"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Confirm & Reserve on WhatsApp</span>
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="text-center py-6 space-y-4 animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h3 className="font-serif text-2xl font-bold text-slate-900">
+                  Seat Reservation Initiated!
+                </h3>
+                <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
+                  Thank you, <strong>{bookingName}</strong>. Your reservation request for <strong>{packageItem.name}</strong> has been logged. Our concierge is opening WhatsApp (+91-8446345207) to finalize your booking vouchers.
+                </p>
+                <div className="pt-2">
+                  <button
+                    onClick={handleWhatsAppInquiry}
+                    className="py-3 px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-md"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-white" />
+                    <span>Open WhatsApp Concierge</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
