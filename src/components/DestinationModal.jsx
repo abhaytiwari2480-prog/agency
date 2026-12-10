@@ -190,7 +190,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
                 )}
                 <div className={`${destination.image ? 'sm:col-span-7' : ''} p-6 sm:p-8 text-left space-y-3`}>
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">
-                    Packages Updating Soon • Student &amp; Group Custom Trips
+                    Packages Updating Soon • Family, Group &amp; Student Trips
                   </span>
                   <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A]">
                     {destination.name} Custom Trips & Fixed Batches
@@ -200,7 +200,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
                   </p>
                   <div className="pt-2 flex flex-wrap gap-2.5">
                     <a
-                      href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Trills, I want to enquire about ${destination.name} packages and student discount rates.`)}`}
+                      href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Trills! I want to enquire about ${destination.name} packages for family, group, or student travel.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"

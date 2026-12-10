@@ -54,21 +54,21 @@ export default function Footer({ onNavigate, onTalkToExpert, onOpenPlanner }) {
             </p>
 
             <p className="text-xs text-slate-600 font-normal leading-relaxed max-w-sm">
-              We design transformative journeys across the globe for individuals, families, and private collectives who appreciate genuine hospitality, aesthetic refinement, and timeless wonder.
+              We plan verified holidays, Himalayan treks, and custom itineraries across India for families, friends, couples, and students—combining comfortable stays with reliable on-ground support.
             </p>
 
             {/* Newsletter Subscription */}
             <div className="pt-2">
               <div className="text-[10.5px] uppercase tracking-[0.2em] text-blue-700 font-bold mb-1.5">
-                THE PRIVATE DISPATCH
+                TRIP UPDATES &amp; OFFERS
               </div>
               <p className="text-xs text-slate-600 mb-3 font-normal">
-                Receive our monthly private journal with unlisted villas, private flights, and seasonal insider guides.
+                Get seasonal package deals, upcoming trek batch dates, and curated family &amp; group trip alerts in your inbox.
               </p>
               {subscribed ? (
                 <div className="flex items-center gap-2 text-xs text-emerald-800 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
                   <Check className="w-4 h-4 text-emerald-600" />
-                  <span className="font-medium">Thank you. You have been added to our private dispatch.</span>
+                  <span className="font-medium">Thank you! You have been subscribed to Aura Trills trip updates &amp; offers.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export default function Footer({ onNavigate, onTalkToExpert, onOpenPlanner }) {
                     required
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="Enter private email address..."
+                    placeholder="Enter your email address..."
                     className="flex-1 bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none shadow-sm"
                   />
                   <button
@@ -155,7 +155,7 @@ export default function Footer({ onNavigate, onTalkToExpert, onOpenPlanner }) {
               </div>
 
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Private Dispatch Email</div>
+                <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Support &amp; Booking Email</div>
                 <a
                   href="mailto:concierge@auratrills.com"
                   className="text-slate-900 hover:text-blue-600 font-medium transition-colors"
@@ -167,7 +167,7 @@ export default function Footer({ onNavigate, onTalkToExpert, onOpenPlanner }) {
               <div>
                 <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Direct WhatsApp</div>
                 <a
-                  href="https://wa.me/918446345207?text=Hello%20Aura%20Trills%2C%20I%20would%20like%20to%20inquire%20about%20a%20luxury%20journey"
+                  href={`https://wa.me/918446345207?text=${encodeURIComponent('Hello Aura Trills! I am exploring your website and want to plan a trip. Please share your package options and details.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-bold transition-colors mt-1"

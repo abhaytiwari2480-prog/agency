@@ -334,7 +334,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Kanchenjunga Sunrise & Heritage Tea Gardens",
     tagline: "Tiger Hill golden sunrise, UNESCO Himalayan Toy Train, Happy Valley Tea Estate, and misty hillside monasteries.",
-    description: "Packages and fixed group departures for Darjeeling and Gangtok are being added soon. Reach out directly to customize a student-friendly or private Darjeeling itinerary with verified Himalayan operators.",
+    description: "Packages and fixed group departures for Darjeeling and Gangtok are being added soon. Reach out directly to customize a family, friends, or student-friendly Darjeeling itinerary with verified Himalayan operators.",
     image: "/darjeeling-slot.jpg",
     gallery: ["/darjeeling-slot.jpg"]
   },
@@ -346,7 +346,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Adventure Capital, Ganga Rafting & Riverside Camps",
     tagline: "White-water river rafting, Laxman Jhula, India’s highest bungee, cliff jumping, and serene Ganga Aarti.",
-    description: "Exciting weekend & student group trips for Rishikesh and Haridwar are launching soon. Enquire today to book verified riverside camps, rafting sessions, and custom college batches with exclusive student group pricing.",
+    description: "Exciting weekend, family & friend group trips for Rishikesh and Haridwar are launching soon. Enquire today to book verified riverside camps, rafting sessions, and custom batches with special group & student pricing.",
     image: "/rishikesh-slot.jpg",
     gallery: ["/rishikesh-slot.jpg"]
   },
@@ -358,7 +358,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Sacred Ghats, Dawn Boats & Timeless Heritage",
     tagline: "Dashashwamedh Ghat Ganga Aarti, sunrise wooden boat rides along Kashi ghats, Sarnath heritage, and sacred temples.",
-    description: "Spiritual, heritage, and custom Kashi / Ayodhya trips are being prepared for this destination slot. Contact our Nagpur student concierge for verified guided tours and custom group travel.",
+    description: "Spiritual, heritage, and custom Kashi / Ayodhya trips are being prepared for this destination slot. Contact our Aura Trills travel team for verified guided tours, family pilgrimages, and group travel.",
     image: "/varanasi-slot.jpg",
     gallery: ["/varanasi-slot.jpg"]
   },
@@ -370,7 +370,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Queen of Hills, Snow Ridge & Colonial Heritage",
     tagline: "Heritage Kalka–Shimla Toy Train, snow-draped Kufri trails, The Ridge promenade, and Jakhoo hilltop panoramas.",
-    description: "Weekend, winter snow, and college group departures for Shimla and Kufri are being added to this slot. Message us directly to customize your dates and hotel tier.",
+    description: "Weekend, winter snow, family & friends group departures for Shimla and Kufri are being added to this slot. Message us directly to customize your dates and hotel tier.",
     image: "/pkg-shimla.jpg",
     gallery: ["/pkg-shimla.jpg"]
   },
@@ -382,7 +382,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Scotland of India & Misty Coffee Estates",
     tagline: "Lush Western Ghats coffee plantations, Abbey Falls, Raja’s Seat sunset viewpoints, and Dubare elephant sanctuary.",
-    description: "Custom & student weekend packages for Coorg (Kodagu) and Chikmagalur are coming soon. Enquire now for verified homestays, group transport, and exclusive student group savings.",
+    description: "Custom family, group & student weekend packages for Coorg (Kodagu) and Chikmagalur are coming soon. Enquire now for verified homestays, group transport, and special group savings.",
     image: "/coorg-slot.jpg",
     gallery: ["/coorg-slot.jpg"]
   },
@@ -394,7 +394,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Pristine Tarkarli Coast, Sindhudurg Fort & Malvani Shores",
     tagline: "Turquoise Arabian Sea beaches of Tarkarli & Devbagh, scuba diving, historic Sindhudurg sea fort, and coastal Malvani homestays.",
-    description: "Coastal Konkan road trips and Tarkarli–Ganpatipule–Malvan student & family itineraries are ready for customization. Enquire now for verified Konkan stays, water sports, and exclusive student group savings.",
+    description: "Coastal Konkan road trips and Tarkarli–Ganpatipule–Malvan family, friends & student itineraries are ready for customization. Enquire now for verified Konkan stays, water sports, and group savings.",
     image: "/konkan-slot.jpg",
     gallery: ["/konkan-slot.jpg"]
   },
@@ -406,7 +406,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Snow-Draped Summit Ridge & Juda Ka Talab Pine Campsites",
     tagline: "Classic Uttarakhand winter summit trek through dense oak trails, frozen alpine lakes, and 360° Himalayan views.",
-    description: "Kedarkantha trek & base-camp folders are ready for upcoming batch dates and custom student departures. Enquire now for verified Sankri operators, tents, trek leaders, and exclusive student group rates.",
+    description: "Kedarkantha trek & base-camp folders are ready for upcoming batch dates and custom family, group & student departures. Enquire now for verified Sankri operators, tents, trek leaders, and group rates.",
     image: "/trek-kedarkantha.jpg",
     gallery: ["/trek-kedarkantha.jpg"]
   },
@@ -418,7 +418,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Mini Switzerland Meadows, Tungnath Temple & Chandrashila Peak",
     tagline: "Scenic bugyal forest camping in Chopta paired with a sunrise summit climb past the world's highest Shiva shrine.",
-    description: "Chopta–Tungnath–Chandrashila weekend trek and alpine camping folders are ready for upcoming itineraries. Enquire for custom student batches, Swiss tents, and verified mountain guides.",
+    description: "Chopta–Tungnath–Chandrashila weekend trek and alpine camping folders are ready for upcoming itineraries. Enquire for custom family, friends & student batches, Swiss tents, and verified mountain guides.",
     image: "/trek-chopta-tungnath.jpg",
     gallery: ["/trek-chopta-tungnath.jpg"]
   },
@@ -430,7 +430,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Dhauladhar Ridge Sunset & Starry Cliffside Tents Above McLeod Ganj",
     tagline: "Beginner-friendly Himalayan ridge trek with bonfire forest camps facing snow-capped Dhauladhar walls.",
-    description: "Triund & Laka Glacier overnight camping folders are ready for upcoming group dates. Enquire for verified Dharamkot trail guides, dome tents, meals, and exclusive student group rates.",
+    description: "Triund & Laka Glacier overnight camping folders are ready for upcoming group dates. Enquire for verified Dharamkot trail guides, dome tents, meals, and special group & student rates.",
     image: "/trek-triund.jpg",
     gallery: ["/trek-triund.jpg"]
   },
@@ -466,7 +466,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Frozen Alpine Lake & Trishul–Nanda Ghunti Panorama",
     tagline: "Scenic winter snow trek through Lohajung rhododendron forests leading to Bekaltal and Brahmatal lakes.",
-    description: "Brahmatal winter snow trek folders are ready for upcoming departures. Enquire directly for verified Lohajung camps and student group rates.",
+    description: "Brahmatal winter snow trek folders are ready for upcoming departures. Enquire directly for verified Lohajung camps and family, group & student rates.",
     image: "/trek-brahmatal.jpg",
     gallery: ["/trek-brahmatal.jpg"]
   },
@@ -478,7 +478,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Expansive High-Altitude Alpine Meadows of Uttarkashi",
     tagline: "Vast rolling snow-carpeted and lush green bugyals overlooking Bandarpunch and Black Peak ridges.",
-    description: "Dayara Bugyal trek folders are ready for weekend and student group departures. Enquire to customize Raithal base transfers and tents.",
+    description: "Dayara Bugyal trek folders are ready for weekend, family, and group departures. Enquire to customize Raithal base transfers and tents.",
     image: "/trek-dayara-bugyal.jpg",
     gallery: ["/trek-dayara-bugyal.jpg"]
   },
@@ -502,7 +502,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "High-Altitude 16,200 ft Crossover Pass to Yamunotri",
     tagline: "Challenging alpine pass connecting Har Ki Dun & Ruinsara Tal valleys straight across to sacred Yamunotri.",
-    description: "Bali Pass expedition folders are ready for experienced student & adventure groups. Enquire for Sankri logistics and rope/microspike support.",
+    description: "Bali Pass expedition folders are ready for experienced trekker & adventure groups. Enquire for Sankri logistics and rope/microspike support.",
     image: "/trek-bali-pass.jpg",
     gallery: ["/trek-bali-pass.jpg"]
   },
@@ -526,7 +526,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Parvati Valley Snow Slides & Pine Forest Trail",
     tagline: "Classic Kasol-to-Barshaini Himalayan crossover famous for Grahan village trails, Min Thach camps, and snow slides.",
-    description: "Sar Pass group trek folders are ready for college & student departures from Kasol. Enquire for batch dates and verified camps.",
+    description: "Sar Pass group trek folders are ready for friends, solo, and student departures from Kasol. Enquire for batch dates and verified camps.",
     image: "/trek-sar-pass.jpg",
     gallery: ["/trek-sar-pass.jpg"]
   },

@@ -25,8 +25,8 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
 
   const whatsappText = encodeURIComponent(
     isTrekMode
-      ? `Hello Aura Trills! I want to customize a Trek & Camping batch.${destination ? `\nTrek / Route: ${destination}` : ''}${dates ? `\nPreferred Dates: ${dates}` : ''}${groupSize ? `\nGroup Size: ${groupSize}` : ''}${name ? `\nName: ${name}` : ''}`
-      : `Hello Aura Trills! I want to customize a ${tripScope === 'national' ? 'National (India)' : 'International'} package.${destination ? `\nDestination: ${destination}` : ''}${dates ? `\nPreferred Dates: ${dates}` : ''}${groupSize ? `\nGroup Size: ${groupSize}` : ''}${name ? `\nName: ${name}` : ''}`
+      ? `Hello Aura Trills! I want to customize a Trek & Camping trip.\n\n• Trek / Route Name: ${destination || ''}\n• Number of People: ${groupSize || ''}\n• Travel Date & Days: ${dates || ''}\n• Name: ${name || ''}`
+      : `Hello Aura Trills! I want to customize a package.\n\n• Package / Destination Name: ${destination || ''}\n• Number of People: ${groupSize || ''}\n• Travel Date & Days: ${dates || ''}\n• Package Type: ${tripScope === 'national' ? 'National (India)' : 'International'}\n• Name: ${name || ''}`
   );
 
   const handleSubmit = async (e) => {
@@ -148,7 +148,7 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                     type="text"
                     value={groupSize}
                     onChange={(e) => setGroupSize(e.target.value)}
-                    placeholder="e.g. 8 College Friends"
+                    placeholder="e.g. 4 Family Members or 6 Friends"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:outline-none font-medium"
                   />
                 </div>

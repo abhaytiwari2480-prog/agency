@@ -20,7 +20,7 @@ export default function Testimonials() {
     if (!isAutoPlaying) return;
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(interval);
   }, [isAutoPlaying]);
 
@@ -34,7 +34,10 @@ export default function Testimonials() {
     setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
   };
 
-  const activeTestimonial = TESTIMONIALS[current];
+  // Show 3 compact Google-style cards on desktop, 1 on mobile
+  const visibleReviews = [0, 1, 2].map(
+    (offset) => TESTIMONIALS[(current + offset) % TESTIMONIALS.length]
+  );
 
   const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
@@ -55,123 +58,110 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="feedback" className="py-14 sm:py-24 bg-white text-[#121F2B] relative overflow-hidden transition-colors duration-500">
-      {/* Decorative Oversized Quote Icon Backdrop */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 text-yellow-400/15 pointer-events-none select-none font-serif text-[220px] sm:text-[320px] leading-none">
-        “
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-6 h-[2px] bg-[#FACC15]"></span>
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-yellow-600 font-bold">
-              GUEST EXPERIENCES &amp; FEEDBACK
-            </span>
-            <span className="w-6 h-[2px] bg-[#FACC15]"></span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-[#121F2B] tracking-tight">
-            STORIES FROM OUR TRAVELERS
-          </h2>
-          <p className="text-[#121F2B]/75 text-sm sm:text-lg mt-3 sm:mt-4 font-light leading-relaxed">
-            Honest experiences shared by students, families, and friends who traveled across India with Aura Trills.
-          </p>
-
-          <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-[#FACC15] fill-[#FACC15]" />
-              ))}
-            </div>
-            <span className="text-sm font-semibold text-[#121F2B]">4.9 / 5.0</span>
-            <span className="text-xs text-[#121F2B]/60">• 340+ Verified Indian Travelers</span>
-          </div>
-        </div>
-
-        {/* Testimonial Showcase Card */}
-        <div
-          onMouseEnter={() => setIsAutoPlaying(false)}
-          onMouseLeave={() => setIsAutoPlaying(true)}
-          className="bg-slate-50/90 rounded-2xl sm:rounded-3xl border border-slate-200 p-6 sm:p-14 relative shadow-xl transition-all duration-500"
-        >
-          {/* Star Rating */}
-          <div className="flex items-center justify-center gap-1.5 mb-5 sm:mb-8">
-            {[...Array(activeTestimonial.rating)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 text-[#FACC15] fill-[#FACC15]" />
-            ))}
+    <section id="feedback" className="py-10 sm:py-14 bg-[#F8FAFC] text-[#121F2B] border-t border-slate-200/70 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+        {/* Compact Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold text-[#121F2B] tracking-tight">
+              Real Experiences by Our Travelers
+            </h2>
           </div>
 
-          {/* Traveler Quote */}
-          <div className="relative mb-7 sm:mb-10 text-center">
-            <p className="text-base sm:text-xl md:text-2xl text-[#121F2B] font-normal leading-relaxed max-w-3xl mx-auto transition-opacity duration-300">
-              "{activeTestimonial.quote}"
-            </p>
-          </div>
-
-          {/* Traveler Details */}
-          <div className="flex flex-col items-center text-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#121F2B] text-[#FACC15] font-serif text-lg sm:text-xl font-bold flex items-center justify-center border-2 border-[#FACC15] mb-3 shadow-md select-none">
-              {activeTestimonial.initials || activeTestimonial.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
-            </div>
-            <div className="font-serif text-xl font-bold text-[#121F2B]">
-              {activeTestimonial.name}
-            </div>
-            <div className="text-xs uppercase tracking-[0.2em] text-[#121F2B]/60 mt-0.5">
-              {activeTestimonial.location}
-            </div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-emerald-800 mt-2.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80">
-              <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Verified Journey:</span>
-              <span className="font-semibold text-slate-900">{activeTestimonial.trip}</span>
-            </div>
-          </div>
-
-          {/* Carousel Arrows */}
-          <div className="flex items-center justify-between absolute top-1/2 left-4 right-4 -translate-y-1/2 pointer-events-none">
+          <div className="flex items-center gap-2.5 self-start sm:self-auto">
             <button
               onClick={prevSlide}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-white hover:bg-[#FACC15] text-[#121F2B] border border-[#121F2B]/10 flex items-center justify-center transition-all shadow-md -translate-x-2 sm:-translate-x-6 cursor-pointer"
-              aria-label="Previous testimonial"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FBBC04] text-slate-700 hover:text-slate-900 border border-slate-200 flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+              aria-label="Previous reviews"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={nextSlide}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-white hover:bg-[#FACC15] text-[#121F2B] border border-[#121F2B]/10 flex items-center justify-center transition-all shadow-md translate-x-2 sm:translate-x-6 cursor-pointer"
-              aria-label="Next testimonial"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FBBC04] text-slate-700 hover:text-slate-900 border border-slate-200 flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+              aria-label="Next reviews"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
-          </div>
-
-          {/* Indicators & Share Feedback Trigger */}
-          <div className="flex flex-col sm:flex-row items-center justify-between mt-10 pt-6 border-t border-[#121F2B]/10 gap-4">
-            <div className="flex items-center space-x-2">
-              {TESTIMONIALS.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setIsAutoPlaying(false);
-                    setCurrent(idx);
-                  }}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    current === idx ? 'w-8 bg-[#FACC15]' : 'w-2 bg-[#121F2B]/20 hover:bg-[#121F2B]/40'
-                  }`}
-                  aria-label={`Go to slide ${idx + 1}`}
-                />
-              ))}
-            </div>
-
-            {/* Leave Feedback CTA */}
             <button
               onClick={() => setShowFeedbackModal(true)}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-yellow-600 hover:text-[#121F2B] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 bg-white hover:bg-amber-50 border border-slate-200 hover:border-[#FBBC04] px-3.5 py-1.5 rounded-full transition-colors shadow-2xs cursor-pointer"
             >
-              <MessageSquarePlus className="w-4 h-4" />
-              <span>Share Your Experience / Submit Review</span>
+              <MessageSquarePlus className="w-3.5 h-3.5 text-amber-600" />
+              <span>Write a Review</span>
             </button>
           </div>
+        </div>
+
+        {/* Google-Reviews Style Compact Cards (1 on mobile, 3 side-by-side on desktop) */}
+        <div
+          onMouseEnter={() => setIsAutoPlaying(false)}
+          onMouseLeave={() => setIsAutoPlaying(true)}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          {visibleReviews.map((review, idx) => (
+            <div
+              key={`${review.id}-${idx}`}
+              className={`${idx > 0 ? 'hidden md:flex' : 'flex'} flex-col justify-between bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-300`}
+            >
+              <div>
+                {/* Top Author Row (Google Review style) */}
+                <div className="flex items-start justify-between gap-2.5 mb-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-[#121F2B] text-[#FBBC04] text-xs font-bold flex items-center justify-center shrink-0 select-none">
+                      {review.initials || review.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-slate-900 truncate">
+                        {review.name}
+                      </div>
+                      <div className="text-[11px] text-slate-500 truncate">
+                        {review.location}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full shrink-0">
+                    <CheckCircle className="w-2.5 h-2.5 text-emerald-600" />
+                    Verified
+                  </span>
+                </div>
+
+                {/* Stars + Trip Tag */}
+                <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                  <div className="flex items-center gap-0.5">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 text-[#FBBC04] fill-[#FBBC04]" />
+                    ))}
+                  </div>
+                  <span className="text-[11px] font-medium text-slate-500 truncate">
+                    • {review.trip}
+                  </span>
+                </div>
+
+                {/* Compact Review Text */}
+                <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
+                  "{review.quote}"
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Minimal Slide Dots */}
+        <div className="flex items-center justify-center gap-1.5 mt-5">
+          {TESTIMONIALS.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                setIsAutoPlaying(false);
+                setCurrent(idx);
+              }}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                current === idx ? 'w-6 bg-[#FBBC04]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+              }`}
+              aria-label={`Go to review ${idx + 1}`}
+            />
+          ))}
         </div>
       </div>
 

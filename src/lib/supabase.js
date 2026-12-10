@@ -224,13 +224,13 @@ export function saveNewsletterSubscriber({ email }) {
     'newsletter_subscribers',
     { email },
     {
-      lead_type: 'Newsletter Dispatch',
+      lead_type: 'Trip Updates & Offers',
       name: '',
       phone: '',
       email,
       destination: '',
       people_group: '',
-      details: 'Subscribed to Private Dispatch'
+      details: 'Subscribed to Trip Updates & Offers'
     }
   );
 }

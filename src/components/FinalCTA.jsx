@@ -1,7 +1,11 @@
 import React from 'react';
 import { ArrowRight, PhoneCall, Sparkles } from 'lucide-react';
 
-export default function FinalCTA({ onPlanJourney, onTalkToExpert }) {
+export default function FinalCTA({ onPlanJourney }) {
+  const talkToExpertWhatsApp = `https://wa.me/918446345207?text=${encodeURIComponent(
+    'Hello Aura Trills! I want to talk with you regarding a trip enquiry. Please share a good time or reply here.'
+  )}`;
+
   return (
     <section className="relative min-h-[58vh] sm:min-h-[70vh] flex items-center justify-center bg-[#F9FAFB] text-white overflow-hidden transition-colors duration-500">
       {/* Crisp High-Res Mountain Vista Background */}
@@ -44,13 +48,15 @@ export default function FinalCTA({ onPlanJourney, onTalkToExpert }) {
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
 
-          <button
-            onClick={onTalkToExpert}
+          <a
+            href={talkToExpertWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/95 hover:bg-white text-slate-900 border border-white/70 font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-7 sm:px-8 py-3.5 rounded-full transition-all duration-300 shadow-md hover:-translate-y-0.5 cursor-pointer"
           >
             <PhoneCall className="w-4 h-4 text-[#0369A1]" />
             <span>Talk to an Expert</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

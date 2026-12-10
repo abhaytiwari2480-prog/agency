@@ -212,7 +212,7 @@ export default function Navbar({
 
           <div className="pt-8 border-t border-white/10 space-y-3">
             <a
-              href="https://wa.me/918446345207"
+              href={`https://wa.me/918446345207?text=${encodeURIComponent('Hello Aura Trills! I am exploring your website and want to plan a trip. Please share your package options and details.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full border border-white/20 bg-white/5 text-white font-semibold py-3 px-6 rounded-xl text-xs flex items-center justify-center gap-2"

@@ -251,11 +251,11 @@ export default function PackageModal({ packageItem, onClose, onOpenPlanner, onDo
   // Handle WhatsApp direct booking
   const handleWhatsAppInquiry = () => {
     const text = encodeURIComponent(
-      `Hello Aura Trills Concierge, I would like to reserve the *${packageItem.name}* expedition.\n\n` +
-      `• *Departure Location*: ${activeCity.city} (${activeCity.daysShort || activeCity.days})\n` +
+      `Hello Aura Trills! I want to talk with you regarding the *${packageItem.name}* package.\n\n` +
+      `• *Departure City*: ${activeCity.city} (${activeCity.daysShort || activeCity.days})\n` +
       `• *Sharing Tier*: ${activeSharing.type}\n` +
-      `• *Guests*: ${selectedGuests} Guest(s)\n` +
-      `• *Estimated Investment*: ₹${totalPrice.toLocaleString('en-IN')}\n` +
+      `• *Number of People*: ${selectedGuests} Guest(s)\n` +
+      `• *Estimated Price*: ₹${totalPrice.toLocaleString('en-IN')}\n` +
       `• *Pickup Point*: ${pickupPoint}\n` +
       `• *Dropping Point*: ${dropPoint}\n\n` +
       `Please confirm slot availability and next steps.`

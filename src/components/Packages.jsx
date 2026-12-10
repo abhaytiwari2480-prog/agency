@@ -93,7 +93,9 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           
           {/* Action 1: Student Discount */}
           <a
-            href="https://wa.me/918446345207?text=Get%20Student%20Discount"
+            href={`https://wa.me/918446345207?text=${encodeURIComponent(
+              `Hello Aura Trills! I want the Student Discount on your packages.\n\n• Destination: \n• Number of People: \n• Travel Date: \n• Number of Days: `
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-50/35 hover:bg-emerald-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"

@@ -84,7 +84,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                 Plan Your Next Trip
               </h3>
               <p className="text-xs text-slate-500 mt-1 font-normal">
-                Share your quick trip details & get best verified prices with student discounts.
+                Share your quick trip details & get best verified prices for families, friends, couples & students.
               </p>
             </div>
 

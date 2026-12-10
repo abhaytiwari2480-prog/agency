@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 
-export default function WhatsAppFloatingButton({ phoneNumber = "918446345207", defaultMessage = "Hello Aura Trills Concierge, I would like to inquire about planning an exclusive travel journey." }) {
+export default function WhatsAppFloatingButton({ phoneNumber = "918446345207", defaultMessage = "Hello Aura Trills! I am exploring your website and want to plan a trip. Please share your package options and details." }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
