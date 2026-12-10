@@ -75,7 +75,7 @@ export default function Testimonials() {
             STORIES FROM OUR TRAVELERS
           </h2>
           <p className="text-[#121F2B]/75 text-sm sm:text-lg mt-3 sm:mt-4 font-light leading-relaxed">
-            The authentic measure of our craftsmanship lies in the memories cherished by those who travel the world with Aura Trills.
+            Honest experiences shared by students, families, and friends who traveled across India with Aura Trills.
           </p>
 
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -84,8 +84,8 @@ export default function Testimonials() {
                 <Star key={i} className="w-4 h-4 text-[#FACC15] fill-[#FACC15]" />
               ))}
             </div>
-            <span className="text-sm font-semibold text-[#121F2B]">4.98 / 5.0</span>
-            <span className="text-xs text-[#121F2B]/60">• 340+ Verified Guest Reviews</span>
+            <span className="text-sm font-semibold text-[#121F2B]">4.9 / 5.0</span>
+            <span className="text-xs text-[#121F2B]/60">• 340+ Verified Indian Travelers</span>
           </div>
         </div>
 
@@ -102,21 +102,17 @@ export default function Testimonials() {
             ))}
           </div>
 
-          {/* Large Editorial Quotation */}
+          {/* Traveler Quote */}
           <div className="relative mb-7 sm:mb-10 text-center">
-            <p className="font-serif text-lg sm:text-2xl md:text-3xl text-[#121F2B] font-normal leading-relaxed italic max-w-3xl mx-auto transition-opacity duration-300">
+            <p className="text-base sm:text-xl md:text-2xl text-[#121F2B] font-normal leading-relaxed max-w-3xl mx-auto transition-opacity duration-300">
               "{activeTestimonial.quote}"
             </p>
           </div>
 
           {/* Traveler Details */}
           <div className="flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#FACC15] mb-3 shadow-md">
-              <img
-                src={activeTestimonial.avatar}
-                alt={activeTestimonial.name}
-                className="w-full h-full object-cover"
-              />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#121F2B] text-[#FACC15] font-serif text-lg sm:text-xl font-bold flex items-center justify-center border-2 border-[#FACC15] mb-3 shadow-md select-none">
+              {activeTestimonial.initials || activeTestimonial.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
             </div>
             <div className="font-serif text-xl font-bold text-[#121F2B]">
               {activeTestimonial.name}
@@ -197,7 +193,7 @@ export default function Testimonials() {
                 </div>
                 <h4 className="font-serif text-2xl font-bold text-[#121F2B]">Thank You for Your Feedback!</h4>
                 <p className="text-sm text-[#121F2B]/70">
-                  Your review has been submitted to the Aura Trills private concierge team.
+                  Your review has been submitted to the Aura Trills team. Thank you for traveling with us!
                 </p>
               </div>
             ) : (
@@ -210,7 +206,7 @@ export default function Testimonials() {
                     Share Your Aura Trills Experience
                   </h3>
                   <p className="text-xs text-[#121F2B]/70 mt-1">
-                    Your feedback helps us continuously elevate our private luxury expeditions.
+                    Tell fellow travelers how your trip or trek went with Aura Trills.
                   </p>
                 </div>
 

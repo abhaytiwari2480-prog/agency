@@ -7606,39 +7606,66 @@ export const TIMELINE_STEPS = [
 export const TESTIMONIALS = [
   {
     id: 1,
-    name: "Vikram & Ananya Singhania",
-    location: "Mumbai, India",
-    trip: "Kashmir Private Circuit",
+    name: "Rohan Sharma",
+    initials: "RS",
+    location: "Pune, Maharashtra",
+    trip: "Manali & Solang Valley Group Trip",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-    quote: "Aura Trills transformed Kashmir for us. Staying aboard Sukoon with our private chef, followed by seamless helicopter transfers to Gulmarg, was pure magic. The attention to detail was beyond anything we have experienced with international luxury agencies."
+    quote: "Hum 6 college friends ne Manali wala package book kiya tha aur sach bolu toh pehli baar bina kisi tension ke trip complete hui. Volvo bus se leke Old Manali ke hotel tak sab time pe mila, aur Atal Tunnel wale din jab thoda traffic laga toh Aura Trills ke coordinator ne khud call karke route adjust karwaya. Budget ke hisab se best trip rahi!"
   },
   {
     id: 2,
-    name: "Lord & Lady Sterling",
-    location: "London, United Kingdom",
-    trip: "Rajasthan Royal Heritage Odyssey",
+    name: "Neha Patel",
+    initials: "NP",
+    location: "Ahmedabad, Gujarat",
+    trip: "Kedarnath & Haridwar Yatra",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-    quote: "Dining in the private royal courtyards of Udaipur under candlelight, tracking leopards in Jawai with world-class naturalists — Aura Trills' contacts unlocked doors that money alone simply cannot buy. Truly extraordinary."
+    quote: "I traveled with my parents for Kedarnath and was honestly worried about the trek and stay near Sonprayag. Aura Trills planned the halts really well with clean rooms, hot water, and warm breakfast before our early morning climb. Whenever we had doubts on WhatsApp during the yatra, their team replied within minutes. My parents came back super happy."
   },
   {
     id: 3,
-    name: "Dr. Evelyn & Marcus Vance",
-    location: "Zurich, Switzerland",
-    trip: "Grand Italian & Swiss Alpine Panorama",
+    name: "Aman Gupta & Friends",
+    initials: "AG",
+    location: "Delhi NCR",
+    trip: "Spiti Valley Road Expedition",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80",
-    quote: "The private mahogany Riva boat gliding across Lake Como at sunset was like an Italian film come to life. The logistics were flawless, every transfer was punctual, and every boutique hotel was breathtaking."
+    quote: "Spiti Valley ka plan hum 3 mahine se bana rahe the par road conditions aur homestay ka samajh nahi aa raha tha. Aura Trills ne Kaza, Key Monastery aur Chandratal camp sab itna smoothly arrange kar diya ki hume sirf views enjoy karne pade. Driver bhaiya local the toh har chhote dhabe aur photo spot pe le gaye. Totally paisa vasool experience."
   },
   {
     id: 4,
-    name: "Rajesh & Meera Chawla",
-    location: "New Delhi, India",
-    trip: "Maldives Overwater Sanctuary",
+    name: "Priya Nair",
+    initials: "PN",
+    location: "Bengaluru, Karnataka",
+    trip: "Kerala — Munnar & Alleppey",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    quote: "From the moment our seaplane touched down to our midnight sandbank dinner under the stars, our private butler and Aura Trills' team anticipated every desire. This is the gold standard of luxury travel."
+    quote: "Booked a 5-day Kerala trip with my cousins through Aura Trills. Loved that they didn't pack too many rushed spots into one day—we actually got time to sit by the Munnar tea gardens and enjoy a quiet houseboat evening in Alleppey. Cab driver politeness and hotel check-ins were handled smoothly without us following up once."
+  },
+  {
+    id: 5,
+    name: "Siddharth Verma",
+    initials: "SV",
+    location: "Lucknow, Uttar Pradesh",
+    trip: "Kuari Pass Winter Trek",
+    rating: 5,
+    quote: "Mera first Himalayan snow trek tha isliye thoda nervous tha ki gear aur camp kaisa hoga. Trek leader ne base camp se hi har step guide kiya, garam khana aur sleeping bags bhi bilkul clean mile. Summit morning pe jo snow mountains dikhe uske liye words kam pad jayenge. Aura Trills ki team ne return bus booking tak help ki."
+  },
+  {
+    id: 6,
+    name: "Kriti Deshmukh",
+    initials: "KD",
+    location: "Nagpur, Maharashtra",
+    trip: "Goa Friends Escape",
+    rating: 4,
+    quote: "College farewell trip ke liye Goa jana tha aur hum 9 log the, toh budget sabse bada concern tha. Aura Trills ne North Goa beach ke paas decent stay, scooty rentals aur water sports sab ek hi package me fit kar diya. Ek din room ka AC thoda slow laga toh unhone 1 ghante me room shift karwa diya—genuine support mila puri trip me."
+  },
+  {
+    id: 7,
+    name: "Harshvardhan Joshi",
+    initials: "HJ",
+    location: "Jaipur, Rajasthan",
+    trip: "Rishikesh & Devprayag Weekend",
+    rating: 5,
+    quote: "Picked the Rishikesh weekend trip last minute with office colleagues. River rafting slots, Ganga Aarti timing, and riverside camp with bonfire were sorted right before we arrived from Delhi. No hidden charges when we reached the campsite, which is rare these days. Will definitely plan Ladakh with them next season."
   }
 ];
 
