@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Packages from './components/Packages';
@@ -31,6 +31,7 @@ export default function App() {
   // Modal States
   const [selectedDestination, setSelectedDestination] = useState(null);
   const [selectedPackage, setSelectedPackage] = useState(null);
+  const [returnDestination, setReturnDestination] = useState(null);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [downloadPackage, setDownloadPackage] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -38,6 +39,67 @@ export default function App() {
   const [isVisitorEnquiryOpen, setIsVisitorEnquiryOpen] = useState(false);
   const [plannerInitialStyle, setPlannerInitialStyle] = useState('');
   const [plannerMode, setPlannerMode] = useState('package');
+
+  const hasOpenOverlay = Boolean(
+    selectedDestination ||
+      selectedPackage ||
+      downloadPackage ||
+      selectedArticle ||
+      isSearchOpen ||
+      isConciergeOpen ||
+      isVisitorEnquiryOpen
+  );
+  const pushedOverlayHistoryRef = useRef(false);
+  const handleBackNavigationRef = useRef(null);
+
+  handleBackNavigationRef.current = () => {
+    if (downloadPackage) {
+      setDownloadPackage(null);
+    } else if (selectedPackage) {
+      setSelectedPackage(null);
+      if (returnDestination) {
+        setSelectedDestination(returnDestination);
+        setReturnDestination(null);
+        // Keep history entry active for the restored destination folder
+        window.history.pushState({ auraOverlay: true }, '', window.location.href);
+        pushedOverlayHistoryRef.current = true;
+      }
+    } else if (selectedDestination) {
+      setSelectedDestination(null);
+    } else if (isConciergeOpen) {
+      setIsConciergeOpen(false);
+    } else if (isSearchOpen) {
+      setIsSearchOpen(false);
+    } else if (selectedArticle) {
+      setSelectedArticle(null);
+    } else if (isVisitorEnquiryOpen) {
+      setIsVisitorEnquiryOpen(false);
+    }
+  };
+
+  // Handle mobile/browser Back button so closing folders/modals does not exit the website
+  useEffect(() => {
+    if (hasOpenOverlay && !pushedOverlayHistoryRef.current) {
+      window.history.pushState({ auraOverlay: true }, '', window.location.href);
+      pushedOverlayHistoryRef.current = true;
+    } else if (!hasOpenOverlay && pushedOverlayHistoryRef.current) {
+      pushedOverlayHistoryRef.current = false;
+      if (window.history.state?.auraOverlay) {
+        window.history.back();
+      }
+    }
+  }, [hasOpenOverlay]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (pushedOverlayHistoryRef.current) {
+        pushedOverlayHistoryRef.current = false;
+        handleBackNavigationRef.current?.();
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Auto-open quick visitor enquiry form 15 seconds after opening website
   useEffect(() => {
@@ -165,14 +227,19 @@ export default function App() {
       {selectedDestination && (
         <DestinationModal
           destination={selectedDestination}
-          onClose={() => setSelectedDestination(null)}
+          onClose={() => {
+            setSelectedDestination(null);
+            setReturnDestination(null);
+          }}
           onSelectPackage={(pkg) => {
+            setReturnDestination(selectedDestination);
             setSelectedDestination(null);
             setSelectedPackage(pkg);
           }}
           onOpenPlanner={(destName) => {
             const trekIds = ['hampta-pass', 'kedarkantha', 'chopta-tungnath', 'triund', 'valley-of-flowers'];
             const mode = trekIds.includes(selectedDestination?.id) ? 'trek' : 'package';
+            setReturnDestination(null);
             setSelectedDestination(null);
             handleOpenPlanner(destName, mode);
           }}
@@ -182,10 +249,23 @@ export default function App() {
       {selectedPackage && (
         <PackageModal
           packageItem={selectedPackage}
-          onClose={() => setSelectedPackage(null)}
+          onBack={
+            returnDestination
+              ? () => {
+                  setSelectedPackage(null);
+                  setSelectedDestination(returnDestination);
+                  setReturnDestination(null);
+                }
+              : undefined
+          }
+          onClose={() => {
+            setSelectedPackage(null);
+            setReturnDestination(null);
+          }}
           onDownloadPackage={(pkg) => setDownloadPackage(pkg)}
           onOpenPlanner={(pkgName) => {
             setSelectedPackage(null);
+            setReturnDestination(null);
             handleOpenPlanner(pkgName);
           }}
         />

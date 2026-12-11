@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, MessageSquarePlus, CheckCircle, Send, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Star, MessageSquarePlus, CheckCircle, Send, X } from 'lucide-react';
 import { TESTIMONIALS } from '../data/travelData';
 import { saveGuestReview, fetchApprovedReviews } from '../lib/supabase';
 
@@ -31,7 +31,7 @@ function renderRatingStars(ratingValue) {
 export default function Testimonials() {
   const [reviews, setReviews] = useState(TESTIMONIALS);
   const [current, setCurrent] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const sliderRef = useRef(null);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [submittedFeedback, setSubmittedFeedback] = useState(false);
   const [feedbackForm, setFeedbackForm] = useState({
@@ -68,28 +68,24 @@ export default function Testimonials() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!isAutoPlaying || reviews.length === 0) return;
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % reviews.length);
-    }, 6500);
-    return () => clearInterval(interval);
-  }, [isAutoPlaying, reviews.length]);
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrent((prev) => (prev - 1 + reviews.length) % reviews.length);
+  const handleSliderScroll = () => {
+    const el = sliderRef.current;
+    if (!el || !el.firstElementChild) return;
+    const cardWidth = el.firstElementChild.getBoundingClientRect().width + 16;
+    if (cardWidth <= 0) return;
+    const idx = Math.round(el.scrollLeft / cardWidth);
+    if (idx >= 0 && idx < reviews.length && idx !== current) {
+      setCurrent(idx);
+    }
   };
 
-  const nextSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrent((prev) => (prev + 1) % reviews.length);
+  const scrollToReview = (idx) => {
+    const el = sliderRef.current;
+    if (!el || !el.firstElementChild) return;
+    const cardWidth = el.firstElementChild.getBoundingClientRect().width + 16;
+    el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+    setCurrent(idx);
   };
-
-  // Show 3 compact Google-style cards on desktop, 1 on mobile
-  const visibleReviews = [0, 1, 2].map(
-    (offset) => reviews[(current + offset) % reviews.length]
-  );
 
   const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
@@ -113,48 +109,32 @@ export default function Testimonials() {
     <section id="feedback" className="py-10 sm:py-14 bg-[#F8FAFC] text-[#121F2B] border-t border-slate-200/70 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         {/* Compact Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h2 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold text-[#121F2B] tracking-tight">
               Real Experiences by Our Travelers
             </h2>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            <button
-              onClick={prevSlide}
-              className="w-8 h-8 rounded-full bg-white hover:bg-[#FBBC04] text-slate-700 hover:text-slate-900 border border-slate-200 flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
-              aria-label="Previous reviews"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="w-8 h-8 rounded-full bg-white hover:bg-[#FBBC04] text-slate-700 hover:text-slate-900 border border-slate-200 flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
-              aria-label="Next reviews"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setShowFeedbackModal(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 bg-white hover:bg-amber-50 border border-slate-200 hover:border-[#FBBC04] px-3.5 py-1.5 rounded-full transition-colors shadow-2xs cursor-pointer"
-            >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-amber-600" />
-              <span>Write a Review</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setShowFeedbackModal(true)}
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 bg-white hover:bg-amber-50 border border-slate-200 hover:border-[#FBBC04] px-3.5 py-1.5 rounded-full transition-colors shadow-2xs cursor-pointer"
+          >
+            <MessageSquarePlus className="w-3.5 h-3.5 text-amber-600" />
+            <span>Write a Review</span>
+          </button>
         </div>
 
-        {/* Google-Reviews Style Compact Cards (1 on mobile, 3 side-by-side on desktop) */}
+        {/* Native Touch-Swipeable Google-Reviews Style Cards */}
         <div
-          onMouseEnter={() => setIsAutoPlaying(false)}
-          onMouseLeave={() => setIsAutoPlaying(true)}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          ref={sliderRef}
+          onScroll={handleSliderScroll}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 touch-pan-x"
         >
-          {visibleReviews.map((review, idx) => (
+          {reviews.map((review) => (
             <div
-              key={`${review.id}-${idx}`}
-              className={`${idx > 0 ? 'hidden md:flex' : 'flex'} flex-col justify-between bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-300`}
+              key={review.id}
+              className="w-[86%] sm:w-[70%] md:w-[calc(33.333%-11px)] shrink-0 snap-start flex flex-col justify-between bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-shadow duration-300"
             >
               <div>
                 {/* Top Author Row (Google Review style) */}
@@ -196,14 +176,11 @@ export default function Testimonials() {
         </div>
 
         {/* Minimal Slide Dots */}
-        <div className="flex items-center justify-center gap-1.5 mt-5">
+        <div className="flex items-center justify-center gap-1.5 mt-4">
           {reviews.map((_, idx) => (
             <button
               key={idx}
-              onClick={() => {
-                setIsAutoPlaying(false);
-                setCurrent(idx);
-              }}
+              onClick={() => scrollToReview(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                 current === idx ? 'w-6 bg-[#FBBC04]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
               }`}

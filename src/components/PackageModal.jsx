@@ -14,6 +14,7 @@ import {
   Users,
   Phone,
   ChevronDown,
+  ChevronLeft,
   ChevronUp,
   AlertTriangle,
   Compass,
@@ -30,7 +31,7 @@ import {
 } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 
-export default function PackageModal({ packageItem, onClose, onOpenPlanner, onDownloadPackage }) {
+export default function PackageModal({ packageItem, onClose, onBack, onOpenPlanner, onDownloadPackage }) {
   // Key state hooks
   const [selectedCityId, setSelectedCityId] = useState('');
   const [selectedSharingId, setSelectedSharingId] = useState('quad');
@@ -287,16 +288,28 @@ export default function PackageModal({ packageItem, onClose, onOpenPlanner, onDo
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-8 pt-6 sm:pt-10 pb-16 animate-fade-in">
-      <div className="relative w-full max-w-7xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 my-2">
-        {/* Prominent High-Visibility Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-40 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-8 pt-3 sm:pt-8 pb-16 animate-fade-in">
+      <div className="relative w-full max-w-7xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-x-clip border border-slate-200 my-2">
+        {/* Sticky Top Bar (Always visible when scrolling down) */}
+        <div className="sticky top-0 z-40 flex items-center justify-between px-4 sm:px-8 py-3 bg-white/95 backdrop-blur-md border-b border-slate-100 rounded-t-3xl">
+          <button
+            type="button"
+            onClick={onBack || onClose}
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group"
+          >
+            <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span>{onBack ? 'Back to Packages' : 'Back'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-xs"
+            aria-label="Close modal"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
         <div className="p-5 sm:p-8 md:p-10 space-y-6">
 

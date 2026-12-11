@@ -23,10 +23,17 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
 
   if (!isOpen) return null;
 
+  const filledLines = [
+    destination.trim() ? `• ${isTrekMode ? 'Trek / Route' : 'Package / Destination'}: ${destination.trim()}` : '',
+    groupSize.trim() ? `• Number of People: ${groupSize.trim()}` : '',
+    dates.trim() ? `• Travel Date & Days: ${dates.trim()}` : '',
+    name.trim() ? `• Name: ${name.trim()}` : ''
+  ].filter(Boolean);
+
   const whatsappText = encodeURIComponent(
     isTrekMode
-      ? `Hello Aura Trills! I want to customize a Trek & Camping trip.\n\n• Trek / Route Name: ${destination || ''}\n• Number of People: ${groupSize || ''}\n• Travel Date & Days: ${dates || ''}\n• Name: ${name || ''}`
-      : `Hello Aura Trills! I want to customize a package.\n\n• Package / Destination Name: ${destination || ''}\n• Number of People: ${groupSize || ''}\n• Travel Date & Days: ${dates || ''}\n• Package Type: ${tripScope === 'national' ? 'National (India)' : 'International'}\n• Name: ${name || ''}`
+      ? `Hello Aura Trills! I want to customize a Trek & Camping trip.${filledLines.length ? `\n\n${filledLines.join('\n')}` : ''}`
+      : `Hello Aura Trills! I want to customize a package.${filledLines.length ? `\n\n${filledLines.join('\n')}` : ''}`
   );
 
   const handleSubmit = async (e) => {

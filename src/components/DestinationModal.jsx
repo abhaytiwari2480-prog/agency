@@ -18,14 +18,14 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
   const filteredPackages = allDestPackages;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex justify-center items-start p-3 sm:p-6 pt-8 sm:pt-12 pb-16 animate-fade-in">
-      <div className="relative w-full max-w-7xl xl:max-w-[1360px] bg-white rounded-3xl shadow-2xl overflow-hidden text-[#0F172A] border border-slate-200 my-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex justify-center items-start p-2.5 sm:p-6 pt-3 sm:pt-8 pb-16 animate-fade-in">
+      <div className="relative w-full max-w-7xl xl:max-w-[1360px] bg-white rounded-3xl shadow-2xl overflow-x-clip text-[#0F172A] border border-slate-200 my-auto">
         
-        {/* Top Bar with Back Button & Close X */}
-        <div className="flex items-center justify-between px-6 sm:px-10 pt-5 pb-1">
+        {/* Sticky Top Bar (Always visible when scrolling down) with Back & Cross X */}
+        <div className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-white/95 backdrop-blur-md border-b border-slate-100 rounded-t-3xl">
           <button
             onClick={onClose}
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900 transition-colors cursor-pointer group"
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group"
           >
             <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to All Places</span>
@@ -33,7 +33,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-xs"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -41,7 +41,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
         </div>
 
         {/* Header Section */}
-        <div className="px-6 sm:px-10 pt-1 pb-4">
+        <div className="px-4 sm:px-10 pt-4 pb-4">
           <div className="text-xs sm:text-sm font-extrabold tracking-widest text-sky-500 uppercase mb-1">
             {allDestPackages.length > 0
               ? `${allDestPackages.length} ${allDestPackages.length === 1 ? 'TRIP' : 'TRIPS'} AVAILABLE`
