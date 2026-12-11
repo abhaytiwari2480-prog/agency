@@ -400,7 +400,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                 </>
               )}
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 leading-tight">
+            <h1 className="font-sans text-lg sm:text-xl md:text-2xl font-bold text-slate-950 tracking-tight leading-snug">
               {packageItem.name}
             </h1>
           </div>
