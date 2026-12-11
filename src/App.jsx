@@ -31,6 +31,7 @@ export default function App() {
   const [selectedDestination, setSelectedDestination] = useState(null);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [returnDestination, setReturnDestination] = useState(null);
+  const destinationScrollRef = useRef({});
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [downloadPackage, setDownloadPackage] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -64,6 +65,7 @@ export default function App() {
         pushedOverlayHistoryRef.current = true;
       }
     } else if (selectedDestination) {
+      if (selectedDestination.id) destinationScrollRef.current[selectedDestination.id] = 0;
       setSelectedDestination(null);
     } else if (isConciergeOpen) {
       setIsConciergeOpen(false);
@@ -227,11 +229,18 @@ export default function App() {
       {selectedDestination && (
         <DestinationModal
           destination={selectedDestination}
+          initialScrollTop={destinationScrollRef.current[selectedDestination.id] || 0}
           onClose={() => {
+            if (selectedDestination?.id) {
+              destinationScrollRef.current[selectedDestination.id] = 0;
+            }
             setSelectedDestination(null);
             setReturnDestination(null);
           }}
-          onSelectPackage={(pkg) => {
+          onSelectPackage={(pkg, scrollTop = 0) => {
+            if (selectedDestination?.id) {
+              destinationScrollRef.current[selectedDestination.id] = scrollTop;
+            }
             setReturnDestination(selectedDestination);
             setSelectedDestination(null);
             setSelectedPackage(pkg);

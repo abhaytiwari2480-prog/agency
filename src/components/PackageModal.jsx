@@ -783,7 +783,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                     <div className="flex items-start justify-between">
                       <span className="text-base font-semibold text-slate-700 pt-1">Starting from</span>
                       <div className="text-right">
-                        <div className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
+                        <div className="font-sans text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight tabular-nums">
                           ₹ {data.packageTotalINR.toLocaleString('en-IN')}
                         </div>
                         <div className="text-sm text-slate-400 line-through font-medium">
@@ -831,7 +831,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                     Starting From
                   </div>
                   <div className="flex items-center justify-center gap-3">
-                    <span className="font-serif text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    <span className="font-sans text-3xl sm:text-4xl font-extrabold text-white tracking-tight tabular-nums">
                       ₹{perPersonPrice.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -911,7 +911,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
 
                   <div className="flex items-center justify-between text-xs pt-1">
                     <span className="text-slate-500 font-medium">Estimated Total:</span>
-                    <span className="font-serif text-xl font-bold text-slate-900">
+                    <span className="font-sans text-xl font-extrabold text-slate-900 tabular-nums">
                       ₹{totalPrice.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -1010,7 +1010,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
         <div className="lg:hidden shrink-0 z-30 bg-white border-t border-slate-200 px-4 py-3 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
           <div>
             <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block leading-none">Starting from</span>
-            <div className="font-serif text-2xl font-black text-slate-900 leading-tight">
+            <div className="font-sans text-2xl font-extrabold text-slate-900 leading-tight tabular-nums">
               ₹{perPersonPrice.toLocaleString('en-IN')}
             </div>
             <span className="text-[10px] text-slate-500 font-medium">per person</span>
@@ -1086,7 +1086,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                   </div>
                   <div className="pt-2 border-t border-slate-200 flex justify-between text-sm">
                     <span className="font-bold text-slate-700">Estimated Total:</span>
-                    <span className="font-serif font-black text-blue-700">₹{totalPrice.toLocaleString('en-IN')}</span>
+                    <span className="font-sans font-extrabold text-blue-700 tabular-nums">₹{totalPrice.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
 

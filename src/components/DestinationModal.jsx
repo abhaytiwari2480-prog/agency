@@ -1,8 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { X, ArrowRight, Clock, CheckCircle2, ChevronLeft, ShieldCheck } from 'lucide-react';
 import { PACKAGES } from '../data/travelData';
 
-export default function DestinationModal({ destination, onClose, onSelectPackage, onOpenPlanner }) {
+export default function DestinationModal({
+  destination,
+  initialScrollTop = 0,
+  onClose,
+  onSelectPackage,
+  onOpenPlanner,
+}) {
+  const scrollContainerRef = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -11,7 +19,24 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  useLayoutEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || !initialScrollTop) return;
+    el.scrollTop = initialScrollTop;
+    const rafId = window.requestAnimationFrame(() => {
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = initialScrollTop;
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [destination?.id, initialScrollTop]);
+
   if (!destination) return null;
+
+  const handleOpenPackage = (pkg) => {
+    const currentScroll = scrollContainerRef.current ? scrollContainerRef.current.scrollTop : 0;
+    onSelectPackage(pkg, currentScroll);
+  };
 
   // Find all packages for this destination
   const allDestPackages = PACKAGES.filter(p => p.destinationId === destination.id);
@@ -41,7 +66,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="flex-1 overflow-y-auto">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
         {/* Header Section */}
         <div className="px-4 sm:px-10 pt-5 pb-4">
           <div className="text-xs sm:text-sm font-extrabold tracking-widest text-sky-500 uppercase mb-1">
@@ -124,10 +149,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
 
                       {/* Title */}
                       <h3
-                        onClick={() => {
-                          onClose();
-                          onSelectPackage(pkg);
-                        }}
+                        onClick={() => handleOpenPackage(pkg)}
                         className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A] hover:text-sky-600 transition-colors leading-snug cursor-pointer line-clamp-1"
                       >
                         {pkg.name}
@@ -164,10 +186,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
 
                         {/* View Itinerary Button (Refined Luxury Light Sky Blue) */}
                         <button
-                          onClick={() => {
-                            onClose();
-                            onSelectPackage(pkg);
-                          }}
+                          onClick={() => handleOpenPackage(pkg)}
                           className="py-2.5 px-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-sky-500/25 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap text-center"
                         >
                           <span>View Itinerary</span>
