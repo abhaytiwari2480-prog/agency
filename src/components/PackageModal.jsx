@@ -70,7 +70,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
         daysShort: '8 Days',
         priceINR: packageItem.startingPriceINR,
         originalPriceINR: packageItem.originalPriceINR || Math.round((packageItem.startingPriceINR * 1.15) / 100) * 100,
-        image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80',
+        image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90',
         pickup: 'Majnu Ka Tila / Kashmere Gate (08:30 PM)',
         drop: 'Kashmere Gate ISBT (08:00 AM)'
       },
@@ -81,7 +81,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
         daysShort: '7 Days',
         priceINR: Math.max(9999, packageItem.startingPriceINR - 1000),
         originalPriceINR: Math.round((packageItem.startingPriceINR * 1.1) / 100) * 100,
-        image: 'https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80',
+        image: 'https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90',
         pickup: 'Tribune Chowk / Zirakpur (01:00 AM)',
         drop: 'Tribune Chowk (06:00 AM)'
       },
@@ -92,7 +92,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
         daysShort: '8 Days',
         priceINR: packageItem.startingPriceINR + 5000,
         originalPriceINR: Math.round(((packageItem.startingPriceINR + 5000) * 1.15) / 100) * 100,
-        image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80',
+        image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=90',
         pickup: 'CSMT / Airport connection to Delhi Hub',
         drop: 'Mumbai'
       },
@@ -103,7 +103,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
         daysShort: '8 Days',
         priceINR: packageItem.startingPriceINR + 6000,
         originalPriceINR: Math.round(((packageItem.startingPriceINR + 6000) * 1.15) / 100) * 100,
-        image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80',
+        image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=90',
         pickup: 'Kempegowda Airport to Delhi Hub',
         drop: 'Bangalore'
       }
@@ -355,6 +355,8 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                 <img
                   src={packageItem.image}
                   alt={packageItem.name}
+                  decoding="sync"
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
