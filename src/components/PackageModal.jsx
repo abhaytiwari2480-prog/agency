@@ -264,7 +264,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
     window.open(`https://wa.me/918446345207?text=${text}`, '_blank');
   };
 
-  // Handle booking form submission
+  // Handle booking form submission (saves cleanly to Supabase + Google Sheet without WhatsApp redirect)
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
     await savePackageBooking({
@@ -282,17 +282,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
       bookingEmail: bookingEmail.trim()
     });
     setBookingSubmitted(true);
-    setTimeout(() => {
-      handleWhatsAppInquiry();
-    }, 1200);
   };
 
   return (
     <>
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-8 pt-3 sm:pt-8 pb-16 animate-fade-in">
-      <div className="relative w-full max-w-7xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-x-clip border border-slate-200 my-2">
-        {/* Sticky Top Bar (Always visible when scrolling down) */}
-        <div className="sticky top-0 z-40 flex items-center justify-between px-4 sm:px-8 py-3 bg-white/95 backdrop-blur-md border-b border-slate-100 rounded-t-3xl">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex justify-center items-center sm:p-4 md:p-6">
+      <div className="relative w-full h-full sm:h-auto sm:max-h-[92vh] max-w-7xl bg-white text-slate-900 sm:rounded-3xl shadow-2xl overflow-hidden sm:border border-slate-200 flex flex-col">
+        {/* Fixed Top Header Bar (Cleanly above content, never floats over showcase image) */}
+        <div className="shrink-0 z-30 flex items-center justify-between px-4 sm:px-8 py-3 bg-white border-b border-slate-200/80">
           <button
             type="button"
             onClick={onBack || onClose}
@@ -312,7 +309,8 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
           </button>
         </div>
 
-        <div className="p-5 sm:p-8 md:p-10 space-y-6">
+        {/* Scrollable Content Region */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 md:p-10 space-y-6">
 
           {/* =======================================================================
               TOP HEADER (Matching Image 1: Pin + Destination in red/orange, Title)
@@ -927,47 +925,46 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
           </div>
 
           {/* Bottom Back Button */}
-          <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
+          <div className="pt-6 pb-2 border-t border-slate-200 flex items-center justify-between">
             <button
-              onClick={onClose}
+              onClick={onBack || onClose}
               className="text-xs uppercase tracking-[0.18em] font-bold text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2"
             >
-              <span>← Back to Journeys Collection</span>
+              <span>{onBack ? '← Back to Packages' : '← Back to All Places'}</span>
             </button>
             <div className="text-xs text-slate-400">
-              {AGENCY_NAME} Haute Expeditions
+              {AGENCY_NAME}
             </div>
           </div>
+        </div>
 
-          {/* MOBILE STICKY BOTTOM BAR (Visible only on mobile/phone screens) */}
-          <div className="lg:hidden sticky bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 -mx-5 -mb-5 sm:-mx-8 sm:-mb-8 md:-mx-10 md:-mb-10">
-            <div>
-              <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block leading-none">Starting from</span>
-              <div className="font-serif text-2xl font-black text-slate-900 leading-tight">
-                ₹{perPersonPrice.toLocaleString('en-IN')}
-              </div>
-              <span className="text-[10px] text-slate-500 font-medium">per person</span>
+        {/* MOBILE FIXED BOTTOM BAR (Pinned cleanly below scroll container, never floats over content) */}
+        <div className="lg:hidden shrink-0 z-30 bg-white border-t border-slate-200 px-4 py-3 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block leading-none">Starting from</span>
+            <div className="font-serif text-2xl font-black text-slate-900 leading-tight">
+              ₹{perPersonPrice.toLocaleString('en-IN')}
             </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleWhatsAppInquiry}
-                className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center transition-all shadow-sm cursor-pointer"
-                title="Chat on WhatsApp"
-              >
-                <MessageCircle className="w-5 h-5 text-emerald-600" />
-              </button>
-
-              <button
-                onClick={() => setIsBookingModalOpen(true)}
-                className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
-              >
-                <span>Book Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+            <span className="text-[10px] text-slate-500 font-medium">per person</span>
           </div>
 
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleWhatsAppInquiry}
+              className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center transition-all shadow-sm cursor-pointer"
+              title="Chat on WhatsApp"
+            >
+              <MessageCircle className="w-5 h-5 text-emerald-600" />
+            </button>
+
+            <button
+              onClick={() => setIsBookingModalOpen(true)}
+              className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Book Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1072,8 +1069,8 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                     type="submit"
                     className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2 mt-4"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Confirm & Reserve on WhatsApp</span>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Confirm Booking</span>
                   </button>
                 </form>
               </div>
@@ -1083,18 +1080,20 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-slate-900">
-                  Seat Reservation Initiated!
+                  Booking Confirmed!
                 </h3>
-                <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
-                  Thank you, <strong>{bookingName}</strong>. Your reservation request for <strong>{packageItem.name}</strong> has been logged. Our concierge is opening WhatsApp (+91-8446345207) to finalize your booking vouchers.
+                <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+                  Thank you, <strong>{bookingName}</strong>. Your booking request for <strong>{packageItem.name}</strong> has been submitted successfully. Our team will reach out to you on <strong>{bookingPhone}</strong> shortly.
                 </p>
                 <div className="pt-2">
                   <button
-                    onClick={handleWhatsAppInquiry}
-                    className="py-3 px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-md"
+                    onClick={() => {
+                      setIsBookingModalOpen(false);
+                      setBookingSubmitted(false);
+                    }}
+                    className="py-3 px-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-md"
                   >
-                    <MessageCircle className="w-4 h-4 fill-white" />
-                    <span>Open WhatsApp Concierge</span>
+                    <span>Done</span>
                   </button>
                 </div>
               </div>

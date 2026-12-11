@@ -18,11 +18,11 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
   const filteredPackages = allDestPackages;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex justify-center items-start p-2.5 sm:p-6 pt-3 sm:pt-8 pb-16 animate-fade-in">
-      <div className="relative w-full max-w-7xl xl:max-w-[1360px] bg-white rounded-3xl shadow-2xl overflow-x-clip text-[#0F172A] border border-slate-200 my-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-center items-center sm:p-6">
+      <div className="relative w-full h-full sm:h-auto sm:max-h-[92vh] max-w-7xl xl:max-w-[1360px] bg-white sm:rounded-3xl shadow-2xl overflow-hidden text-[#0F172A] sm:border border-slate-200 flex flex-col">
         
-        {/* Sticky Top Bar (Always visible when scrolling down) with Back & Cross X */}
-        <div className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-white/95 backdrop-blur-md border-b border-slate-100 rounded-t-3xl">
+        {/* Fixed Header Bar (Sits cleanly above scrollable content with zero overlap) */}
+        <div className="shrink-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-white border-b border-slate-200/80">
           <button
             onClick={onClose}
             className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group"
@@ -40,8 +40,10 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
           </button>
         </div>
 
+        {/* Scrollable Content Body */}
+        <div className="flex-1 overflow-y-auto">
         {/* Header Section */}
-        <div className="px-4 sm:px-10 pt-4 pb-4">
+        <div className="px-4 sm:px-10 pt-5 pb-4">
           <div className="text-xs sm:text-sm font-extrabold tracking-widest text-sky-500 uppercase mb-1">
             {allDestPackages.length > 0
               ? `${allDestPackages.length} ${allDestPackages.length === 1 ? 'TRIP' : 'TRIPS'} AVAILABLE`
@@ -228,6 +230,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
               </button>
             </div>
           )}
+        </div>
         </div>
 
       </div>

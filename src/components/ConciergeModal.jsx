@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, MessageCircle, CheckCircle2, Sparkles, Globe, MapPin, Calendar, Users } from 'lucide-react';
+import { X, CheckCircle2, Sparkles, Globe, MapPin, Calendar, Users, User, Phone } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 import { saveCustomTripRequest } from '../lib/supabase';
 
@@ -22,19 +22,6 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
   }, [isOpen, initialDestination, mode]);
 
   if (!isOpen) return null;
-
-  const filledLines = [
-    destination.trim() ? `• ${isTrekMode ? 'Trek / Route' : 'Package / Destination'}: ${destination.trim()}` : '',
-    groupSize.trim() ? `• Number of People: ${groupSize.trim()}` : '',
-    dates.trim() ? `• Travel Date & Days: ${dates.trim()}` : '',
-    name.trim() ? `• Name: ${name.trim()}` : ''
-  ].filter(Boolean);
-
-  const whatsappText = encodeURIComponent(
-    isTrekMode
-      ? `Hello Aura Trills! I want to customize a Trek & Camping trip.${filledLines.length ? `\n\n${filledLines.join('\n')}` : ''}`
-      : `Hello Aura Trills! I want to customize a package.${filledLines.length ? `\n\n${filledLines.join('\n')}` : ''}`
-  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -108,13 +95,33 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
             )}
 
             <form onSubmit={handleSubmit} className="space-y-3">
+              {/* 1. Name */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
-                  {isTrekMode
-                    ? 'Trek / Campsite / Route'
-                    : tripScope === 'national'
-                    ? 'Indian Destination / Route'
-                    : 'International Country / City'}
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
+                  <User className="w-3 h-3 text-sky-600" />
+                  <span>Your Name</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter your name"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                />
+              </div>
+
+              {/* 2. Destination */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-sky-600" />
+                  <span>
+                    {isTrekMode
+                      ? 'Trek / Campsite / Route'
+                      : tripScope === 'national'
+                      ? 'Destination'
+                      : 'International Destination'}
+                  </span>
                 </label>
                 <input
                   type="text"
@@ -123,7 +130,7 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder={
                     isTrekMode
-                      ? 'e.g. Hampta Pass, Kedarkantha, Chopta, Triund, Valley of Flowers...'
+                      ? 'e.g. Hampta Pass, Kedarkantha, Chopta, Triund...'
                       : tripScope === 'national'
                       ? 'e.g. Manali, Spiti, Ladakh, Coorg, Kerala...'
                       : 'e.g. Bali, Vietnam, Dubai, Thailand, Europe...'
@@ -132,77 +139,61 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                 />
               </div>
 
+              {/* 3. Number of People & 4. Days of Travel */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-sky-600" />
-                    <span>Dates & Duration</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={dates}
-                    onChange={(e) => setDates(e.target.value)}
-                    placeholder="e.g. 15 Jan, 5 Days"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:outline-none font-medium"
-                  />
-                </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
                     <Users className="w-3 h-3 text-sky-600" />
-                    <span>Travelers / Group</span>
+                    <span>Number of People</span>
                   </label>
                   <input
                     type="text"
+                    required
                     value={groupSize}
                     onChange={(e) => setGroupSize(e.target.value)}
-                    placeholder="e.g. 4 Family Members or 6 Friends"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:outline-none font-medium"
+                    placeholder="e.g. 4"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
+                    <Calendar className="w-3 h-3 text-sky-600" />
+                    <span>Days of Travel</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={dates}
+                    onChange={(e) => setDates(e.target.value)}
+                    placeholder="e.g. 5 Days"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Your Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your Name"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:outline-none font-medium"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">WhatsApp / Phone</label>
-                  <input
-                    type="text"
-                    required
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:outline-none font-medium"
-                  />
-                </div>
+              {/* 5. Mobile / WhatsApp Number */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
+                  <Phone className="w-3 h-3 text-sky-600" />
+                  <span>Phone / WhatsApp Number</span>
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                <a
-                  href={`https://wa.me/918446345207?text=${whatsappText}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Send on WhatsApp</span>
-                </a>
-
+              <div className="pt-2">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="py-3 px-4 bg-[#0F172A] hover:bg-sky-600 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer"
+                  className="w-full py-3.5 px-4 bg-[#0F172A] hover:bg-sky-600 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer"
                 >
-                  {submitting ? 'Saving...' : 'Request Custom Quote'}
+                  {submitting ? 'Submitting...' : 'Request Custom Package'}
                 </button>
               </div>
             </form>
