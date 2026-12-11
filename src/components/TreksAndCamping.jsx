@@ -1,6 +1,6 @@
 import React from 'react';
 import { DESTINATIONS, PACKAGES } from '../data/travelData';
-import { Tent } from 'lucide-react';
+import { Tent, ArrowUpRight } from 'lucide-react';
 
 const TREK_CAMPING_IDS = [
   'hampta-pass',

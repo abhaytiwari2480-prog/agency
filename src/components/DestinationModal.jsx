@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { X, ArrowRight, Clock, CheckCircle2, ChevronLeft, ShieldCheck } from 'lucide-react';
 import { PACKAGES } from '../data/travelData';
 
@@ -221,17 +221,7 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
                 </div>
               </div>
             </div>
-          ) : filteredPackages.length === 0 && (
-            <div className="py-12 text-center text-slate-500">
-              <p className="text-base font-medium">No trips found in this category.</p>
-              <button
-                onClick={() => setActiveCategory('ALL')}
-                className="mt-3 text-xs font-bold text-sky-600 hover:underline cursor-pointer"
-              >
-                View all {allDestPackages.length} trips
-              </button>
-            </div>
-          )}
+          ) : null}
         </div>
         </div>
 

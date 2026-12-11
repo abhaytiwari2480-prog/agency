@@ -13,6 +13,10 @@ class RootErrorBoundary extends React.Component {
     return { hasError: true };
   }
 
+  componentDidCatch(error, errorInfo) {
+    console.error('[AuraTrills] Render error caught:', error, errorInfo);
+  }
+
   render() {
     if (this.state.hasError) {
       return (
