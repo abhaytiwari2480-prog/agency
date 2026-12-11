@@ -288,6 +288,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
   };
 
   return (
+    <>
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-8 pt-3 sm:pt-8 pb-16 animate-fade-in">
       <div className="relative w-full max-w-7xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-x-clip border border-slate-200 my-2">
         {/* Sticky Top Bar (Always visible when scrolling down) */}
@@ -351,30 +352,31 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                 --------------------------------------------------------------------- */}
             <div className="lg:col-span-7 xl:col-span-8 space-y-7">
 
-              {/* 1. Large Showcase Photo (Matching Image 1: Buddha / Snow peak photo) */}
+              {/* 1. Clean Showcase Photo (Zero text overlay clutter) */}
               <div className="relative rounded-2xl overflow-hidden shadow-lg h-72 sm:h-96 md:h-[440px] bg-slate-950">
                 <img
                   src={packageItem.image}
                   alt={packageItem.name}
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-
-                {/* Bottom Route Pill */}
-                {packageItem.route && (
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap items-center gap-1 text-[11px] sm:text-xs text-white bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 font-medium">
-                    <Compass className="w-3.5 h-3.5 text-sky-400 shrink-0 mr-1" />
-                    {packageItem.route.map((stop, idx) => (
-                      <React.Fragment key={idx}>
-                        <span>{stop}</span>
-                        {idx < packageItem.route.length - 1 && (
-                          <span className="text-sky-400 font-bold">&gt;</span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
               </div>
+
+              {/* Clean Professional Route Strip Below Photo */}
+              {packageItem.route && (
+                <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px] font-sans font-medium text-slate-700 tracking-tight">
+                  <Compass className="w-4 h-4 text-sky-600 shrink-0 mr-0.5" />
+                  <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mr-1">Route:</span>
+                  {packageItem.route.map((stop, idx) => (
+                    <React.Fragment key={idx}>
+                      <span className="text-slate-800">{stop}</span>
+                      {idx < packageItem.route.length - 1 && (
+                        <span className="text-sky-500 font-semibold">→</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
 
               {/* 2. Trip Overview Card (Matching Image 2) */}
               <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm">
@@ -968,13 +970,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
 
         </div>
       </div>
+    </div>
 
       {/* =========================================================================
-          INSTANT BOOKING CONFIRMATION MODAL
+          INSTANT BOOKING CONFIRMATION MODAL (Sibling outside animated wrapper so it centers cleanly in viewport)
           ========================================================================= */}
       {isBookingModalOpen && (
-        <div className="fixed inset-0 z-60 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative">
+        <div className="fixed inset-0 z-[70] overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-8 border border-slate-200 shadow-2xl relative my-auto">
             <button
               onClick={() => {
                 setIsBookingModalOpen(false);
@@ -1099,6 +1102,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

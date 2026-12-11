@@ -174,7 +174,8 @@ export function savePackageBooking({
   );
 }
 
-export function saveBrochureLead({ packageId, packageName, destination, guestName, phone, age }) {
+export function saveBrochureLead({ packageId, packageName, destination, guestName, phone, peopleCount, age }) {
+  const count = peopleCount || age;
   return insertRecord(
     'brochure_leads',
     {
@@ -183,16 +184,16 @@ export function saveBrochureLead({ packageId, packageName, destination, guestNam
       destination: destination || null,
       guest_name: guestName,
       phone,
-      age: age ? Number(age) : null
+      age: count ? Number(count) : null
     },
     {
-      lead_type: 'Brochure Download Lead',
+      lead_type: 'PDF Itinerary Request',
       name: guestName,
       phone,
       email: '',
       destination: `${destination || ''} — ${packageName}`.trim(),
-      people_group: age ? `Age: ${age}` : '',
-      details: 'Downloaded itinerary dossier'
+      people_group: count ? `${count} Person(s)` : '',
+      details: `Requested PDF itinerary on WhatsApp: ${phone}`
     }
   );
 }
