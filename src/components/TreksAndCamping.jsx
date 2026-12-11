@@ -1,6 +1,6 @@
 import React from 'react';
 import { DESTINATIONS, PACKAGES } from '../data/travelData';
-import { ArrowUpRight, Tent } from 'lucide-react';
+import { Tent } from 'lucide-react';
 
 const TREK_CAMPING_IDS = [
   'hampta-pass',
@@ -17,7 +17,7 @@ const TREK_CAMPING_IDS = [
   'sar-pass'
 ];
 
-export default function TreksAndCamping({ onSelectDestination, onOpenPlanner }) {
+export default function TreksAndCamping({ onSelectDestination }) {
   const trekDestinations = TREK_CAMPING_IDS
     .map((id) => DESTINATIONS.find((dest) => dest.id === id))
     .filter(Boolean);
@@ -33,7 +33,7 @@ export default function TreksAndCamping({ onSelectDestination, onOpenPlanner }) 
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-4 border-b border-slate-200/80">
+        <div className="mb-6 pb-4 border-b border-slate-200/80">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 mb-1.5">
               <Tent className="w-3.5 h-3.5 text-slate-500" />
@@ -43,15 +43,6 @@ export default function TreksAndCamping({ onSelectDestination, onOpenPlanner }) 
               Treks &amp; Camping
             </h2>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenPlanner && onOpenPlanner('', 'trek')}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-full transition-colors cursor-pointer"
-          >
-            Customize All Treks
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         {/* Treks & Camping Destination Cards Grid — Clean Blank Photo Slots Ready for Photos */}
