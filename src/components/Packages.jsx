@@ -258,7 +258,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     <img
                       src={dest.image}
                       alt={dest.name}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       sizes="(max-width: 640px) 50vw, 33vw"
                       className="w-full h-full object-cover object-center"

@@ -1,23 +1,22 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Packages from './components/Packages';
 import TreksAndCamping from './components/TreksAndCamping';
 import TripMemoriesMarquee from './components/TripMemoriesMarquee';
 import Testimonials from './components/Testimonials';
-import TripPlanner from './components/TripPlanner';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 
-// Modals
-import DestinationModal from './components/DestinationModal';
-import PackageModal from './components/PackageModal';
-import ArticleModal from './components/ArticleModal';
-import SearchModal from './components/SearchModal';
-import ConciergeModal from './components/ConciergeModal';
-import DownloadBrochureModal from './components/DownloadBrochureModal';
-import VisitorEnquiryModal from './components/VisitorEnquiryModal';
+// Code-split modals so initial page load & mobile paint stay fast
+const DestinationModal = lazy(() => import('./components/DestinationModal'));
+const PackageModal = lazy(() => import('./components/PackageModal'));
+const ArticleModal = lazy(() => import('./components/ArticleModal'));
+const SearchModal = lazy(() => import('./components/SearchModal'));
+const ConciergeModal = lazy(() => import('./components/ConciergeModal'));
+const DownloadBrochureModal = lazy(() => import('./components/DownloadBrochureModal'));
+const VisitorEnquiryModal = lazy(() => import('./components/VisitorEnquiryModal'));
 
 // Data
 import { DESTINATIONS } from './data/travelData';
@@ -223,7 +222,8 @@ export default function App() {
         defaultMessage="Hello Aura Trills! I am exploring your website and want to plan a trip. Please share your package options and details."
       />
 
-      {/* INTERACTIVE MODALS */}
+      {/* INTERACTIVE MODALS (Code-split & lazy-loaded on demand) */}
+      <Suspense fallback={null}>
       {selectedDestination && (
         <DestinationModal
           destination={selectedDestination}
@@ -271,12 +271,14 @@ export default function App() {
         />
       )}
 
-      {/* Package Brochure / Itinerary Download Modal with Lead Capture (Name, Phone, Age) */}
-      <DownloadBrochureModal
-        packageItem={downloadPackage}
-        isOpen={!!downloadPackage}
-        onClose={() => setDownloadPackage(null)}
-      />
+      {/* Package Brochure / Itinerary Download Modal with Lead Capture (Name, People, WhatsApp) */}
+      {!!downloadPackage && (
+        <DownloadBrochureModal
+          packageItem={downloadPackage}
+          isOpen={!!downloadPackage}
+          onClose={() => setDownloadPackage(null)}
+        />
+      )}
 
       {selectedArticle && (
         <ArticleModal
@@ -290,40 +292,47 @@ export default function App() {
       )}
 
       {/* Global Interactive Search Modal */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        onSelectDestination={(dest) => {
-          setIsSearchOpen(false);
-          setSelectedDestination(dest);
-        }}
-        onSelectPackage={(pkg) => {
-          setIsSearchOpen(false);
-          setSelectedPackage(pkg);
-        }}
-        onSelectArticle={(article) => {
-          setIsSearchOpen(false);
-          setSelectedArticle(article);
-        }}
-        onOpenPlanner={(query) => {
-          setIsSearchOpen(false);
-          handleOpenPlanner(query);
-        }}
-      />
+      {isSearchOpen && (
+        <SearchModal
+          isOpen={isSearchOpen}
+          onClose={() => setIsSearchOpen(false)}
+          onSelectDestination={(dest) => {
+            setIsSearchOpen(false);
+            setSelectedDestination(dest);
+          }}
+          onSelectPackage={(pkg) => {
+            setIsSearchOpen(false);
+            setSelectedPackage(pkg);
+          }}
+          onSelectArticle={(article) => {
+            setIsSearchOpen(false);
+            setSelectedArticle(article);
+          }}
+          onOpenPlanner={(query) => {
+            setIsSearchOpen(false);
+            handleOpenPlanner(query);
+          }}
+        />
+      )}
 
       {/* Direct Concierge / Customize Packages Modal */}
-      <ConciergeModal
-        isOpen={isConciergeOpen}
-        onClose={() => setIsConciergeOpen(false)}
-        initialDestination={plannerInitialStyle}
-        mode={plannerMode}
-      />
+      {isConciergeOpen && (
+        <ConciergeModal
+          isOpen={isConciergeOpen}
+          onClose={() => setIsConciergeOpen(false)}
+          initialDestination={plannerInitialStyle}
+          mode={plannerMode}
+        />
+      )}
 
       {/* 15-Second Automatic Visitor Enquiry Popup */}
-      <VisitorEnquiryModal
-        isOpen={isVisitorEnquiryOpen}
-        onClose={() => setIsVisitorEnquiryOpen(false)}
-      />
+      {isVisitorEnquiryOpen && (
+        <VisitorEnquiryModal
+          isOpen={isVisitorEnquiryOpen}
+          onClose={() => setIsVisitorEnquiryOpen(false)}
+        />
+      )}
+      </Suspense>
     </div>
   );
 }

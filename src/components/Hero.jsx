@@ -52,10 +52,10 @@ export default function Hero({ onExploreJourneys }) {
               key={scene.id}
               src={scene.image}
               alt={scene.caption}
-              loading="eager"
-              decoding="sync"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding={idx === 0 ? 'sync' : 'async'}
               sizes="100vw"
-              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'

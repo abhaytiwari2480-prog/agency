@@ -158,7 +158,7 @@ export default function TripMemoriesMarquee() {
                 src={item.image}
                 alt={item.title}
                 className="w-full h-full object-cover object-center"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -182,7 +182,7 @@ export default function TripMemoriesMarquee() {
                 src={item.image}
                 alt={item.title}
                 className="w-full h-full object-cover object-center"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
