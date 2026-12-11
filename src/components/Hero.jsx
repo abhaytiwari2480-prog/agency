@@ -55,7 +55,7 @@ export default function Hero({ onExploreJourneys }) {
               loading={idx === 0 ? 'eager' : 'lazy'}
               decoding={idx === 0 ? 'sync' : 'async'}
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out brightness-[1.03] contrast-[1.04] saturate-[1.06] ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out contrast-[1.03] saturate-[1.04] ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -63,10 +63,10 @@ export default function Hero({ onExploreJourneys }) {
             />
           ))}
 
-          {/* Cool, light-balanced scrims preserving HD sky & snow crispness while keeping text clear */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-slate-950/25 via-transparent to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute inset-y-0 left-0 w-full md:w-1/2 bg-gradient-to-r from-slate-950/50 via-slate-950/20 to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-slate-950/50 via-slate-950/15 to-transparent z-10 pointer-events-none"></div>
+          {/* Minimal edge-only scrims so the HD photography stays vibrant, sharp, and natural */}
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <div className="absolute inset-y-0 left-0 w-4/5 md:w-1/2 bg-gradient-to-r from-slate-950/40 via-slate-950/12 to-transparent z-10 pointer-events-none"></div>
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
         </div>
 
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
