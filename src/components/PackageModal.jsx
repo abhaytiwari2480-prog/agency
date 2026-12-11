@@ -32,6 +32,41 @@ import {
 } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 
+function normalizeCancellationPolicyItem(item) {
+  if (item && typeof item === 'object') {
+    return {
+      timing: item.timing || '',
+      note: item.note || '',
+      refund: item.refund || 'Policy',
+    };
+  }
+  const text = String(item || '').trim();
+  const colonIdx = text.indexOf(':');
+  const timing = colonIdx > -1 ? text.slice(0, colonIdx).trim() : 'Cancellation Window';
+  const rest = colonIdx > -1 ? text.slice(colonIdx + 1).trim() : text;
+
+  let refund = 'See Note';
+  let note = rest;
+
+  if (/^full refund\s*\((.+)\)$/i.test(rest)) {
+    const match = rest.match(/^full refund\s*\((.+)\)$/i);
+    refund = 'Full Refund';
+    note = match[1].trim();
+  } else if (/full refund/i.test(rest)) {
+    refund = 'Full Refund';
+  } else if (/\b(\d+)\s*%/i.test(rest)) {
+    const match = rest.match(/\b(\d+)\s*%/i);
+    refund = `${match[1]}% Refund`;
+  } else if (/no\s*refund/i.test(rest)) {
+    refund = 'No Refund';
+    note = /^no\s*refund$/i.test(rest)
+      ? 'Non-refundable due to advance hotel & transport blocking'
+      : rest;
+  }
+
+  return { timing, note, refund };
+}
+
 export default function PackageModal({ packageItem, onClose, onBack, onOpenPlanner, onDownloadPackage }) {
   // Key state hooks
   const [selectedCityId, setSelectedCityId] = useState('');
@@ -48,7 +83,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
   const [bookingPhone, setBookingPhone] = useState('');
   const [bookingEmail, setBookingEmail] = useState('');
   const [bookingPhoneError, setBookingPhoneError] = useState('');
-  const [bookingSnapshot, setBookingSnapshot] = useState(null);
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
 
   const openBookingModal = () => {
@@ -56,7 +90,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
     setBookingPhone('');
     setBookingEmail('');
     setBookingPhoneError('');
-    setBookingSnapshot(null);
     setBookingSubmitted(false);
     setIsBookingModalOpen(true);
   };
@@ -64,11 +97,17 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
   // Close modal on Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isBookingModalOpen) {
+          setIsBookingModalOpen(false);
+          return;
+        }
+        (onBack || onClose)();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isBookingModalOpen, onBack, onClose]);
 
   // Comprehensive data preparation with intelligent fallbacks
   const data = useMemo(() => {
@@ -178,12 +217,13 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
     ];
 
     // Cancellation policy
-    const cancellationPolicy = packageItem.cancellationPolicy || [
+    const rawCancellationPolicy = packageItem.cancellationPolicy || [
       { timing: 'More than 30 Days before departure', refund: '90% Refund', note: 'Or 100% Aura Trills Expedition Voucher valid for 12 months' },
       { timing: '21 to 30 Days before departure', refund: '75% Refund', note: 'Direct refund to source payment method within 5-7 working days' },
       { timing: '11 to 20 Days before departure', refund: '50% Refund', note: 'Standard processing deduction applies' },
       { timing: '0 to 10 Days before departure', refund: 'Non-refundable', note: 'Due to advance fleet and high-camp blocking' }
     ];
+    const cancellationPolicy = rawCancellationPolicy.map(normalizeCancellationPolicyItem);
 
     // Important notes
     const importantNotes = packageItem.importantNotes || [
@@ -304,7 +344,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
       bookingPhone: cleanPhone,
       bookingEmail: cleanEmail
     });
-    setBookingSnapshot({ name: cleanName, phone: cleanPhone });
     setBookingName('');
     setBookingPhone('');
     setBookingEmail('');
@@ -328,9 +367,9 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={onBack || onClose}
             className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-xs"
-            aria-label="Close modal"
+            aria-label="Close package details"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1121,15 +1160,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                 <h3 className="font-serif text-2xl font-bold text-slate-900">
                   Booking Confirmed!
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                  Thank you, <strong>{bookingSnapshot?.name}</strong>. Your booking request for <strong>{packageItem.name}</strong> has been submitted successfully. Our team will reach out to you on <strong>{bookingSnapshot?.phone}</strong> shortly.
+                <p className="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+                  Our team will connect with you shortly.
                 </p>
                 <div className="pt-2">
                   <button
                     onClick={() => {
                       setIsBookingModalOpen(false);
                       setBookingSubmitted(false);
-                      setBookingSnapshot(null);
                     }}
                     className="py-3 px-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-md"
                   >
