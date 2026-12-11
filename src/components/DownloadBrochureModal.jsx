@@ -1,16 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { X, Download, User, Phone, Users, CheckCircle2, ShieldCheck, Package, MessageCircle } from 'lucide-react';
 import { saveBrochureLead } from '../lib/supabase';
+import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
 
 export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [peopleCount, setPeopleCount] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [submittedInfo, setSubmittedInfo] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
+      setName('');
+      setPhone('');
+      setPeopleCount('');
+      setPhoneError('');
+      setSubmittedInfo(null);
       setSubmitted(false);
       setSubmitting(false);
     }
@@ -30,18 +38,31 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
 
   const handleDownloadSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !peopleCount || submitting) return;
+    if (!name.trim() || !peopleCount || submitting) return;
+    if (!isValidTenDigitPhone(phone)) {
+      setPhoneError(PHONE_ERROR_MESSAGE);
+      return;
+    }
+    setPhoneError('');
     setSubmitting(true);
+
+    const cleanName = name.trim();
+    const cleanPhone = phone.trim();
+    const cleanPeople = peopleCount;
 
     await saveBrochureLead({
       packageId: packageItem.id,
       packageName: packageItem.name,
       destination: packageItem.destination,
-      guestName: name.trim(),
-      phone: phone.trim(),
-      peopleCount
+      guestName: cleanName,
+      phone: cleanPhone,
+      peopleCount: cleanPeople
     });
 
+    setSubmittedInfo({ name: cleanName, phone: cleanPhone, peopleCount: cleanPeople });
+    setName('');
+    setPhone('');
+    setPeopleCount('');
     setSubmitting(false);
     setSubmitted(true);
   };
@@ -92,7 +113,7 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
             </div>
 
             {/* Form */}
-            <form onSubmit={handleDownloadSubmit} className="space-y-3.5">
+            <form onSubmit={handleDownloadSubmit} autoComplete="off" className="space-y-3.5">
               {/* Full Name */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
@@ -111,7 +132,7 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
                 </div>
               </div>
 
-              {/* Number of People */}
+              {/* Number of People (Digits Only) */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Number of People *
@@ -119,19 +140,18 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
                 <div className="relative">
                   <Users className="w-4 h-4 absolute left-3.5 top-3 text-sky-500" />
                   <input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     required
-                    min="1"
-                    max="100"
                     value={peopleCount}
-                    onChange={(e) => setPeopleCount(e.target.value)}
+                    onChange={(e) => setPeopleCount(sanitizeDigits(e.target.value))}
                     placeholder="e.g. 4"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-medium"
                   />
                 </div>
               </div>
 
-              {/* WhatsApp Number */}
+              {/* WhatsApp Number (10+ Digits Required) */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   WhatsApp Number *
@@ -140,13 +160,23 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
                   <Phone className="w-4 h-4 absolute left-3.5 top-3 text-emerald-600" />
                   <input
                     type="tel"
+                    inputMode="numeric"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-medium"
+                    onChange={(e) => {
+                      const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                      setPhone(clean);
+                      if (phoneError && clean.length >= 10) setPhoneError('');
+                    }}
+                    placeholder="10-digit WhatsApp number"
+                    className={`w-full bg-slate-50 border rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all font-medium ${
+                      phoneError ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
+                    }`}
                   />
                 </div>
+                {phoneError && (
+                  <p className="mt-1 text-[11px] font-medium text-rose-600">{phoneError}</p>
+                )}
               </div>
 
               {/* Privacy Assurance */}
@@ -178,11 +208,11 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
             </div>
 
             <h4 className="font-sans text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
-              Thank You, {name}!
+              Thank You, {submittedInfo?.name}!
             </h4>
 
             <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed max-w-sm mx-auto">
-              You will soon get your itinerary PDF for <strong className="text-slate-900">{packageItem.name}</strong> on your WhatsApp number <strong className="text-emerald-700">{phone}</strong>.
+              You will soon get your itinerary PDF for <strong className="text-slate-900">{packageItem.name}</strong> on your WhatsApp number <strong className="text-emerald-700">{submittedInfo?.phone}</strong>.
             </p>
 
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-slate-700 space-y-1.5">
@@ -192,22 +222,22 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Name:</span>
-                <span className="text-slate-900 font-bold">{name}</span>
+                <span className="text-slate-900 font-bold">{submittedInfo?.name}</span>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Number of People:</span>
-                <span className="text-slate-900 font-bold">{peopleCount} Person(s)</span>
+                <span className="text-slate-900 font-bold">{submittedInfo?.peopleCount} Person(s)</span>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">WhatsApp No:</span>
-                <span className="text-slate-900 font-bold">{phone}</span>
+                <span className="text-slate-900 font-bold">{submittedInfo?.phone}</span>
               </div>
             </div>
 
             <div className="pt-1 flex flex-col sm:flex-row gap-2.5 justify-center">
               <a
                 href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                  `Hello Aura Trills! Please share the itinerary PDF for *${packageItem.name}* (${peopleCount} Person(s)).`
+                  `Hello Aura Trills! Please share the itinerary PDF for *${packageItem.name}* (${submittedInfo?.peopleCount} Person(s)).`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

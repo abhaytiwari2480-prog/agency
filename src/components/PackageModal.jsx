@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { savePackageBooking } from '../lib/supabase';
+import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
 import {
   X,
   Clock,
@@ -46,7 +47,19 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
   const [bookingName, setBookingName] = useState('');
   const [bookingPhone, setBookingPhone] = useState('');
   const [bookingEmail, setBookingEmail] = useState('');
+  const [bookingPhoneError, setBookingPhoneError] = useState('');
+  const [bookingSnapshot, setBookingSnapshot] = useState(null);
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  const openBookingModal = () => {
+    setBookingName('');
+    setBookingPhone('');
+    setBookingEmail('');
+    setBookingPhoneError('');
+    setBookingSnapshot(null);
+    setBookingSubmitted(false);
+    setIsBookingModalOpen(true);
+  };
 
   // Close modal on Escape
   useEffect(() => {
@@ -267,6 +280,16 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
   // Handle booking form submission (saves cleanly to Supabase + Google Sheet without WhatsApp redirect)
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
+    if (!isValidTenDigitPhone(bookingPhone)) {
+      setBookingPhoneError(PHONE_ERROR_MESSAGE);
+      return;
+    }
+    setBookingPhoneError('');
+
+    const cleanName = bookingName.trim();
+    const cleanPhone = bookingPhone.trim();
+    const cleanEmail = bookingEmail.trim();
+
     await savePackageBooking({
       packageId: packageItem.id,
       packageName: packageItem.name,
@@ -277,10 +300,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
       pickupPoint,
       dropPoint,
       estimatedTotalInr: totalPrice,
-      bookingName: bookingName.trim(),
-      bookingPhone: bookingPhone.trim(),
-      bookingEmail: bookingEmail.trim()
+      bookingName: cleanName,
+      bookingPhone: cleanPhone,
+      bookingEmail: cleanEmail
     });
+    setBookingSnapshot({ name: cleanName, phone: cleanPhone });
+    setBookingName('');
+    setBookingPhone('');
+    setBookingEmail('');
     setBookingSubmitted(true);
   };
 
@@ -730,7 +757,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                   </div>
 
                   <button
-                    onClick={() => setIsBookingModalOpen(true)}
+                    onClick={openBookingModal}
                     className="w-full py-4 bg-[#FF5C39] hover:bg-[#E04F2E] text-white font-bold text-base rounded-xl transition-all shadow-md shadow-orange-500/20 active:scale-[0.98] cursor-pointer"
                   >
                     Enquire Now
@@ -853,7 +880,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                   {/* Action Buttons */}
                   <div className="space-y-3 pt-2">
                     <button
-                      onClick={() => setIsBookingModalOpen(true)}
+                      onClick={openBookingModal}
                       className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all duration-300 shadow-xl hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Book Now</span>
@@ -960,7 +987,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
             </button>
 
             <button
-              onClick={() => setIsBookingModalOpen(true)}
+              onClick={openBookingModal}
               className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
             >
               <span>Book Now</span>
@@ -1025,7 +1052,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                 </div>
 
                 {/* Traveler Contact Form */}
-                <form onSubmit={handleBookingSubmit} className="space-y-3.5">
+                <form onSubmit={handleBookingSubmit} autoComplete="off" className="space-y-3.5">
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                       Lead Traveler Name *
@@ -1046,12 +1073,22 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
                       required
                       value={bookingPhone}
-                      onChange={(e) => setBookingPhone(e.target.value)}
-                      placeholder="+91 84463 45207"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                      onChange={(e) => {
+                        const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                        setBookingPhone(clean);
+                        if (bookingPhoneError && clean.length >= 10) setBookingPhoneError('');
+                      }}
+                      placeholder="10-digit mobile number (e.g. 9876543210)"
+                      className={`w-full p-3 rounded-xl bg-slate-50 border text-xs font-semibold text-slate-900 focus:outline-none ${
+                        bookingPhoneError ? 'border-rose-500 focus:border-rose-500' : 'border-slate-200 focus:border-blue-500'
+                      }`}
                     />
+                    {bookingPhoneError && (
+                      <p className="mt-1 text-[11px] font-medium text-rose-600">{bookingPhoneError}</p>
+                    )}
                   </div>
 
                   <div>
@@ -1085,13 +1122,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                   Booking Confirmed!
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                  Thank you, <strong>{bookingName}</strong>. Your booking request for <strong>{packageItem.name}</strong> has been submitted successfully. Our team will reach out to you on <strong>{bookingPhone}</strong> shortly.
+                  Thank you, <strong>{bookingSnapshot?.name}</strong>. Your booking request for <strong>{packageItem.name}</strong> has been submitted successfully. Our team will reach out to you on <strong>{bookingSnapshot?.phone}</strong> shortly.
                 </p>
                 <div className="pt-2">
                   <button
                     onClick={() => {
                       setIsBookingModalOpen(false);
                       setBookingSubmitted(false);
+                      setBookingSnapshot(null);
                     }}
                     className="py-3 px-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-md"
                   >

@@ -2,22 +2,32 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Sparkles, Globe, MapPin, Calendar, Users, User, Phone } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 import { saveCustomTripRequest } from '../lib/supabase';
+import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
 
 export default function ConciergeModal({ isOpen, onClose, initialDestination = '', mode = 'package' }) {
   const isTrekMode = mode === 'trek';
   const [tripScope, setTripScope] = useState('national');
-  const [destination, setDestination] = useState(typeof initialDestination === 'string' ? initialDestination : '');
+  const [destination, setDestination] = useState('');
   const [dates, setDates] = useState('');
   const [groupSize, setGroupSize] = useState('');
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [submittedInfo, setSubmittedInfo] = useState(null);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setDestination(typeof initialDestination === 'string' ? initialDestination : '');
+      setDates('');
+      setGroupSize('');
+      setName('');
+      setContact('');
+      setPhoneError('');
+      setSubmittedInfo(null);
       setSent(false);
+      setSubmitting(false);
     }
   }, [isOpen, initialDestination, mode]);
 
@@ -26,21 +36,42 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (submitting) return;
+    if (!isValidTenDigitPhone(contact)) {
+      setPhoneError(PHONE_ERROR_MESSAGE);
+      return;
+    }
+    setPhoneError('');
     setSubmitting(true);
+
+    const destClean = destination.trim();
+    const datesClean = dates.trim();
+    const groupClean = groupSize.trim();
+    const nameClean = name.trim();
+    const contactClean = contact.trim();
+
     await saveCustomTripRequest({
       mode: isTrekMode ? 'trek' : 'package',
       tripScope: isTrekMode ? 'trek' : tripScope,
-      destination: destination.trim(),
-      dates: dates.trim(),
-      groupSize: groupSize.trim(),
-      name: name.trim(),
-      contact: contact.trim()
+      destination: destClean,
+      dates: datesClean,
+      groupSize: groupClean,
+      name: nameClean,
+      contact: contactClean
     });
+
+    setSubmittedInfo({ destination: destClean, contact: contactClean });
+    setDestination('');
+    setDates('');
+    setGroupSize('');
+    setName('');
+    setContact('');
     setSubmitting(false);
     setSent(true);
     setTimeout(() => {
-      setTimeout(onClose, 2500);
-    }, 1000);
+      setSent(false);
+      setSubmittedInfo(null);
+      onClose();
+    }, 2600);
   };
 
   return (
@@ -94,7 +125,7 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3">
               {/* 1. Name */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
@@ -148,9 +179,10 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                   </label>
                   <input
                     type="text"
+                    inputMode="numeric"
                     required
                     value={groupSize}
-                    onChange={(e) => setGroupSize(e.target.value)}
+                    onChange={(e) => setGroupSize(sanitizeDigits(e.target.value))}
                     placeholder="e.g. 4"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
                   />
@@ -179,12 +211,22 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                 </label>
                 <input
                   type="tel"
+                  inputMode="numeric"
                   required
                   value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                  placeholder="+91 98765 43210"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                  onChange={(e) => {
+                    const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                    setContact(clean);
+                    if (phoneError && clean.length >= 10) setPhoneError('');
+                  }}
+                  placeholder="10-digit number (e.g. 9876543210)"
+                  className={`w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none font-medium ${
+                    phoneError ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
+                  }`}
                 />
+                {phoneError && (
+                  <p className="mt-1 text-[11px] font-medium text-rose-600">{phoneError}</p>
+                )}
               </div>
 
               <div className="pt-2">
@@ -203,9 +245,9 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
             <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-3 shadow-xs">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="font-sans text-2xl font-extrabold text-slate-900">Custom Request Received</h4>
+            <h4 className="font-sans text-2xl font-extrabold text-slate-900">Custom Request Sent!</h4>
             <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed max-w-sm mx-auto">
-              Our team will share your customized {isTrekMode ? 'trek & camping' : tripScope} itinerary for <strong className="text-slate-900">{destination || 'your trip'}</strong> on <strong className="text-slate-900">{contact}</strong> shortly. Thank you for choosing {AGENCY_NAME}!
+              Your custom {isTrekMode ? 'trek & camping' : tripScope} request for <strong className="text-slate-900">{submittedInfo?.destination || 'your trip'}</strong> has been sent. Our team will reach out on <strong className="text-slate-900">{submittedInfo?.contact}</strong> shortly!
             </p>
           </div>
         )}

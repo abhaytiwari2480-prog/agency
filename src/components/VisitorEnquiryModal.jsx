@@ -1,49 +1,72 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, MapPin, Users, Phone, User } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 import { saveVisitorEnquiry } from '../lib/supabase';
+import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
 
 export default function VisitorEnquiryModal({ isOpen, onClose }) {
   const [name, setName] = useState('');
   const [destination, setDestination] = useState('');
   const [peopleCount, setPeopleCount] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [submittedInfo, setSubmittedInfo] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setName('');
+      setDestination('');
+      setPeopleCount('');
+      setPhone('');
+      setPhoneError('');
+      setSubmittedInfo(null);
+      setSubmitted(false);
+      setSubmitting(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !destination.trim() || !peopleCount || !phone.trim() || submitting) return;
+    if (!name.trim() || !destination.trim() || !peopleCount || submitting) return;
+    if (!isValidTenDigitPhone(phone)) {
+      setPhoneError(PHONE_ERROR_MESSAGE);
+      return;
+    }
+    setPhoneError('');
     setSubmitting(true);
 
+    const cleanName = name.trim();
+    const cleanDest = destination.trim();
+    const cleanPhone = phone.trim();
+    const cleanPeople = peopleCount;
+
     try {
-      const existing = JSON.parse(localStorage.getItem('aura_visitor_enquiries') || '[]');
-      existing.push({
-        name: name.trim(),
-        destination: destination.trim(),
-        peopleCount,
-        phone: phone.trim(),
-        submittedAt: new Date().toISOString()
-      });
-      localStorage.setItem('aura_visitor_enquiries', JSON.stringify(existing));
       sessionStorage.setItem('aura_enquiry_dismissed', '1');
     } catch {
       // ignore storage errors in private browsing
     }
 
     await saveVisitorEnquiry({
-      name: name.trim(),
-      destination: destination.trim(),
-      peopleCount,
-      phone: phone.trim()
+      name: cleanName,
+      destination: cleanDest,
+      peopleCount: cleanPeople,
+      phone: cleanPhone
     });
 
+    setSubmittedInfo({ destination: cleanDest, peopleCount: cleanPeople, phone: cleanPhone });
+    setName('');
+    setDestination('');
+    setPeopleCount('');
+    setPhone('');
     setSubmitting(false);
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
+      setSubmittedInfo(null);
       onClose();
     }, 2400);
   };
@@ -88,7 +111,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3.5 text-left">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5 text-left">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-sky-600" />
@@ -126,11 +149,11 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                     <span>No. of People</span>
                   </label>
                   <input
-                    type="number"
-                    min="1"
+                    type="text"
+                    inputMode="numeric"
                     required
                     value={peopleCount}
-                    onChange={(e) => setPeopleCount(e.target.value)}
+                    onChange={(e) => setPeopleCount(sanitizeDigits(e.target.value))}
                     placeholder="e.g. 4"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
                   />
@@ -143,12 +166,22 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                   </label>
                   <input
                     type="tel"
+                    inputMode="numeric"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
+                    onChange={(e) => {
+                      const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                      setPhone(clean);
+                      if (phoneError && clean.length >= 10) setPhoneError('');
+                    }}
+                    placeholder="10-digit mobile no."
+                    className={`w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all ${
+                      phoneError ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
+                    }`}
                   />
+                  {phoneError && (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600">{phoneError}</p>
+                  )}
                 </div>
               </div>
 
@@ -168,7 +201,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
             </div>
             <h4 className="font-sans text-xl font-bold text-slate-800">Thank You!</h4>
             <p className="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto leading-relaxed">
-              We’ve received your request for <strong className="text-slate-700">{destination}</strong> ({peopleCount} {Number(peopleCount) === 1 ? 'person' : 'people'}). Our team will reach out on <strong className="text-slate-700">{phone}</strong> shortly.
+              We’ve sent your request for <strong className="text-slate-700">{submittedInfo?.destination}</strong> ({submittedInfo?.peopleCount} {Number(submittedInfo?.peopleCount) === 1 ? 'person' : 'people'}). Our team will reach out on <strong className="text-slate-700">{submittedInfo?.phone}</strong> shortly.
             </p>
           </div>
         )}
