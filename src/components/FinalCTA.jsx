@@ -13,7 +13,9 @@ export default function FinalCTA({ onPlanJourney }) {
         <img
           src="/hero-alpine-trekker-back.jpg"
           alt="Hiker overlooking snow-capped peaks and emerald valley"
-          className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.04]"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center"
         />
         {/* Soft balanced coastal-slate scrim — preserves bright sky & valley while keeping text crisp */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/45 via-slate-900/50 to-slate-950/65"></div>

@@ -152,13 +152,14 @@ export default function TripMemoriesMarquee() {
             <div
               key={`${item.id}-${idx}`}
               onClick={() => setSelectedMemory(item)}
-              className="group relative w-56 sm:w-64 h-48 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-lg border border-white/10 hover:border-[var(--theme-gold)] transition-all duration-300 hover:scale-[1.03] shrink-0 bg-slate-900"
+              className="group relative w-56 sm:w-64 h-48 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-lg border border-white/10 hover:border-[var(--theme-gold)] transition-colors duration-300 shrink-0 bg-slate-900"
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                loading="lazy"
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                decoding="async"
               />
             </div>
           ))}
@@ -175,13 +176,14 @@ export default function TripMemoriesMarquee() {
             <div
               key={`${item.id}-${idx}`}
               onClick={() => setSelectedMemory(item)}
-              className="group relative w-56 sm:w-64 h-48 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-lg border border-white/10 hover:border-[var(--theme-gold)] transition-all duration-300 hover:scale-[1.03] shrink-0 bg-slate-900"
+              className="group relative w-56 sm:w-64 h-48 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-lg border border-white/10 hover:border-[var(--theme-gold)] transition-colors duration-300 shrink-0 bg-slate-900"
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                loading="lazy"
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                decoding="async"
               />
             </div>
           ))}

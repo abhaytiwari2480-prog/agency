@@ -43,19 +43,20 @@ export default function Hero({ onExploreJourneys }) {
 
   return (
     <div id="hero" className="bg-[#F7F9FB]">
-      {/* Full-Width Tall Majestic Hero Showcase — Crisp HD Vistas with Minimalist Bottom Transition */}
-      <section className="relative w-full h-[62vh] min-h-[430px] max-h-[520px] sm:h-[74vh] sm:min-h-[520px] lg:h-[78vh] lg:max-h-[700px] flex flex-col justify-end sm:justify-center overflow-hidden text-white">
-        {/* Crisp Full-HD Background Images — Instant First-Paint Render (No Hidden Delay) */}
+      {/* Full-Width Tall Majestic Hero Showcase — Crisp HD Vistas matching 16:9 proportions */}
+      <section className="relative w-full h-[48vh] min-h-[300px] max-h-[380px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-end sm:justify-center overflow-hidden text-white">
+        {/* Crisp Full-HD Background Images — Eager Native Decode Without Filter Blur */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
           {HERO_SCENES.map((scene, idx) => (
             <img
               key={scene.id}
               src={scene.image}
               alt={scene.caption}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              decoding={idx === 0 ? 'sync' : 'async'}
-              fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out contrast-[1.03] saturate-[1.04] ${
+              loading="eager"
+              decoding="sync"
+              sizes="100vw"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -139,7 +140,9 @@ export default function Hero({ onExploreJourneys }) {
                   <img
                     src={scene.image}
                     alt={scene.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-[1.03] contrast-[1.04]"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 text-left">

@@ -74,12 +74,14 @@ export default function DestinationModal({ destination, onClose, onSelectPackage
                     <img
                       src={pkg.image}
                       alt={pkg.name}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                      sizes="(max-width: 640px) 100vw, 390px"
+                      className="w-full h-full object-cover object-center"
                       onError={(e) => {
                         if (pkg.destinationId === 'meghalaya') {
                           e.currentTarget.src = '/meghalaya.jpg';
                         } else if (pkg.destinationId === 'spiti') {
-                          e.currentTarget.src = '/spiti.jpg';
+                          e.currentTarget.src = '/spiti-valley-new.jpg';
                         }
                       }}
                     />

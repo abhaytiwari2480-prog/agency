@@ -74,8 +74,10 @@ export default function TreksAndCamping({ onSelectDestination, onOpenPlanner }) 
                     <img
                       src={dest.image}
                       alt={dest.name}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
+                      className="w-full h-full object-cover object-center"
                       loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 640px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent transition-opacity duration-300 group-hover:from-slate-950/75 pointer-events-none"></div>
                   </>

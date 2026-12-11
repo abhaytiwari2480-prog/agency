@@ -254,12 +254,14 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
               >
                 {dest.image && (
                   <>
-                    {/* Full-bleed Photo with Gentle Zoom on Hover */}
+                    {/* Full-bleed Crisp Native-Resolution Photo */}
                     <img
                       src={dest.image}
                       alt={dest.name}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                      className="w-full h-full object-cover object-center"
                       onError={(e) => {
                         if (dest.id === 'meghalaya') {
                           e.currentTarget.src = '/meghalaya.jpg';

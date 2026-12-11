@@ -17,7 +17,7 @@ export const DESTINATIONS = [
     image: "/pkg-manali.jpg",
     gallery: [
       "/pkg-manali.jpg",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "6 Days / 5 Nights",
     startingPriceINR: 7999,
@@ -80,7 +80,7 @@ export const DESTINATIONS = [
     gallery: [
       "/spiti-valley-new.jpg",
       "/spiti-key-monastery.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "8 Days / 7 Nights",
     startingPriceINR: 17499,
@@ -111,7 +111,7 @@ export const DESTINATIONS = [
     image: "/ladakh.jpg",
     gallery: [
       "/ladakh.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "7 Days / 6 Nights",
     startingPriceINR: 19999,
@@ -142,7 +142,7 @@ export const DESTINATIONS = [
     image: "/pkg-udaipur.jpg",
     gallery: [
       "/pkg-udaipur.jpg",
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "4 Days / 3 Nights",
     startingPriceINR: 3200,
@@ -173,7 +173,7 @@ export const DESTINATIONS = [
     image: "/pkg-pachmarhi.jpg",
     gallery: [
       "/pkg-pachmarhi.jpg",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "3 Days / 2 Nights",
     startingPriceINR: 4999,
@@ -232,7 +232,7 @@ export const DESTINATIONS = [
     image: "/pkg-kashmir.jpg",
     gallery: [
       "/pkg-kashmir.jpg",
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "6 Days / 5 Nights",
     startingPriceINR: 13999,
@@ -262,8 +262,8 @@ export const DESTINATIONS = [
     description: "A trip to Meghalaya, the “Abode of Clouds,” is a journey into pristine nature, vibrant culture, and breathtaking landscapes. Famous for its living root bridges in Cherrapunji and Mawlynnong, the state showcases nature's wonders at their best. Shillong charms with rolling hills and waterfalls, while Dawki mesmerizes with its transparent river.",
     image: "/meghalaya.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "6 Days / 5 Nights",
     startingPriceINR: 19000,
@@ -291,11 +291,11 @@ export const DESTINATIONS = [
     headline: "Sun, Sand & Portuguese Heritage",
     tagline: "Golden beaches of Baga & Vagator, 17th-century Fort Aguada, Old Goa cathedrals, and Mandovi river sunset boat cruise.",
     description: "Explore the vibrant charm of Goa with this 4 Days / 3 Nights Goa Package, perfectly combining the highlights of North Goa and South Goa. Enjoy the lively beaches, nightlife and famous attractions of North Goa, including places like Calangute Beach, Baga Beach, Anjuna Beach, Vagator Beach and Fort Aguada. Discover the peaceful and cultural side of South Goa with visits to Miramar Beach, Dona Paula, Basilica of Bom Jesus, Se Cathedral, Mangueshi Temple and Mandovi River sunset cruise.",
-    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "4 Days / 3 Nights",
     startingPriceINR: 10320,
@@ -541,8 +541,8 @@ export const DESTINATIONS = [
     description: "Dubai reimagined through a lens of curated distinction. Stay inside protected sand reserves where gazelles roam past your private pool, dine at Michelin three-star tasting rooms, and cruise along the marina on a 90-foot Sunseeker yacht.",
     image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "5 Days / 4 Nights",
     startingPriceINR: 145000,
@@ -572,8 +572,8 @@ export const DESTINATIONS = [
     description: "Awaken to the sound of crashing waves against Uluwatu's limestone cliffs or the tranquil chant of river priests in Ubud. Private villas perched over sacred river gorges, private purification ceremonies with high priests, and farm-to-table organic dining under bamboo domes.",
     image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "7 Days / 6 Nights",
     startingPriceINR: 125000,
@@ -603,8 +603,8 @@ export const DESTINATIONS = [
     description: "The pinnacle of barefoot luxury. Land via private twin-otter seaplane directly into your lagoon villa. Dive with gentle manta rays guided by marine biologists, sleep beneath retractable roofs revealing the southern constellations, and dine at undersea glass salons.",
     image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "5 Days / 4 Nights",
     startingPriceINR: 275000,
@@ -634,9 +634,9 @@ export const DESTINATIONS = [
     description: "A celebration of European refinement. Glide across Lake Como in an authentic mahogany Riva boat to private 16th-century villa gardens, board the Excellence Class panoramic train through alpine glaciers, and lodge in legendary grand hotels where kings and poets wrote history.",
     image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "10 Days / 9 Nights",
     startingPriceINR: 420000,
@@ -666,8 +666,8 @@ export const DESTINATIONS = [
     description: "Experience Thailand through the discreet lens of aristocracy. Retreat to secluded private pool villas overlooking the limestone towers of Phang Nga, practice mindfulness in centuries-old Chiang Mai temples, and savor royal Thai culinary masterpieces crafted by former palace chefs.",
     image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "6 Days / 5 Nights",
     startingPriceINR: 110000,
@@ -697,8 +697,8 @@ export const DESTINATIONS = [
     description: "Traverse Vietnam's timeless beauty from French-colonial tree-lined boulevards and historic tunnels to dramatic stone bridges held aloft by giant stone hands in the mountain clouds.",
     image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "8 Days / 7 Nights",
     startingPriceINR: 44999,
@@ -728,8 +728,8 @@ export const DESTINATIONS = [
     description: "The world's only carbon-negative kingdom, where Gross National Happiness guides daily life. Hike through pine-scented valleys to cliffside sacred sanctuaries and ancient fortresses.",
     image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "7 Days / 6 Nights",
     startingPriceINR: 30999,
@@ -759,8 +759,8 @@ export const DESTINATIONS = [
     description: "Kazakhstan's cultural jewel at the base of the towering Tien Shan mountains. Contrast dramatic crimson sandstone canyons with serene turquoise alpine lakes and modern mountain resort gondolas.",
     image: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "6 Days / 5 Nights",
     startingPriceINR: 42999,
@@ -800,7 +800,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Delhi"],
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings. Don't miss the vibrant local markets, offering a blend of traditional handicrafts and delectable local cuisine. Overall, a trip to Manali and Kasol is a unique and unforgettable experience that will leave you with memories to last a lifetime.",
     departureHubs: [
@@ -811,7 +811,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 7999,
         originalPriceINR: 8999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -822,7 +822,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 7999,
         originalPriceINR: 8999,
-        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=90",
         pickup: "Amritsar Boarding Point",
         drop: "Amritsar"
       },
@@ -833,7 +833,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 7999,
         originalPriceINR: 8999,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur Hub",
         drop: "Chandigarh"
       },
@@ -844,7 +844,7 @@ export const PACKAGES = [
         daysShort: "4 Days",
         priceINR: 6999,
         originalPriceINR: 7999,
-        image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=90",
         pickup: "Manali Private Volvo Stand (Morning Check-in)",
         drop: "Manali Bus Stand / Private Stand"
       }
@@ -1002,11 +1002,11 @@ export const PACKAGES = [
     tags: ["Weekend Trips", "Group Trips", "Winter Trips"],
     datesPreview: "03 Nov, 06 Nov, 07 Nov +10 more",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Jibhi", "Aut", "Delhi"],
-    image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the mesmerizing beauty of Manali and Kasol. Embark on a captivating journey through Manali, Kasol, and Jibhi. Explore the stunning landscapes, indulge in thrilling activities, and discover the tranquility of the Himalayas. Jibhi is a small village located in the Banjar Valley of Himachal Pradesh known for its scenic beauty, waterfalls, and serene atmosphere. Overall, a trip to Manali, Kasol, and Jibhi is a unique and unforgettable experience that will leave you with memories to last a lifetime.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali and Kasol. Embark on a captivating journey through Manali, Kasol, and Jibhi. Explore the stunning landscapes, indulge in thrilling activities, and discover the tranquility of the Himalayas. Jibhi is a small village located in the Banjar Valley of Himachal Pradesh. It is known for its scenic beauty and serene atmosphere. Visitors can enjoy nature walks, trekking, and camping in the surrounding mountains. Overall, a trip to Manali, Kasol, and Jibhi is a unique and unforgettable experience that will leave you with memories to last a lifetime.",
@@ -1018,7 +1018,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 10999,
         originalPriceINR: 13999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -1029,7 +1029,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 10999,
         originalPriceINR: 13999,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Tribune Chowk, Chandigarh"
       }
@@ -1270,11 +1270,11 @@ export const PACKAGES = [
     tags: ["Weekend Trips", "Group Trips", "Winter Trips"],
     datesPreview: "30 Oct, 31 Oct, 03 Nov +12 more",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Amritsar", "Delhi"],
-    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A trip combining Manali, Kasol, and Amritsar offers the perfect mix of natural beauty, adventure, and spirituality. Manali, nestled in the Himalayas, enchants travelers with snow-clad peaks, Solang Valley adventures, and the serene Hadimba Temple. Kasol, a short drive away, is a backpacker's paradise on the banks of the Parvati River, known for its scenic treks to Kheerganga, vibrant cafés, and bohemian vibe. From the tranquility of Himachal, the journey leads to Amritsar, Punjab's cultural heart, where the magnificent Golden Temple radiates peace and devotion. The Wagah Border ceremony and local Punjabi delicacies add cultural richness, making this trip a wholesome blend of nature, adventure, and heritage.",
     overviewExpanded: "A trip combining Manali, Kasol, and Amritsar offers the perfect mix of natural beauty, adventure, and spirituality. Manali, nestled in the Himalayas, enchants travelers with snow-clad peaks, Solang Valley adventures, and the serene Hadimba Temple. Kasol, a short drive away, is a backpacker's paradise on the banks of the Parvati River, known for its scenic treks to Kheerganga, vibrant cafés, and bohemian vibe. From the tranquility of Himachal, the journey leads to Amritsar, Punjab's cultural heart, where the magnificent Golden Temple radiates peace and devotion. The Wagah Border ceremony and local Punjabi delicacies add cultural richness, making this trip a wholesome blend of nature, adventure, and heritage.",
@@ -1286,7 +1286,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 11999,
         originalPriceINR: 14999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -1297,7 +1297,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 11999,
         originalPriceINR: 14999,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Amritsar / Chandigarh"
       }
@@ -1546,12 +1546,12 @@ export const PACKAGES = [
     tags: ["Weekend Trips", "Group Trips", "Winter Trips"],
     datesPreview: "03 Nov, 06 Nov, 07 Nov +12 more",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Shimla", "Kufri", "Delhi"],
-    image: "/manali-kasol-shimla.png",
+    image: "/pkg-shimla.jpg",
     gallery: [
-      "/manali-kasol-shimla.png",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80"
+      "/pkg-shimla.jpg",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Embark on a captivating journey through Manali, Kasol, Kullu, and Shimla, each offering its own unique charm amidst the towering Himalayas. Manali enchants with its snow-covered peaks and thrilling adventures, while Kasol, the quaint paradise, captivates with its serene riverside and vibrant culture. In Kullu, explore the picturesque valleys and take part in exhilarating activities like river rafting and trekking. Shimla, the Queen of Hills, offers a blend of colonial architecture, scenic beauty, and bustling markets. This journey through Himachal promises unforgettable memories, from stunning landscapes to enriching experiences.",
     overviewExpanded: "Embark on a captivating journey through Manali, Kasol, Kullu, and Shimla, each offering its own unique charm amidst the towering Himalayas. Manali enchants with its snow-covered peaks and thrilling adventures, while Kasol, the quaint paradise, captivates with its serene riverside and vibrant culture. In Kullu, explore the picturesque valleys and take part in exhilarating activities like river rafting and trekking. Shimla, the Queen of Hills, offers a blend of colonial architecture, scenic beauty, and bustling markets. This journey through Himachal promises unforgettable memories, from stunning landscapes to enriching experiences.",
@@ -1563,7 +1563,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 11999,
         originalPriceINR: 14999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -1574,7 +1574,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 11999,
         originalPriceINR: 14999,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Tribune Chowk, Chandigarh"
       }
@@ -1815,10 +1815,10 @@ export const PACKAGES = [
     image: "/himalayan-getaway.jpg",
     gallery: [
       "/himalayan-getaway.jpg",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Embark on The Himalayan Getaway and immerse yourself in the enchanting allure of Manali, Sissu, Kullu, Kasol, McLeod Ganj, Dharamshala, Dalhousie, Khajjiar, and Amritsar. This journey through the heart of the Himalayas promises breathtaking landscapes, snow-dusted mountains, verdant pine valleys, and spiritual serenity. From high-altitude adventures at Solang and Sissu to the tranquil monasteries of Dharamshala, colonial Dalhousie, Khajjiar meadows, and the patriotic fervor of Wagah Border with the divine Golden Temple, this is the ultimate 10-day northern circuit.",
     overviewExpanded: "Embark on The Himalayan Getaway and immerse yourself in the enchanting allure of Manali, Sissu, Kullu, Kasol, McLeod Ganj, Dharamshala, Dalhousie, Khajjiar, and Amritsar. This journey through the heart of the Himalayas promises breathtaking landscapes, from snow-dusted mountains and verdant valleys to serene rivers. Thrill-seekers can indulge in exhilarating activities such as skiing, paragliding, and rafting, while those seeking peace can explore ancient monasteries and temples nestled in tranquil locales. Experience the vibrant culture and bustling markets, each offering a unique array of traditional crafts and delicious local delicacies. The Himalayan Getaway is more than just a trip; it’s an extraordinary adventure that will create cherished memories to last a lifetime.",
@@ -1830,7 +1830,7 @@ export const PACKAGES = [
         daysShort: "10 Days",
         priceINR: 15999,
         originalPriceINR: 19999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -1841,7 +1841,7 @@ export const PACKAGES = [
         daysShort: "10 Days",
         priceINR: 15999,
         originalPriceINR: 19999,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Tribune Chowk, Chandigarh"
       }
@@ -2048,10 +2048,10 @@ export const PACKAGES = [
     image: "/manali-kasol-couple.png",
     gallery: [
       "/manali-kasol-couple.png",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable couple's romantic getaway. Nestled amidst towering snow-capped peaks, pine valleys, and riverside glamping, experience intimate candle light dinner with cake, cozy bonfire nights, Solang snow adventures, Atal Tunnel to Sissu, Kullu valley thrills, and bohemian Kasol cafe culture.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable romantic trip curated for couples. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings. Don't miss the vibrant local markets, offering a blend of traditional handicrafts and delectable local cuisine. With curated inclusions like a private Candle Light Dinner, celebratory honeymoon cake, comfortable Volvo journeys, and riverside alpine camps in Kasol, this trip promises memories to last a lifetime.",
@@ -2063,7 +2063,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 12500,
         originalPriceINR: 13500,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -2074,7 +2074,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 12500,
         originalPriceINR: 13500,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Tribune Chowk, Chandigarh"
       }
@@ -2240,10 +2240,10 @@ export const PACKAGES = [
     image: "/manali-kasol-jibhi-ex-delhi.jpg",
     gallery: [
       "/manali-kasol-jibhi-ex-delhi.jpg",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the breathtaking charm of Manali, Kasol, and serene Jibhi with private sedan comfort ex-Delhi. Enjoy snow-capped peaks, gushing Beas rapids, Atal Tunnel to Sissu, riverside camping in Kasol with bonfire, sacred Manikaran springs, hidden Banjara waterfall trek, and tranquil Jibhi valley with Mini Thailand.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali, Kasol, and Jibhi on an unforgettable 7-day mountain escape featuring a private sedan for local sightseeing. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings. Explore vibrant local markets, trek to the hidden Banjara Waterfall, camp alongside the roaring Parvati River in Kasol, and unwind amidst pine-scented orchards and cascading waterfalls in Jibhi. With comfortable Volvo transit and dedicated sedan convenience, this tour provides an intimate, stress-free Himalayan getaway.",
@@ -2255,7 +2255,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 14500,
         originalPriceINR: 15500,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (Morning)"
       },
@@ -2266,7 +2266,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 14500,
         originalPriceINR: 15500,
-        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=90",
         pickup: "Tribune Chowk / Zirakpur (11:00 PM – 12:00 AM)",
         drop: "Tribune Chowk, Chandigarh"
       }
@@ -2461,7 +2461,7 @@ export const PACKAGES = [
     gallery: [
       "/spiti-valley-new.jpg",
       "/spiti-key-monastery.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A winter journey to Spiti Valley, also known as the Cold Desert, uncovers a pure snowy wonderland nestled in the heart of the Himalayas. Experience snow-blanketed rugged terrain, ancient Key and Tabo monasteries, the 500-year-old Gue mummy, Asia's highest suspension bridge Chicham, and the world's highest post office at Hikkim.",
     overviewExpanded: "A winter journey to Spiti Valley, also known as Cold Desert, uncovers a pure Wonderland nestled in the heart of the Himalayas. Snow blankets the rugged terrain, transforming the landscape into a tranquil expanse of white. Despite the biting cold, this season provides dauntless travelers a chance to experience Spiti in its most raw and authentic form, away from the summer crowds. Spiti Valley is an extraordinary place of not only beauty but also a wealth of entertainment, unique experiences, history, culture, important traditions, friendships, local people, and unique culture. Indo-Tibetan influence. The Spiti region in the northeastern part of Himachal Pradesh is known as the 'Middle Country' because it is a land that separates Tibet and India and is very similar to each other in great harmony. According to legend, Piti means Ashwapati, the ruler of Pinggu during the Mahabharata period. Ashwapati, meaning 'King of Horses,' reflects the importance of the Pin Valley, famous for its unique breed of horses.",
@@ -2689,7 +2689,7 @@ export const PACKAGES = [
     gallery: [
       "/spiti-valley-new.jpg",
       "/spiti-key-monastery.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Experience the complete Spiti Valley Summer & Monsoon Himalayan circuit — from lush Kinnaur and ancient Tabo Monastery to Key Monastery, Asia’s highest suspension bridge at Chicham, the world’s highest post office at Hikkim, and stargazing camps beside Chandratal Lake.",
     overviewExpanded: "The Spiti Valley Full Circuit & Chandratal expedition is the ultimate trans-Himalayan journey combining dramatic canyon roads, ancient Indo-Tibetan monasteries, and pristine alpine lakes. Travel comfortably from Delhi via Shimla and Chitkul/Kalpa into Kaza, explore Key, Langza, Hikkim, and Komic villages, cross Kunzum Pass (14,931 ft), camp under the stars at crescent-shaped Chandratal Lake, and exit via the iconic Atal Tunnel through Manali.",
@@ -2853,12 +2853,12 @@ export const PACKAGES = [
       "Drung Waterfall",
       "Srinagar"
     ],
-    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Experience the magic of Kashmir draped in fresh winter snow. Stay in a carved cedar houseboat on Dal Lake with sunset shikara cruise, explore snowy Betaab, Aru & Chandanwari valleys in Pahalgam, witness the frozen wonderland of Drung Waterfall, ride the world-famous Gulmarg Gondola, and marvel at Sonmarg's Thajiwas glacier.",
     overviewExpanded: "Set off on a breathtaking winter journey through the magical landscapes of Kashmir. Begin in Srinagar, where the iconic Dal Lake and Mughal gardens are draped in snow, offering a serene and picturesque setting. Explore the vibrant markets for cozy Kashmiri handicrafts and cuisine. In Gulmarg, enjoy thrilling winter sports like skiing and a gondola ride with panoramic views of snow-clad peaks. Discover the stunning frozen Drung Waterfall, a hidden gem during the winter months. Sonmarg enchants with its glacier views and peaceful ambiance, while Pahalgam’s snowy valleys and pine forests offer a tranquil retreat. This winter adventure in Kashmir is an unforgettable blend of natural beauty, adventure, and serenity.",
@@ -3081,12 +3081,12 @@ export const PACKAGES = [
       "ABC Valley (Aru, Betaab, Chandanwari)",
       "Srinagar"
     ],
-    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the breathtaking beauty of Kashmir beyond the tourist trail. Explore the untouched tranquility of Doodhpathri milk-meadows, the dramatic frontier beauty of Gurez Valley and Kishanganga River, Sonmarg's golden valleys, Gulmarg pine forests, and Pahalgam's ABC valleys with private sedan transport.",
     overviewExpanded: "Discover the breathtaking beauty of Kashmir with a journey that goes beyond the usual tourist trail. Explore the charm of Srinagar, scenic valleys, peaceful lakes and snow-capped mountains, along with the untouched beauty of Doodhpathri and the spectacular Gurez Valley.\n\nSurrounded by lush meadows, pine forests and flowing streams, Doodhpathri offers a peaceful escape into nature, while Gurez Valley welcomes you with dramatic mountain landscapes, traditional villages and the beautiful Kishanganga River. Combined with Kashmir’s famous sightseeing, local culture and serene atmosphere, this package is perfect for travellers looking for a mix of nature, adventure, photography and offbeat experiences.\n\nExperience a different side of Kashmir where every route, valley and viewpoint feels picture-perfect and unforgettable.",
@@ -3298,7 +3298,7 @@ export const PACKAGES = [
     gallery: [
       "/ladakh-pangong.png",
       "/ladakh.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "7 Days Leh Ladakh group tour exploring Khardung La (17,982 ft), Nubra Valley sand dunes with double-humped camel safari, Pangong Tso lake camping, Magnetic Hill, and ancient monasteries.",
     overviewExpanded: "Experience the raw magic of Ladakh. From crossing the mighty Khardung La (17,982 ft) to riding double-humped camels in Hunder's white sand dunes, visiting the grand Diskit Monastery, camping beside the sapphire blue waters of Pangong Tso, and witnessing the confluence of Indus and Zanskar rivers.",
@@ -3376,9 +3376,9 @@ export const PACKAGES = [
     image: "/ladakh-nubra-pangong.png",
     gallery: [
       "/ladakh-nubra-pangong.png",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Embark on an epic 6-day Leh-Ladakh expedition crossing Khardung La Pass (18,379 ft), the white sand dunes and double-humped Bactrian camels of Nubra Valley, the color-shifting azure waters of Pangong Tso (14,270 ft), and Chang La Pass (17,590 ft). Available with Royal Enfield Himalayan bike, Seat-in-Coach SUV/Tempo Traveler, or your own bike.",
     overviewExpanded: "A Ladakh Trip usually begins in Leh, the heart of Ladakh, where travellers spend the first day acclimatising to the high altitude. Surrounded by the mighty Himalayas, Leh is known for its ancient monasteries, bustling markets, historic palaces, and peaceful atmosphere. From Leh, the journey continues through the world-famous Khardung La Pass, one of the highest motorable roads in the world, before reaching the beautiful Nubra Valley with its famous cold desert sand dunes, green villages, rivers, and unique double-humped Bactrian camels in Hunder. The adventure then continues towards the breathtaking Pangong Lake, famous for its crystal-clear blue water changing colors under towering peaks. This Ladakh Trip Package offers the perfect combination of adventure, natural beauty, culture, and unforgettable road journeys.",
@@ -3390,7 +3390,7 @@ export const PACKAGES = [
         daysShort: "6 Days",
         priceINR: 13000,
         originalPriceINR: 16000,
-        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=90",
         pickup: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)",
         drop: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)"
       }
@@ -3588,9 +3588,9 @@ export const PACKAGES = [
     image: "/ladakh-turtuk.jpg",
     gallery: [
       "/ladakh-turtuk.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Experience an unforgettable 7-day Himalayan bike & SUV expedition across Ladakh. Traverse Khardung La Pass (18,379 ft), explore Diskit Monastery & Hunder sand dunes, journey to the remote historic Balti border village of Turtuk with its apricot orchards, cross the rugged Shyok River route to Pangong Tso (14,270 ft), and return via Chang La Pass (17,590 ft).",
     overviewExpanded: "Ladakh, situated in the northernmost part of India, is renowned for its stunning landscapes, rugged terrain, and vibrant culture. Nestled amidst the mighty Himalayas and the Karakoram Range, Ladakh offers a mesmerizing backdrop for biking enthusiasts seeking adventure and natural beauty. One of the most iconic routes for bikers is Leh - Khardung La - Diskit - Turtuk - Pangong - Leh, which winds through spectacular landscapes including snow-capped mountains, cold desert dunes, and verdant valleys. A major highlight is visiting Turtuk, the last Indian border outpost village near Pakistan, known for its distinct Balti culture, stone cottages, and lush apricot groves. Combined with the surreal color-shifting waters of Pangong Tso and ancient Tibetan monasteries, this 7-day expedition promises an unparalleled Himalayan adventure.",
@@ -3602,7 +3602,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 16000,
         originalPriceINR: 18000,
-        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=90",
         pickup: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)",
         drop: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)"
       }
@@ -3808,9 +3808,9 @@ export const PACKAGES = [
     image: "/ladakh-hanle-umlingla.jpg",
     gallery: [
       "/ladakh-hanle-umlingla.jpg",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "The pinnacle Ladakh expedition covering Khardung La (18,379 ft), Nubra Valley, Pangong Tso, the historic Rezang La War Memorial, dark sky stargazing in remote Hanle, summiting Umling La Pass (19,024 ft) — the world's highest motorable road, and the pristine high-altitude jewel Tso Moriri Lake.",
     overviewExpanded: "A Ladakh Trip begins in Leh, where travellers spend the first days acclimatising before journeying across dramatic Himalayan terrain. After exploring Leh's ancient monasteries and crossing the mighty Khardung La into Nubra Valley and Pangong Lake, this expedition ventures into the untouched wonderland of Eastern Ladakh. Journey past Rezang La War Memorial to the remote village of Hanle, world-renowned for its 17th-century monastery and the Indian Astronomical Observatory under certified dark skies. Conquer Umling La Pass at a staggering 19,024 ft (5,800+ m) — the world's highest motorable pass. Continue through the remote Changthang Plateau to the tranquil turquoise expanse of Tso Moriri Lake (14,836 ft), surrounded by snow-capped peaks and nomadic Changpa settlements, before returning via the geothermal hot springs of Chumathang.",
@@ -3822,7 +3822,7 @@ export const PACKAGES = [
         daysShort: "8 Days",
         priceINR: 19500,
         originalPriceINR: 23000,
-        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=90",
         pickup: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)",
         drop: "Kushok Bakula Rimpochee Airport (IXL), Leh (Morning)"
       }
@@ -4037,10 +4037,10 @@ export const PACKAGES = [
     image: "/ladakh-delhi-manali-delhi.png",
     gallery: [
       "/ladakh-delhi-manali-delhi.png",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "The complete 10-day epic Himalayan road expedition starting and ending in Delhi. Conquer the legendary Leh-Manali Highway twice, crossing Atal Tunnel, Baralacha La, Sarchu, Gata Loops, Tanglang La, Khardung La (18,379 ft), Nubra Valley, Pangong Tso, and summiting Umling La Pass (19,024 ft) — the world's highest motorable pass.",
     overviewExpanded: "A Ladakh Trip on the Delhi–Manali–Ladakh–Manali–Delhi route begins with an overnight journey from Delhi to Manali, the gateway to one of the highest and most scenic mountain roads on Earth. Crossing the 9.02 km Atal Tunnel, the journey traces the legendary Leh–Manali Highway through Jispa, Baralacha La Pass (16,043 ft), Sarchu, Gata Loops, Lachulung La, More Plains, and Tanglang La Pass (17,582 ft) into Leh. Venture deeper across Khardung La (18,379 ft) into Nubra Valley and Hunder's white sand dunes, trace the rugged Shyok River to color-shifting Pangong Tso (14,270 ft), honor heroes at Rezang La War Memorial, and conquer Umling La Pass at a staggering 19,024 ft — the highest motorable road in the world. The expedition returns via the iconic mountain passes back to Manali and concludes in Delhi.",
@@ -4052,7 +4052,7 @@ export const PACKAGES = [
         daysShort: "10 Days",
         priceINR: 25000,
         originalPriceINR: 27000,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (06:00 AM – 08:00 AM)"
       }
@@ -4280,10 +4280,10 @@ export const PACKAGES = [
     image: "/ladakh-zanskar.png",
     gallery: [
       "/ladakh-zanskar.png",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "The ultimate 11-day trans-Himalayan grand expedition combining the best of Leh-Ladakh and the remote, untouched canyons of Zanskar Valley. Conquer Khardung La (18,379 ft), Pangong Tso, Umling La (19,024 ft), Lamayuru Moonland, Kargil, Suru Valley, the immense Drang Drung Glacier, Pensi La Pass, Padum, mystical Gonbo Rangjon peak, and Shinkun La Pass (16,703 ft).",
     overviewExpanded: "A Ladakh Trip begins in Leh, situated at 3,500 metres amidst the Karakoram and Himalayan ranges. After crossing Khardung La, exploring Nubra Valley's sand dunes, camping beside azure Pangong Tso, and summiting Umling La Pass (19,024 ft) — the world's highest motorable road — this expedition ventures into the legendary Zanskar Valley. Journey along the Leh-Srinagar Highway past Magnetic Hill, Lamayuru Moonland, and Kargil, then ride deep into Suru Valley under the shadow of the mighty Nun-Kun massifs. Gaze across the breathtaking expanse of Drang Drung Glacier, cross Pensi La (14,436 ft), and reach Padum, the heart of Zanskar. Return via the sacred pyramid peak of Gonbo Rangjon and conquer the newly opened Shinkun La Pass (16,703 ft) directly into Lahaul and Manali. This is the most comprehensive and adventurous Himalayan circuit in India.",
@@ -4295,7 +4295,7 @@ export const PACKAGES = [
         daysShort: "11 Days",
         priceINR: 27000,
         originalPriceINR: 30000,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "ISBT Kashmiri Gate, Delhi (06:00 PM – 08:00 PM)",
         drop: "ISBT Kashmiri Gate, Delhi (06:00 AM – 08:00 AM)"
       }
@@ -4554,10 +4554,10 @@ export const PACKAGES = [
     image: "/ladakh-backpacking-hanle.jpg",
     gallery: [
       "/ladakh-backpacking-hanle.jpg",
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1597042034823-380d55e82b75?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Embark on an epic 11-day Ladakh backpacking group expedition by Tempo Traveller. Journey from Delhi to Manali, cross Atal Tunnel, Khardung La (18,379 ft), Hunder cold desert dunes, azure Pangong Tso, remote Hanle observatory village, world-record Umling La Pass (19,024 ft), and turquoise Tso Moriri Lake.",
     overviewExpanded: "A Ladakh Trip begins in Leh, the heart of Ladakh, where travellers usually spend the first day acclimatising before heading to higher altitudes. After exploring Leh's famous monasteries, markets, and historical sites, the journey continues towards the remote village of Hanle.\n\nHanle is known for its ancient monastery, peaceful surroundings, and one of the world's highest astronomical observatories. From here, the adventure continues to Umling La Pass, one of the highest motorable roads in the world, offering spectacular mountain views and an unforgettable driving experience.\n\nThe journey then moves towards Tso Moriri Lake, a beautiful high-altitude lake surrounded by snow-covered mountains and open grasslands. Compared to other lakes in Ladakh, Tso Moriri is quieter and less crowded, making it an ideal place to relax and enjoy nature.\n\nThis Leh Ladakh with Hanle, Umling La, and Tso Moriri route offers the perfect combination of adventure, peaceful landscapes, local culture, and unforgettable road trips.",
@@ -4837,12 +4837,12 @@ export const PACKAGES = [
       "Gangaur & Ambrai Ghat",
       "Udaipur Departure"
     ],
-    image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1592635196078-9fe3d54f2377?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1592635196078-9fe3d54f2377?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A refreshing 2-day / 3-day royal weekend getaway to Udaipur, the City of Lakes. Explore serene Fateh Sagar Lake, Saheliyon Ki Bari, panoramic Bahubali Hills, magical sunset at Sajjangarh Monsoon Palace, Karni Mata ropeway, regal City Palace, and sunset reflections over Lake Pichola & historic Ghats.",
     overviewExpanded: "A Udaipur Weekend Trip usually starts with exploring the city's most famous attractions, including Lake Pichola, City Palace, Jag Mandir, Fateh Sagar Lake, and Saheliyon Ki Bari. These places showcase Udaipur's royal heritage, architecture, and scenic beauty.\n\nThe city is surrounded by the Aravalli Hills, adding to its charm and peaceful environment. In the evening, travellers enjoy a sunset boat ride on Lake Pichola or visit the Sajjangarh Monsoon Palace for panoramic city views.\n\nA well-planned Udaipur Tour also includes exploring local markets, lakeside cafés, and cultural spots that make the weekend trip more enjoyable and memorable. Perfect for friends, families, and corporate groups seeking a budget-friendly, revitalizing royal break.",
@@ -5041,12 +5041,12 @@ export const PACKAGES = [
       "Lake Pichola & Ghats",
       "Udaipur Departure"
     ],
-    image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A curated 4-day expedition blending royal heritage with hill station serenity. Discover Udaipur's iconic palaces and lakes alongside an exhilarating day trip to Mount Abu exploring serene Nakki Lake, world-famous Dilwara marble temples, Toad Rock lake view, and golden Aravalli sunsets.",
     overviewExpanded: "A Udaipur Trip usually begins in the “City of Lakes,” where travellers explore beautiful attractions like Lake Pichola, City Palace, Jag Mandir, Fateh Sagar Lake, and Sajjangarh Monsoon Palace. Udaipur is known for its royal architecture, peaceful lakes, vibrant markets, and cultural heritage, making it one of the most romantic cities in India.\n\nFrom Udaipur, the journey continues towards Mount Abu, the only hill station of Rajasthan. Located in the Aravalli Hills, Mount Abu offers cool weather, green surroundings, waterfalls, and scenic viewpoints. Popular attractions include Nakki Lake, Guru Shikhar, Dilwara Temples, Sunset Point, and Honeymoon Point.\n\nThis combination of Udaipur Mount Abu makes every Udaipur Tour Package special because it blends royal city exploration with relaxing mountain views in a single trip.",
@@ -5249,11 +5249,11 @@ export const PACKAGES = [
       "Dhoopgarh Sunset",
       "Indore"
     ],
-    image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A refreshing 4-day weekend getaway to Pachmarhi, the Queen of Satpura, departing from Indore with pickups in Dewas & Bhopal. Dip into cascading Bee Falls, explore Jata Shankar & Reechgarh caves on an open 4x4 Gypsy, enjoy musical nights and bonfires, and witness an unforgettable golden sunset from Dhoopgarh.",
     overviewExpanded: "A Pachmarhi Trip usually begins from Pipariya / Indore, taking you into the lush green Satpura hills. As you enter Pachmarhi, the environment instantly changes—cool air, dense forests, waterfalls, and peaceful surroundings.\n\nThe place is known for its natural beauty and simple charm. Popular spots like Bee Falls, Duchess Falls, Jata Shankar Caves, Handi Khoh, and Dhoopgarh make the journey exciting and relaxing at the same time.\n\nA well-planned Pachmarhi Trip Package covers all major sightseeing points, giving you a complete nature-filled experience in a short time. Experience musical nights, bonfires under starry skies, and open Gypsy adventure through dense Sal forests.",
@@ -5433,10 +5433,10 @@ export const PACKAGES = [
     badge: "1 Trip",
     tags: ["Adventure Trips", "Himalayan Trek"],
     startingCity: "Rishikesh / Delhi",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "4 Days trek to Tungnath (12,073 ft) - the world's highest Shiva temple, Chandrashila Summit (13,123 ft) with 360° Himalayan views, and camping at Deoria Tal.",
     overviewExpanded: "Embark on one of Uttarakhand's most breathtaking treks. Hike through the rhododendron forests of Chopta (Mini Switzerland of India), climb to the 1,000-year-old Tungnath Temple perched on rocky cliffs, and push to the Chandrashila Summit for a mesmerizing sunrise view of Nanda Devi, Chaukhamba, and Trishul peaks.",
@@ -5508,11 +5508,11 @@ export const PACKAGES = [
       "Atal Tunnel",
       "Manali"
     ],
-    image: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A Hampta Pass Trip begins from Manali to Jobra and Chika. Trek through green alpine meadows, river crossings, glacier zones, and boulder fields before reaching the highlight: Hampta Pass (14,065 ft). Witness the dramatic transformation where the lush green Kullu Valley suddenly changes into the dry desert landscape of Spiti, concluding with an excursion to Chandratal Lake.",
     overviewExpanded: "A Hampta Pass Trip usually begins from Manali, a popular hill station surrounded by mountains, pine forests, and rivers. From Manali, the journey moves towards Jobra and Chika, where the actual trek starts.\n\nThe trail passes through beautiful locations like Balu Ka Ghera and Shea Goru, offering changing landscapes every day. You will walk through green valleys, river crossings, glacier zones, and rocky terrains before reaching the highlight of the trek—Hampta Pass (around 14,000 feet).\n\nFrom the top, trekkers witness a dramatic transformation where the lush green Kullu Valley suddenly changes into the dry, desert-like landscape of Spiti. This contrast is what makes the Hampta Pass Trek Package one of the most unforgettable Himalayan experiences.\n\nThe trek usually ends at Chatru, from where travellers also visit Chandratal Lake, a stunning high-altitude lake known for its crystal-clear blue water.",
@@ -5706,7 +5706,7 @@ export const PACKAGES = [
         daysShort: "5 Days",
         priceINR: 13999,
         originalPriceINR: 14999,
-        image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=90",
         pickup: "Kochi Airport / Ernakulam Railway Station (08:00 AM)",
         drop: "Kochi Airport / Ernakulam Railway Station"
       },
@@ -5717,7 +5717,7 @@ export const PACKAGES = [
         daysShort: "5 Days",
         priceINR: 16999,
         originalPriceINR: 18499,
-        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=90",
         pickup: "Bangalore to Kochi Hub",
         drop: "Bangalore"
       },
@@ -5728,7 +5728,7 @@ export const PACKAGES = [
         daysShort: "5 Days",
         priceINR: 18999,
         originalPriceINR: 20999,
-        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=90",
         pickup: "Mumbai to Kochi Flight Hub",
         drop: "Mumbai"
       },
@@ -5739,7 +5739,7 @@ export const PACKAGES = [
         daysShort: "5 Days",
         priceINR: 19999,
         originalPriceINR: 21999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "Delhi to Kochi Flight Hub",
         drop: "Delhi"
       }
@@ -5885,7 +5885,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Kochi", "Munnar", "Thekkady", "Alleppey", "Varkala", "Kanniyakumari"],
-    image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "A Kerala Trip (6N/7D) begins in Cochin (Kochi), moves through the lush tea gardens of Munnar, wildlife in Thekkady, iconic backwaters and houseboat cruise in Alleppey, the breathtaking cliffs of Varkala, Jatayu Earth Center, and concludes with the majestic Padmanabhaswamy Temple, Kanyakumari's southernmost tip, and Kovalam beaches.",
     overviewExpanded: "Why Plan a Kerala Trip?\nA Kerala Trip is not just a holiday, it is a journey through nature, culture, and relaxation. From mountains to oceans, Kerala offers a unique combination of landscapes that are hard to find anywhere else in India. One of the main reasons travellers choose Kerala Tour Packages is the variety of experiences. In a single trip, you can walk through tea gardens, enjoy wildlife safaris, cruise through backwaters, relax on beaches, and experience traditional Ayurvedic therapies.\n\nWhy Visit Munnar?\nMunnar is one of the most important highlights of every Kerala Trip Package. Located in the Western Ghats, it is famous for its lush tea estates, misty hills, waterfalls, and pleasant weather. Top attractions include Tea Gardens & Tea Museum, Mattupetty Dam, Echo Point, Kundala Lake, and Attukal Waterfalls.\n\nWhy Visit Thekkady?\nThekkady is known for its wildlife, spice plantations, and natural forest beauty. It is home to the famous Periyar Wildlife Sanctuary. Key experiences include Periyar Lake boat safari, spice plantation tours, and Kalaripayattu martial arts.\n\nWhy Visit Alleppey?\nAlleppey is the heart of Kerala's backwaters and a must-visit destination. Known for its serene canals, coconut trees, and traditional houseboats, a houseboat stay is one of the most memorable parts of a Kerala Trip.\n\nWhy Visit Kovalam & Varkala?\nThe beach destinations of Kovalam and Varkala add the perfect ending to your God's Own Kerala Tour Package. These beaches are known for golden sands, cliffside cafes, dramatic sunsets, and relaxing seaside vibes. This coastal experience completes your Kerala Trip with Family or Friends perfectly.",
     departureHubs: [
@@ -5896,7 +5896,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 20999,
         originalPriceINR: 24999,
-        image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=90",
         pickup: "Kochi Airport / Ernakulam Railway Station (08:00 AM)",
         drop: "Trivandrum Airport / Railway Station"
       },
@@ -5907,7 +5907,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 23999,
         originalPriceINR: 27999,
-        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=90",
         pickup: "Bangalore to Kochi Hub",
         drop: "Bangalore"
       },
@@ -5918,7 +5918,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 25999,
         originalPriceINR: 29999,
-        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=90",
         pickup: "Mumbai to Kochi Flight Hub",
         drop: "Mumbai"
       },
@@ -5929,7 +5929,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 26999,
         originalPriceINR: 30999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "Delhi to Kochi Flight Hub",
         drop: "Delhi"
       }
@@ -6086,7 +6086,7 @@ export const PACKAGES = [
     rating: 5.0,
     reviewsCount: 96,
     badge: "Ultra-Luxury",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Water villa with private infinity pool and water slide, private manta ray safari, and private sandbank champagne dining under the stars.",
     inclusions: [
       "4 nights in a 1-Bedroom Water Retreat with retractable roof",
@@ -6133,7 +6133,7 @@ export const PACKAGES = [
     rating: 4.95,
     reviewsCount: 142,
     badge: "Haute Urban & Desert",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Private desert pool suite at Al Maha conservation reserve, private helicopter skyline flight, and private yacht sunset cruise.",
     inclusions: [
       "2 nights Al Maha Desert Conservation Resort + 2 nights Bulgari Resort Dubai",
@@ -6180,7 +6180,7 @@ export const PACKAGES = [
     rating: 4.99,
     reviewsCount: 165,
     badge: "Grand Continental",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Private vintage Riva boat across Lake Como, Glacier Express Excellence Class over the Swiss Alps, and private Venetian palazzos.",
     inclusions: [
       "9 nights in iconic 5-star grand properties (Passalacqua, Badrutt's Palace, The Chedi)",
@@ -6228,11 +6228,11 @@ export const PACKAGES = [
     droppingCity: "Phuket",
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
-    image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=90"
     ],
     sharingOptions: [
       {
@@ -6260,7 +6260,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 34999,
         originalPriceINR: 42999,
-        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=90",
         pickup: "Phuket International Airport (HKT)",
         drop: "Phuket International Airport (HKT)"
       },
@@ -6271,7 +6271,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 55999,
         originalPriceINR: 64999,
-        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=90",
         pickup: "Indira Gandhi International Airport (DEL)",
         drop: "Indira Gandhi International Airport (DEL)"
       },
@@ -6282,7 +6282,7 @@ export const PACKAGES = [
         daysShort: "7 Days",
         priceINR: 55999,
         originalPriceINR: 64999,
-        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80",
+        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=90",
         pickup: "Chhatrapati Shivaji Maharaj Airport (BOM)",
         drop: "Chhatrapati Shivaji Maharaj Airport (BOM)"
       }
@@ -6502,10 +6502,10 @@ export const PACKAGES = [
     badge: "Trending",
     tags: ["International Trips"],
     startingCity: "Ho Chi Minh",
-    image: "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Fixed Departure Group size 10 to 30 Travelers - Solo, Couple, and Small Groups. Age Group - Recommended to all adventurers wanting a taste of ancient lantern towns, modern skylines, and mountain peaks.",
     overviewExpanded: "Traverse the timeless magic of Vietnam across 8 days. From the bustling energy of Ho Chi Minh City and the historic Cu Chi Tunnels to the serene waterways of the Mekong Delta, the world-famous Golden Bridge held by giant stone hands in Ba Na Hills, and the magical lantern-lit canals of Hoi An Ancient Town.",
@@ -6582,10 +6582,10 @@ export const PACKAGES = [
     badge: "Himalayan Kingdom",
     tags: ["International Trips"],
     startingCity: "Airport",
-    image: "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the Land of the Thunder Dragon with Aura Trills's 7 Days & 6 Nights Bhutan Trip! Explore Paro Taktsang Tiger's Nest, Thimphu Valley, and Punakha Dzong.",
     overviewExpanded: "Discover the Land of the Thunder Dragon on an enchanting 7-day expedition into Bhutan. Cross misty Himalayan valleys, witness ancient fortress-monasteries (dzongs), gaze at the snow-capped peaks from Dochula Pass (3,100m) with 108 chortens, and conquer the legendary pilgrimage trek to Tiger's Nest (Paro Taktsang) clinging to a 3,000-foot cliff.",
@@ -6657,11 +6657,11 @@ export const PACKAGES = [
     tags: ["International Trips"],
     startingCity: "Bali",
     datesPreview: "29 Oct, 12 Nov +2 more",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Experience the magic of Bali with Aura Trills's 7 Days & 6 Nights group trip! Explore Ubud, Nusa Penida, Kuta & Uluwatu cliff sunset.",
     overviewExpanded: "Experience the magic of Bali across 7 unforgettable days. Explore the cultural haven of Ubud with its emerald rice terraces, sacred monkey forest, and roaring waterfalls. Board a fast boat to Nusa Penida island to photograph the world-famous T-Rex shaped Kelingking Beach, Angel's Billabong, and Broken Beach, followed by surf vibes in Kuta and the sacred Uluwatu clifftop temple fire dance.",
@@ -6733,11 +6733,11 @@ export const PACKAGES = [
     badge: "Central Asia",
     tags: ["International Trips"],
     startingCity: "Almaty",
-    image: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Explore Kazakhstan's vibrant charm with Aura Trills's 6 Days & 5 Nights Almaty Trip! Visit Charyn Canyon, Big Almaty Lake, Medeu & Shymbulak.",
     overviewExpanded: "Explore Kazakhstan's vibrant alpine charm with a 6-day journey through Almaty. Marvel at the azure waters of Big Almaty Lake set against snow-crested Tien Shan peaks, ride the cable cars of Shymbulak Mountain Resort, explore the breathtaking geological marvel of Charyn Canyon (Central Asia's Grand Canyon), and savor the vibrant culture of Almaty's cosmopolitan avenues.",
@@ -6804,10 +6804,10 @@ export const PACKAGES = [
     badge: "Royal Britain",
     tags: ["International Trips"],
     startingCity: "London Heathrow",
-    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "8 Days royal London experience: Westminster Abbey, Tower Bridge, Windsor Castle, Buckingham Palace, Thames River Cruise, and Oxford.",
     overviewExpanded: "Discover the timeless elegance of London and royal Britain. Explore iconic landmarks including the Tower of London, Big Ben, Westminster Abbey, private Thames river cruise, shopping in Covent Garden, and a royal day excursion to Windsor Castle and Oxford.",
@@ -6906,9 +6906,9 @@ export const PACKAGES = [
     ],
     image: "/meghalaya.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "A trip to Meghalaya, the 'Abode of Clouds,' is a journey into pristine nature, vibrant culture, and breathtaking landscapes. Famous for its living root bridges in Cherrapunji, crystal-clear Umngot River in Dawki, Mawlynnong (Asia's cleanest village), NohKaLikai Falls, and serene pine hills of Shillong.",
     overviewExpanded: "A trip to Meghalaya, the “Abode of Clouds,” is a journey into pristine nature, vibrant culture, and breathtaking landscapes. Famous for its living root bridges in Cherrapunji and Mawlynnong, the state showcases nature's wonders at their best. Shillong, the capital, charms with its rolling hills, markets, and waterfalls, while Dawki mesmerizes with its crystal-clear Umngot River. Meghalaya is also home to Asia's cleanest village, lush caves, and rich tribal heritage, offering visitors a unique blend of adventure and tradition. With misty valleys, endless greenery, and warm hospitality, Meghalaya promises an unforgettable experience of serenity, beauty, and cultural immersion.",
@@ -7116,9 +7116,9 @@ export const PACKAGES = [
     ],
     image: "/meghalaya.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Often called 'The Abode of Clouds,' Meghalaya is nature's playground. Trek through emerald rainforests, plunge into crystal pools at Krang Suri & Phe Phe falls, experience adrenaline-pumping river canyoneering & cliff jumping at Mawlyngbna, conquer the bamboo trek, and stand before the ancient Double Decker Living Root Bridge.",
     overviewExpanded: "Often called 'The Abode of Clouds,' Meghalaya is nature's playground during monsoon season. Imagine trekking through emerald valleys drenched in endless rain, discovering ancient living root bridges, chasing cascading waterfalls, and exploring mystical caves. From tribal villages to lush tea gardens – Meghalaya delivers raw, unfiltered magic at every turn. You'll experience authentic tribal hospitality, trek through landscapes painted in shades of green, and create memories that'll stick with you forever. Travel with us, zero stress, just pure Meghalaya magic in monsoon.",
@@ -7329,11 +7329,11 @@ export const PACKAGES = [
       "Mandovi River Cruise",
       "Goa Departure"
     ],
-    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=85"
+      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Explore the vibrant charm of Goa with this 4 Days / 3 Nights holiday combining the best of North and South Goa. Experience Calangute, Baga, Anjuna, and Vagator beaches, historic Fort Aguada, Old Goa's Basilica of Bom Jesus, and an enchanting Mandovi River sunset cruise with private car transport.",
     overviewExpanded: "Explore the vibrant charm of Goa with this 4 Days / 3 Nights Goa Package, perfectly combining the highlights of North Goa and South Goa. Enjoy the lively beaches, nightlife and famous attractions of North Goa, including places like Calangute Beach, Baga Beach, Anjuna Beach, Vagator Beach and Fort Aguada. Discover the peaceful and cultural side of South Goa with visits to Miramar Beach, Dona Paula, Basilica of Bom Jesus, Se Cathedral, Mangueshi Temple and scenic coastal spots. The package offers a perfect mix of beaches, sightseeing, leisure time and local experiences, making it ideal for couples, families and friends looking for a short and refreshing Goa holiday.",
@@ -7677,7 +7677,7 @@ export const ARTICLES = [
     category: "Destination Insider",
     readTime: "7 min read",
     author: "Karanbir Mehta, Senior Curator",
-    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
     excerpt: "Beyond the postcards lies a serene valley of poetic stillness. Discover how to experience Kashmir like royalty — from private Nigeen cedar houseboats to secret pine trails in Gulmarg.",
     content: `Kashmir has captivated emperors, poets, and discerning wanderers for centuries. To experience it properly requires moving past the conventional routes and embracing its quiet, dignified rhythm.
 
@@ -7694,7 +7694,7 @@ For dinner, arrange a traditional 36-course Wazwan hosted in a private walnut or
     category: "Curated Itineraries",
     readTime: "6 min read",
     author: "Ananya Pillai, Cultural Specialist",
-    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&q=90",
     excerpt: "Kerala is far more than a postcard. Journey through high-altitude organic tea sanctuaries, secluded Arabian Sea coves, and centuries-old Ayurvedic estates.",
     content: `When travelers think of Kerala, they picture the serene waterways of Alleppey. But the state hides layers of architectural and botanical wonder that only seasoned connoisseurs witness.
 
@@ -7713,7 +7713,7 @@ For dinner, arrange a traditional 36-course Wazwan hosted in a private walnut or
     category: "Romantic Escapes",
     readTime: "8 min read",
     author: "Elena Rostova, Private Travel Designer",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=90",
     excerpt: "From overwater bungalows in the Maldives to private marble palaces on Udaipur's Lake Pichola, our curators reveal the world's most romantic havens.",
     content: `A truly memorable honeymoon should feel suspended outside of time. It is not merely about luxury amenities; it is about privacy, breathtaking landscapes, and unforgettable shared moments.
 
@@ -7730,7 +7730,7 @@ For dinner, arrange a traditional 36-course Wazwan hosted in a private walnut or
     category: "Travel Advisory",
     readTime: "5 min read",
     author: "Julian Thorne, Head of Global Operations",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=90",
     excerpt: "Navigating visas, currency hedges, private jet charters, and cultural etiquette with the grace of a seasoned international voyager.",
     content: `International travel should never feel stressful. When planned with precision, crossing borders becomes an exhilarating prelude to cultural immersion.
 
@@ -7747,7 +7747,7 @@ Finally, trust verified on-ground partnerships. Having a dedicated chauffeur wai
     category: "Heritage & Culture",
     readTime: "6 min read",
     author: "Maharaj Devraj Singh, Heritage Consultant",
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=90",
     excerpt: "Beyond the iconic forts of Jaipur lies a secret realm of frescoed havelis in Shekhawati, leopard-inhabited rocks in Jawai, and hidden desert stepwells.",
     content: `While Jaipur and Udaipur rightly draw international acclaim, the true soul of Rajasthan resides in its quiet princely estates and forgotten desert trade routes.
 
