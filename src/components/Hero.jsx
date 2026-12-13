@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const HERO_SCENES = [
   {
@@ -29,7 +29,38 @@ const HERO_SCENES = [
 
 export default function Hero({ onExploreJourneys }) {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const touchStartRef = useRef({ x: 0, y: 0, active: false });
   const loaded = true;
+
+  const handleTouchStart = (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      active: true,
+    };
+  };
+
+  const handleTouchMove = (e) => {
+    if (!touchStartRef.current.active || !e.touches || e.touches.length === 0) return;
+    const dx = e.touches[0].clientX - touchStartRef.current.x;
+    const dy = e.touches[0].clientY - touchStartRef.current.y;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
+      setDragOffsetX(Math.max(-120, Math.min(120, dx)));
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartRef.current.active) return;
+    touchStartRef.current.active = false;
+    if (dragOffsetX <= -35) {
+      setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
+    } else if (dragOffsetX >= 35) {
+      setActiveSceneIndex((prev) => (prev - 1 + HERO_SCENES.length) % HERO_SCENES.length);
+    }
+    setDragOffsetX(0);
+  };
 
   // Quietly warm browser cache for scenes 2 & 3 (plus mobile scenic backdrops) after initial paint
   useEffect(() => {
@@ -110,13 +141,23 @@ export default function Hero({ onExploreJourneys }) {
 
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-10 w-full">
-          {/* MOBILE VIEW (<768px): Taller High-Quality Framed Showcase Card (Smooth 3s Slide) */}
+          {/* MOBILE VIEW (<768px): Taller High-Quality Framed Showcase Card (Smooth 3s Auto + Finger Swipe) */}
           <div className="md:hidden space-y-3.5">
-            <div className="relative w-full h-[270px] sm:h-[310px] max-w-lg mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={handleTouchEnd}
+              className="relative w-full h-[270px] sm:h-[310px] max-w-lg mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900 touch-pan-y select-none"
+            >
               {/* Smooth Horizontal Slide Track */}
               <div
-                className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                style={{ transform: `translateX(-${activeSceneIndex * 100}%)` }}
+                className={`flex w-full h-full will-change-transform ${
+                  dragOffsetX === 0
+                    ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                    : 'transition-none'
+                }`}
+                style={{ transform: `translateX(calc(-${activeSceneIndex * 100}% + ${dragOffsetX}px))` }}
               >
                 {HERO_SCENES.map((scene, idx) => (
                   <div key={`mobile-${scene.id}`} className="w-full h-full shrink-0 relative">

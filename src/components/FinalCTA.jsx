@@ -8,17 +8,17 @@ export default function FinalCTA({ onPlanJourney }) {
 
   return (
     <section className="relative min-h-[420px] md:min-h-[460px] lg:min-h-[520px] max-h-[600px] flex items-center justify-center bg-[#F9FAFB] text-white overflow-hidden transition-colors duration-500">
-      {/* Crisp Unobstructed 4K Himalayan Snow Vista with Seamless Top & Bottom Edge Blends */}
+      {/* Crisp High-Res Himalayan River & Peaks Vista with Seamless Top & Bottom Edge Blends */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/hero-manali-mountains-4k.jpg"
-          alt="Sunlit Himalayan snow peaks and evergreen slopes"
+          src="/spiti-valley-new.jpg"
+          alt="Turquoise Himalayan river winding through scenic Spiti mountain valley"
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center"
         />
-        {/* Crisp coastal-slate readability scrim keeping peaks vibrant & white text sharp */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/30 via-slate-900/45 to-slate-950/60"></div>
+        {/* Balanced atmospheric readability scrim keeping peaks & river vibrant while keeping white text sharp */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/35 via-slate-900/50 to-slate-950/65"></div>
         {/* Seamless Top Fade from Testimonials (#F8FAFC) */}
         <div className="absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-[#F8FAFC] via-[#F8FAFC]/65 to-transparent pointer-events-none"></div>
         {/* Subtle Bottom Fade into Footer (#EEF6FD) */}
