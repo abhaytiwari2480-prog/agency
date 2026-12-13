@@ -87,33 +87,33 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
       onClick={handleDismiss}
     >
       <div
-        className="relative w-full max-w-md sm:max-w-[480px] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-slate-800 my-auto"
+        className="relative w-full max-w-md sm:max-w-[500px] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-slate-800 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {!submitted ? (
-          <div className="p-6 sm:p-7 text-left">
-            {/* Clean Human Editorial Modal Header */}
-            <div className="flex items-start justify-between gap-4 pb-3.5 mb-4 border-b border-slate-100">
+          <div className="p-6 sm:p-8 text-left">
+            {/* Clean Editorial Modal Header */}
+            <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
               <div>
-                <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-sans text-[26px] sm:text-[32px] font-bold text-slate-900 tracking-tight leading-tight">
                   Plan Your Trip
                 </h3>
-                <p className="text-xs sm:text-[13px] text-slate-500 mt-1">
+                <p className="text-[13px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
                   Tell us a few details and our travel desk will get back to you.
                 </p>
               </div>
               <button
                 onClick={handleDismiss}
-                className="w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                className="w-9 h-9 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4 sm:space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-[13px] sm:text-sm font-semibold text-slate-800 mb-1.5">
                   Name
                 </label>
                 <input
@@ -122,12 +122,12 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-[13px] sm:text-sm font-semibold text-slate-800 mb-1.5">
                   Destination
                 </label>
                 <input
@@ -136,9 +136,9 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="Where do you want to go? (e.g. Manali, Spiti)"
-                  className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
                 />
-                <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-2.5">
                   {QUICK_DESTINATIONS.map((place) => {
                     const isPicked = destination.trim().toLowerCase() === place.toLowerCase();
                     return (
@@ -146,10 +146,10 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                         key={place}
                         type="button"
                         onClick={() => setDestination(place)}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer border ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           isPicked
                             ? 'bg-slate-900 border-slate-900 text-white'
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400 hover:text-slate-900'
                         }`}
                       >
                         {place}
@@ -159,9 +159,9 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label className="block text-[13px] sm:text-sm font-semibold text-slate-800 mb-1.5">
                     No. of people
                   </label>
                   <input
@@ -171,22 +171,22 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                     value={peopleCount}
                     onChange={(e) => setPeopleCount(sanitizeDigits(e.target.value))}
                     placeholder="e.g. 4"
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none transition-colors font-normal"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label className="block text-[13px] sm:text-sm font-semibold text-slate-800 mb-1.5">
                     Mobile number
                   </label>
                   <div
-                    className={`flex items-center bg-white border rounded-lg overflow-hidden transition-colors ${
+                    className={`flex items-center bg-white border rounded-xl overflow-hidden transition-colors ${
                       phoneError
                         ? 'border-rose-500 focus-within:border-rose-500'
                         : 'border-slate-300 focus-within:border-[#0284C7]'
                     }`}
                   >
-                    <span className="px-3 py-2.5 text-sm font-medium text-slate-600 border-r border-slate-200 bg-slate-50 select-none">
+                    <span className="px-3.5 py-3 text-[15px] font-medium text-slate-600 border-r border-slate-200 bg-slate-50 select-none">
                       +91
                     </span>
                     <input
@@ -200,7 +200,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                         if (phoneError && clean.length >= 10) setPhoneError('');
                       }}
                       placeholder="10-digit number"
-                      className="w-full bg-transparent px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none font-normal"
+                      className="w-full bg-transparent px-3.5 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none font-normal"
                     />
                   </div>
                   {phoneError && (
@@ -212,7 +212,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full mt-2 py-3 px-5 bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-60 text-white font-semibold text-sm rounded-lg transition-colors cursor-pointer"
+                className="w-full mt-2 py-3.5 px-5 bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-60 text-white font-semibold text-[15px] tracking-wide rounded-xl transition-colors cursor-pointer"
               >
                 {submitting ? 'Submitting...' : 'Continue'}
               </button>
