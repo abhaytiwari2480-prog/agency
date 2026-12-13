@@ -60,9 +60,9 @@ export default function Hero({ onExploreJourneys }) {
 
   return (
     <div id="hero" className="bg-[#F7F9FB]">
-      {/* Full-Width Tall Majestic Hero Showcase — Crisp HD Vistas matching 16:9 proportions */}
-      <section className="relative w-full min-h-[415px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
-        {/* Crisp Full-HD Background Images: Complementary Scenic Backdrop on Mobile, Full Hero Photo on Desktop */}
+      {/* Full-Width Tall Majestic Hero Showcase — Responsive across Phone (<768px) and Tablet/Desktop-Site (>=768px) */}
+      <section className="relative w-full min-h-[415px] sm:min-h-[460px] md:h-[520px] lg:h-[76vh] md:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
+        {/* Crisp Full-HD Background Images: Complementary Scenic Backdrop on Phone, Full Hero Photo on Tablet/Desktop */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
           {/* Mobile Complementary Atmospheric Backdrop (distinct from foreground card) */}
           {HERO_SCENES.map((scene, idx) => (
@@ -73,7 +73,7 @@ export default function Hero({ onExploreJourneys }) {
               loading={idx === 0 ? 'eager' : 'lazy'}
               decoding="async"
               sizes="100vw"
-              className={`lg:hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+              className={`md:hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -81,7 +81,7 @@ export default function Hero({ onExploreJourneys }) {
             />
           ))}
 
-          {/* Desktop Background Images */}
+          {/* Tablet / Desktop Background Images (covers 980px Desktop-Site on phones too) */}
           {HERO_SCENES.map((scene, idx) => (
             <img
               key={scene.id}
@@ -91,7 +91,7 @@ export default function Hero({ onExploreJourneys }) {
               decoding={idx === 0 ? 'sync' : 'async'}
               sizes="100vw"
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`hidden lg:block absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+              className={`hidden md:block absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -100,19 +100,19 @@ export default function Hero({ onExploreJourneys }) {
           ))}
 
           {/* Mobile subtle ambient scrim so floating showcase frame stands out sharply */}
-          <div className="lg:hidden absolute inset-0 bg-slate-950/35 z-10 pointer-events-none"></div>
+          <div className="md:hidden absolute inset-0 bg-slate-950/35 z-10 pointer-events-none"></div>
 
           {/* Minimal edge-only scrims so the HD photography stays vibrant, sharp, and natural */}
-          <div className="hidden lg:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
-          <div className="hidden lg:block absolute inset-y-0 left-0 w-4/5 md:w-1/2 bg-gradient-to-r from-slate-950/40 via-slate-950/12 to-transparent z-10 pointer-events-none"></div>
-          <div className="hidden lg:block absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden md:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden md:block absolute inset-y-0 left-0 w-4/5 md:w-1/2 bg-gradient-to-r from-slate-950/40 via-slate-950/12 to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden md:block absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
         </div>
 
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-10 w-full">
-          {/* MOBILE VIEW: Taller High-Quality Framed Showcase Card (Distinct Scenic Backdrop Behind) */}
-          <div className="lg:hidden space-y-3.5">
-            <div className="relative w-full h-[270px] sm:h-[310px] max-w-md mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
+          {/* MOBILE VIEW (<768px): Taller High-Quality Framed Showcase Card (Smooth 3s Slide) */}
+          <div className="md:hidden space-y-3.5">
+            <div className="relative w-full h-[270px] sm:h-[310px] max-w-lg mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
               {/* Smooth Horizontal Slide Track */}
               <div
                 className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -170,8 +170,8 @@ export default function Hero({ onExploreJourneys }) {
             </div>
           </div>
 
-          {/* DESKTOP VIEW: Original Tall Full-HD Hero Layout + Preview Cards */}
-          <div className="hidden lg:grid grid-cols-12 gap-6 items-center">
+          {/* DESKTOP VIEW (>=768px, includes 980px mobile Desktop-Site mode) */}
+          <div className="hidden md:grid grid-cols-12 gap-6 items-center">
             {/* LEFT: Clean, Crisp Headline & Scene Switcher */}
             <div className="col-span-6">
               <div
@@ -180,7 +180,7 @@ export default function Hero({ onExploreJourneys }) {
                 }`}
                 style={{ transitionDelay: '220ms' }}
               >
-                <div className="font-sans text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
+                <div className="font-sans text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
                   {currentScene.title}
                 </div>
 
@@ -211,8 +211,8 @@ export default function Hero({ onExploreJourneys }) {
                   onClick={() => setActiveSceneIndex(idx)}
                   className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl ${
                     activeSceneIndex === idx
-                      ? 'w-28 xl:w-32 h-52 xl:h-56 scale-105 z-20 opacity-100'
-                      : 'w-22 xl:w-24 h-42 xl:h-46 opacity-80 hover:opacity-100 hover:scale-100 z-10'
+                      ? 'w-24 lg:w-28 xl:w-32 h-44 lg:h-52 xl:h-56 scale-105 z-20 opacity-100'
+                      : 'w-20 lg:w-22 xl:w-24 h-36 lg:h-42 xl:h-46 opacity-80 hover:opacity-100 hover:scale-100 z-10'
                   }`}
                 >
                   <img

@@ -7,19 +7,19 @@ export default function FinalCTA({ onPlanJourney }) {
   )}`;
 
   return (
-    <section className="relative min-h-[58vh] sm:min-h-[70vh] flex items-center justify-center bg-[#F9FAFB] text-white overflow-hidden transition-colors duration-500">
-      {/* Crisp High-Res Mountain Vista Background with Seamless Top & Bottom Edge Blends */}
+    <section className="relative min-h-[420px] md:min-h-[460px] lg:min-h-[520px] max-h-[600px] flex items-center justify-center bg-[#F9FAFB] text-white overflow-hidden transition-colors duration-500">
+      {/* Crisp Unobstructed 4K Himalayan Snow Vista with Seamless Top & Bottom Edge Blends */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/hero-alpine-trekker-back.jpg"
-          alt="Hiker overlooking snow-capped peaks and emerald valley"
+          src="/hero-manali-mountains-4k.jpg"
+          alt="Sunlit Himalayan snow peaks and evergreen slopes"
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center"
         />
-        {/* Soft balanced coastal-slate scrim — preserves bright sky & valley while keeping text crisp */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/35 via-slate-900/45 to-slate-950/60"></div>
-        {/* Seamless Top Fade from Testimonials (#F8FAFC) so no harsh rectangular boundary */}
+        {/* Crisp coastal-slate readability scrim keeping peaks vibrant & white text sharp */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/30 via-slate-900/45 to-slate-950/60"></div>
+        {/* Seamless Top Fade from Testimonials (#F8FAFC) */}
         <div className="absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-[#F8FAFC] via-[#F8FAFC]/65 to-transparent pointer-events-none"></div>
         {/* Subtle Bottom Fade into Footer (#EEF6FD) */}
         <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#EEF6FD] via-[#EEF6FD]/45 to-transparent pointer-events-none"></div>

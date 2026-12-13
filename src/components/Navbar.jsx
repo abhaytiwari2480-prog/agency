@@ -74,8 +74,8 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* CENTER: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center space-x-6 xl:space-x-7">
+        {/* CENTER: Navigation Links (Tablet & Desktop, including 980px phone Desktop-Site) */}
+        <nav className="hidden md:flex items-center space-x-5 lg:space-x-7">
           <button
             onClick={() => scrollTo('hero')}
             className={`text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 nav-link-underline cursor-pointer ${
