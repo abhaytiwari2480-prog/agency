@@ -154,7 +154,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 Curated Destinations
               </span>
               <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                Handpicked Packages Across India
+                Explore Packages Across India
               </h2>
             </div>
 

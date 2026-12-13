@@ -48,11 +48,11 @@ export default function Hero({ onExploreJourneys }) {
     return () => clearTimeout(preloadTimer);
   }, []);
 
-  // Automatically slide hero scenes every 5.5 seconds (resets cleanly on manual tap)
+  // Automatically slide hero scenes every 3 seconds (resets cleanly on manual tap)
   useEffect(() => {
     const slideTimer = setTimeout(() => {
       setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
-    }, 5500);
+    }, 3000);
     return () => clearTimeout(slideTimer);
   }, [activeSceneIndex]);
 
@@ -113,20 +113,23 @@ export default function Hero({ onExploreJourneys }) {
           {/* MOBILE VIEW: Taller High-Quality Framed Showcase Card (Distinct Scenic Backdrop Behind) */}
           <div className="lg:hidden space-y-3.5">
             <div className="relative w-full h-[270px] sm:h-[310px] max-w-md mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
-              {HERO_SCENES.map((scene, idx) => (
-                <img
-                  key={`mobile-${scene.id}`}
-                  src={scene.image}
-                  alt={scene.caption}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding={idx === 0 ? 'sync' : 'async'}
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
-                    activeSceneIndex === idx
-                      ? 'opacity-100 z-10'
-                      : 'opacity-0 z-0 pointer-events-none'
-                  }`}
-                />
-              ))}
+              {/* Smooth Horizontal Slide Track */}
+              <div
+                className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{ transform: `translateX(-${activeSceneIndex * 100}%)` }}
+              >
+                {HERO_SCENES.map((scene, idx) => (
+                  <div key={`mobile-${scene.id}`} className="w-full h-full shrink-0 relative">
+                    <img
+                      src={scene.image}
+                      alt={scene.caption}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding={idx === 0 ? 'sync' : 'async'}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                ))}
+              </div>
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent z-20 pointer-events-none" />
               <div className="absolute bottom-3.5 left-4 right-4 z-30 flex items-end justify-between gap-2">
                 <h1 className="font-sans text-xl font-bold uppercase tracking-wide text-white drop-shadow-sm leading-none">

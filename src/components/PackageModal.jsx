@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { savePackageBooking } from '../lib/supabase';
+import { savePackageBooking, saveCustomTripRequest } from '../lib/supabase';
 import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
 import {
   X,
@@ -79,16 +79,22 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
   const [allExpanded, setAllExpanded] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState('booking');
   const [bookingName, setBookingName] = useState('');
   const [bookingPhone, setBookingPhone] = useState('');
   const [bookingEmail, setBookingEmail] = useState('');
+  const [enquiryPeople, setEnquiryPeople] = useState('');
+  const [enquiryDates, setEnquiryDates] = useState('');
   const [bookingPhoneError, setBookingPhoneError] = useState('');
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
 
-  const openBookingModal = () => {
+  const openBookingModal = (mode = 'booking') => {
+    setModalMode(mode);
     setBookingName('');
     setBookingPhone('');
     setBookingEmail('');
+    setEnquiryPeople('');
+    setEnquiryDates('');
     setBookingPhoneError('');
     setBookingSubmitted(false);
     setIsBookingModalOpen(true);
@@ -310,7 +316,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
     window.open(`https://wa.me/918446345207?text=${text}`, '_blank');
   };
 
-  // Handle booking form submission (saves cleanly to Supabase + Google Sheet without WhatsApp redirect)
+  // Handle booking / package enquiry submission (saves cleanly to Supabase + Google Sheet)
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
     if (!isValidTenDigitPhone(bookingPhone)) {
@@ -323,23 +329,37 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
     const cleanPhone = bookingPhone.trim();
     const cleanEmail = bookingEmail.trim();
 
-    await savePackageBooking({
-      packageId: packageItem.id,
-      packageName: packageItem.name,
-      destination: packageItem.destination,
-      departureCity: activeCity?.city,
-      sharingTier: activeSharing?.type,
-      guests: selectedGuests,
-      pickupPoint,
-      dropPoint,
-      estimatedTotalInr: totalPrice,
-      bookingName: cleanName,
-      bookingPhone: cleanPhone,
-      bookingEmail: cleanEmail
-    });
+    if (modalMode === 'enquiry') {
+      await saveCustomTripRequest({
+        mode: 'package',
+        tripScope: 'national',
+        destination: packageItem.name,
+        dates: enquiryDates.trim() || null,
+        groupSize: enquiryPeople.trim() || null,
+        name: cleanName,
+        contact: cleanPhone
+      });
+    } else {
+      await savePackageBooking({
+        packageId: packageItem.id,
+        packageName: packageItem.name,
+        destination: packageItem.destination,
+        departureCity: activeCity?.city,
+        sharingTier: activeSharing?.type,
+        guests: selectedGuests,
+        pickupPoint,
+        dropPoint,
+        estimatedTotalInr: totalPrice,
+        bookingName: cleanName,
+        bookingPhone: cleanPhone,
+        bookingEmail: cleanEmail
+      });
+    }
     setBookingName('');
     setBookingPhone('');
     setBookingEmail('');
+    setEnquiryPeople('');
+    setEnquiryDates('');
     setBookingSubmitted(true);
   };
 
@@ -796,7 +816,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                   </div>
 
                   <button
-                    onClick={openBookingModal}
+                    onClick={() => openBookingModal('enquiry')}
                     className="w-full py-4 bg-[#FF5C39] hover:bg-[#E04F2E] text-white font-bold text-base rounded-xl transition-all shadow-md shadow-orange-500/20 active:scale-[0.98] cursor-pointer"
                   >
                     Enquire Now
@@ -899,7 +919,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                   {/* Action Buttons */}
                   <div className="space-y-3 pt-2">
                     <button
-                      onClick={openBookingModal}
+                      onClick={() => openBookingModal('booking')}
                       className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all duration-300 shadow-xl hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Book Now</span>
@@ -954,9 +974,11 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
         <div className="lg:hidden shrink-0 z-30 bg-white border-t border-slate-200 px-3.5 py-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="font-sans text-xl font-extrabold text-slate-900 leading-tight tabular-nums">
-              ₹{perPersonPrice.toLocaleString('en-IN')}
+              ₹{(data.packageTotalINR || perPersonPrice).toLocaleString('en-IN')}
             </div>
-            <span className="text-[10px] text-slate-500 font-medium block leading-tight">per person</span>
+            <span className="text-[10px] text-slate-500 font-medium block leading-tight">
+              {data.packageTotalINR ? 'package total' : 'per person'}
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -984,10 +1006,14 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
 
             <button
               type="button"
-              onClick={openBookingModal}
-              className="py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              onClick={() => openBookingModal(data.packageTotalINR ? 'enquiry' : 'booking')}
+              className={`py-3 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                data.packageTotalINR
+                  ? 'bg-[#FF5C39] hover:bg-[#E04F2E]'
+                  : 'bg-gradient-to-r from-sky-500 to-blue-600'
+              }`}
             >
-              <span>Book Now</span>
+              <span>{data.packageTotalINR ? 'Enquire Now' : 'Book Now'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -1014,92 +1040,153 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
             {!bookingSubmitted ? (
               <div>
                 <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 mb-4 pr-8 tracking-tight">
-                  Confirm Your Journey
+                  {modalMode === 'enquiry' ? 'Package Enquiry' : 'Confirm Your Journey'}
                 </h3>
 
-                {/* Booking Summary Box */}
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 mb-5">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Expedition:</span>
-                    <span className="font-bold text-slate-900 text-right">{packageItem.name}</span>
+                {/* Summary Box */}
+                {modalMode === 'enquiry' ? (
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 mb-4">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Package:</span>
+                      <span className="font-bold text-slate-900 text-right">{packageItem.name}</span>
+                    </div>
+                    {packageItem.destination && (
+                      <div className="flex justify-between gap-2">
+                        <span className="text-slate-500">Destination:</span>
+                        <span className="font-bold text-slate-900">{packageItem.destination}</span>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Departure Location:</span>
-                    <span className="font-bold text-slate-900">{activeCity.city} ({activeCity.daysShort || activeCity.days})</span>
+                ) : (
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 mb-5">
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Expedition:</span>
+                      <span className="font-bold text-slate-900 text-right">{packageItem.name}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Departure Location:</span>
+                      <span className="font-bold text-slate-900">{activeCity.city} ({activeCity.daysShort || activeCity.days})</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Sharing Tier:</span>
+                      <span className="font-bold text-slate-900">{activeSharing.type}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Guests:</span>
+                      <span className="font-bold text-slate-900">{selectedGuests} Person(s)</span>
+                    </div>
+                    <div className="pt-2 border-t border-slate-200 flex justify-between text-sm">
+                      <span className="font-bold text-slate-700">Estimated Total:</span>
+                      <span className="font-sans font-extrabold text-blue-700 tabular-nums">₹{totalPrice.toLocaleString('en-IN')}</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Sharing Tier:</span>
-                    <span className="font-bold text-slate-900">{activeSharing.type}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Guests:</span>
-                    <span className="font-bold text-slate-900">{selectedGuests} Person(s)</span>
-                  </div>
-                  <div className="pt-2 border-t border-slate-200 flex justify-between text-sm">
-                    <span className="font-bold text-slate-700">Estimated Total:</span>
-                    <span className="font-sans font-extrabold text-blue-700 tabular-nums">₹{totalPrice.toLocaleString('en-IN')}</span>
-                  </div>
-                </div>
+                )}
 
                 {/* Traveler Contact Form */}
                 <form onSubmit={handleBookingSubmit} autoComplete="off" className="space-y-3.5">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
-                      Lead Traveler Name *
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      {modalMode === 'enquiry' ? 'Your Name' : 'Lead Traveler Name *'}
                     </label>
                     <input
                       type="text"
                       required
                       value={bookingName}
                       onChange={(e) => setBookingName(e.target.value)}
-                      placeholder="e.g. Abhay Sharma"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                      placeholder="Your full name"
+                      className="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                     />
                   </div>
 
+                  {modalMode === 'enquiry' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                          No. of people
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          required
+                          value={enquiryPeople}
+                          onChange={(e) => setEnquiryPeople(sanitizeDigits(e.target.value))}
+                          placeholder="e.g. 4"
+                          className="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                          Days / Travel dates
+                        </label>
+                        <input
+                          type="text"
+                          value={enquiryDates}
+                          onChange={(e) => setEnquiryDates(e.target.value)}
+                          placeholder="e.g. Next month / 4 days"
+                          className="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                        />
+                      </div>
+                    </div>
+                  )}
+
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
-                      WhatsApp Mobile Number *
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      {modalMode === 'enquiry' ? 'Mobile / WhatsApp number' : 'WhatsApp Mobile Number *'}
                     </label>
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      required
-                      value={bookingPhone}
-                      onChange={(e) => {
-                        const clean = sanitizeDigits(e.target.value).slice(0, 12);
-                        setBookingPhone(clean);
-                        if (bookingPhoneError && clean.length >= 10) setBookingPhoneError('');
-                      }}
-                      placeholder="10-digit mobile number (e.g. 9876543210)"
-                      className={`w-full p-3 rounded-xl bg-slate-50 border text-xs font-semibold text-slate-900 focus:outline-none ${
-                        bookingPhoneError ? 'border-rose-500 focus:border-rose-500' : 'border-slate-200 focus:border-blue-500'
+                    <div
+                      className={`flex items-center bg-white border rounded-xl overflow-hidden focus-within:ring-2 transition-all ${
+                        bookingPhoneError
+                          ? 'border-rose-500 focus-within:border-rose-500 focus-within:ring-rose-100'
+                          : 'border-slate-200 focus-within:border-sky-500 focus-within:ring-sky-100'
                       }`}
-                    />
+                    >
+                      <span className="px-3.5 py-3 text-sm font-medium text-slate-700 border-r border-slate-200 bg-slate-50 select-none">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        inputMode="numeric"
+                        required
+                        value={bookingPhone}
+                        onChange={(e) => {
+                          const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                          setBookingPhone(clean);
+                          if (bookingPhoneError && clean.length >= 10) setBookingPhoneError('');
+                        }}
+                        placeholder="10-digit mobile number"
+                        className="w-full bg-transparent p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                      />
+                    </div>
                     {bookingPhoneError && (
-                      <p className="mt-1 text-[11px] font-medium text-rose-600">{bookingPhoneError}</p>
+                      <p className="mt-1 text-xs font-medium text-rose-600">{bookingPhoneError}</p>
                     )}
                   </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
-                      Email Address (Optional)
-                    </label>
-                    <input
-                      type="email"
-                      value={bookingEmail}
-                      onChange={(e) => setBookingEmail(e.target.value)}
-                      placeholder="traveler@example.com"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
+                  {modalMode !== 'enquiry' && (
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Email Address (Optional)
+                      </label>
+                      <input
+                        type="email"
+                        value={bookingEmail}
+                        onChange={(e) => setBookingEmail(e.target.value)}
+                        placeholder="traveler@example.com"
+                        className="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                      />
+                    </div>
+                  )}
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2 mt-4"
+                    className={`w-full py-3.5 rounded-xl text-white font-semibold text-sm transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2 mt-4 ${
+                      modalMode === 'enquiry'
+                        ? 'bg-[#FF5C39] hover:bg-[#E04F2E]'
+                        : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700'
+                    }`}
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Confirm Booking</span>
+                    <span>{modalMode === 'enquiry' ? 'Send Enquiry' : 'Confirm Booking'}</span>
                   </button>
                 </form>
               </div>
@@ -1108,8 +1195,8 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                 <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-slate-900">
-                  Booking Confirmed!
+                <h3 className="font-sans text-2xl font-bold text-slate-900">
+                  {modalMode === 'enquiry' ? 'Enquiry Sent!' : 'Booking Confirmed!'}
                 </h3>
                 <p className="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
                   Our team will connect with you shortly.
