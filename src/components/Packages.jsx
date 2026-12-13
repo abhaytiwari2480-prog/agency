@@ -55,7 +55,7 @@ const POPULAR_PACKAGES_CONFIG = [
     pkgId: 'pkg-goa-4d',
     title: 'Go Goa',
     durationBadge: '4D / 3N',
-    priceINR: 10399,
+    priceINR: 10999,
     badge: ''
   },
   {

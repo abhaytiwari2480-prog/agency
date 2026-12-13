@@ -809,7 +809,9 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                         <div className="text-sm text-slate-400 line-through font-medium">
                           ₹ {(data.originalPackageTotalINR || 23000).toLocaleString('en-IN')}
                         </div>
-                        <div className="text-xs font-bold text-slate-700 mt-1">Package Total</div>
+                        <div className="text-xs font-bold text-slate-700 mt-1">
+                          {data.packageTotalINR === packageItem.startingPriceINR ? 'Per Person' : 'Package Total'}
+                        </div>
                         <div className="text-[11px] text-slate-400 font-medium">+ taxes</div>
                       </div>
                     </div>
@@ -979,7 +981,9 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
               ₹{(data.packageTotalINR || perPersonPrice).toLocaleString('en-IN')}
             </div>
             <span className="text-[10px] text-slate-500 font-medium block leading-tight">
-              {data.packageTotalINR ? 'package total' : 'per person'}
+              {data.packageTotalINR
+                ? (data.packageTotalINR === packageItem.startingPriceINR ? 'per person' : 'package total')
+                : 'per person'}
             </span>
           </div>
 

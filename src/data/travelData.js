@@ -298,8 +298,8 @@ export const DESTINATIONS = [
       "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=90"
     ],
     duration: "4 Days / 3 Nights",
-    startingPriceINR: 10399,
-    startingPriceUSD: 125,
+    startingPriceINR: 10999,
+    startingPriceUSD: 132,
     bestSeason: "October to May (Pleasant Beach Weather & Nightlife)",
     climate: "22°C - 32°C, warm coastal sea breeze",
     highlights: [
@@ -7298,11 +7298,11 @@ export const PACKAGES = [
     cleanPlaceName: "Goa",
     name: "Go Goa 4 Days",
     duration: "4 Days",
-    startingPriceINR: 10399,
-    originalPriceINR: 11500,
-    startingPriceUSD: 125,
-    packageTotalINR: 20798,
-    originalPackageTotalINR: 23000,
+    startingPriceINR: 10999,
+    originalPriceINR: 12999,
+    startingPriceUSD: 132,
+    packageTotalINR: 10999,
+    originalPackageTotalINR: 12999,
     rating: 4.95,
     reviewsCount: 248,
     badge: "North & South Highlights",
@@ -7343,10 +7343,10 @@ export const PACKAGES = [
         city: "Goa",
         days: "4 Days / 3 Nights",
         daysShort: "4 Days",
-        priceINR: 10399,
-        originalPriceINR: 11500,
-        packageTotalINR: 20798,
-        originalPackageTotalINR: 23000,
+        priceINR: 10999,
+        originalPriceINR: 12999,
+        packageTotalINR: 10999,
+        originalPackageTotalINR: 12999,
         transport: "Private Car for all sightseeing & transfers",
         pickup: "Goa Airport (Dabolim / Mopa) / Thivim or Madgaon Railway Station",
         drop: "Goa Airport / Railway Station"
@@ -7356,10 +7356,10 @@ export const PACKAGES = [
       {
         id: "2-persons",
         type: "2 Persons (Private Car)",
-        subtitle: "Starting from ₹20,798 Package Total (₹10,399/person was ₹11,500/person) + Private AC Car",
+        subtitle: "Starting from ₹10,999/person (was ₹12,999/person) + Private AC Car",
         priceDiffINR: 0,
-        priceExactINR: 10399,
-        originalPriceINR: 11500,
+        priceExactINR: 10999,
+        originalPriceINR: 12999,
         tag: "Couples & Duos"
       },
       {
@@ -7482,7 +7482,7 @@ export const PACKAGES = [
       "Between 0–10 Days: No refund"
     ],
     importantNotes: [
-      "Starting from ₹20,798 package total for 2 persons (₹10,399 per person was ₹11,500); private dedicated car included",
+      "Starting from ₹10,999 per person (was ₹12,999); private dedicated car included",
       "Hotel standard check-in time is 2:00 PM; early check-in is subject to room availability",
       "1-Hour Mandovi River Sunset Boat Cruise is included without any extra charges",
       "Sightseeing order between North and South Goa can be customized according to your flight or train schedule"
