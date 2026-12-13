@@ -786,7 +786,7 @@ export const PACKAGES = [
     id: "pkg-manali-kasol-6d",
     destinationId: "manali",
     destination: "MANALI",
-    name: "Manali Kasol | Best Selling",
+    name: "Manali, Kasol & Kullu | Best Selling",
     duration: "6 Days / 5 Nights",
     startingPriceINR: 7999,
     originalPriceINR: 8999,

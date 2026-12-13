@@ -46,7 +46,7 @@ const PACKAGE_CATEGORY_TABS = [
 const POPULAR_PACKAGES_CONFIG = [
   {
     pkgId: 'pkg-manali-kasol-6d',
-    title: 'Manali Kasol',
+    title: 'Manali, Kasol & Kullu',
     durationBadge: '6D / 5N',
     priceINR: 7999,
     badge: 'Best Seller'
