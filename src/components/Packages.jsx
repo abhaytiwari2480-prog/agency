@@ -197,7 +197,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <div
                   key={item.pkgId}
                   onClick={() => onSelectPackage && onSelectPackage(matchedPkg)}
-                  className="group snap-start shrink-0 w-[68%] sm:w-[44%] md:w-[32%] lg:w-auto bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-[0_3px_12px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
+                  className="group snap-start shrink-0 w-[76%] sm:w-[46%] md:w-[32%] lg:w-auto bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-[0_3px_12px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
                 >
                   {/* Cover Image with Duration & Best Seller Badges (Taller on phone for clarity) */}
                   <div className="relative h-44 sm:h-40 md:h-36 w-full overflow-hidden bg-slate-200">
@@ -211,33 +211,56 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-slate-950/45 to-transparent pointer-events-none" />
 
                     {/* Top-Left: Duration on Cover */}
-                    <span className="absolute top-2 left-2 bg-slate-950/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+                    <span className="absolute top-2.5 left-2.5 bg-slate-950/75 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
                       {item.durationBadge}
                     </span>
 
                     {/* Top-Right: Best Seller Badge (Manali ₹7,999) */}
                     {item.badge && (
-                      <span className="absolute top-2 right-2 bg-amber-400 text-slate-950 text-[9.5px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full shadow-xs">
+                      <span className="absolute top-2.5 right-2.5 bg-amber-400 text-slate-950 text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full shadow-xs">
                         {item.badge}
                       </span>
                     )}
                   </div>
 
-                  {/* Compact Bottom Title & Price */}
-                  <div className="p-3 flex flex-col justify-between gap-1.5 flex-1">
-                    <h3 className="font-sans text-xs sm:text-[13px] font-bold text-slate-900 truncate">
-                      {item.title}
-                    </h3>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-baseline gap-1">
-                        <span className="font-sans text-sm sm:text-[15px] font-extrabold text-slate-900 tabular-nums">
+                  {/* Clean Professional Title, Bold Large Price & Action Buttons */}
+                  <div className="p-3.5 sm:p-4 flex flex-col justify-between gap-3 flex-1">
+                    <div>
+                      <h3 className="font-sans text-[15px] sm:text-base font-bold text-slate-900 tracking-tight leading-snug line-clamp-1">
+                        {item.title}
+                      </h3>
+                      <div className="mt-1.5 flex items-baseline gap-1.5">
+                        <span className="font-sans text-lg sm:text-xl font-extrabold text-slate-950 tabular-nums leading-none">
                           ₹{item.priceINR.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-normal">
-                          / person
+                        <span className="text-[11px] text-slate-500 font-medium">
+                          per person
                         </span>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0369A1] transition-colors shrink-0" />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100">
+                      <a
+                        href={`https://wa.me/918446345207?text=${encodeURIComponent(
+                          `Hello Aura Trills! I would like to enquire about the ${item.title} (₹${item.priceINR.toLocaleString('en-IN')}) package.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="py-2 px-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 hover:border-slate-400 text-slate-800 text-[11px] sm:text-xs font-semibold text-center transition-colors whitespace-nowrap"
+                      >
+                        Enquire
+                      </a>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectPackage && onSelectPackage(matchedPkg);
+                        }}
+                        className="py-2 px-2 rounded-lg bg-[#0F172A] hover:bg-[#0369A1] text-white text-[11px] sm:text-xs font-semibold text-center transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        View Package
+                      </button>
                     </div>
                   </div>
                 </div>
