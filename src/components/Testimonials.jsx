@@ -129,7 +129,8 @@ export default function Testimonials() {
         <div
           ref={sliderRef}
           onScroll={handleSliderScroll}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 touch-pan-x"
+          style={{ touchAction: 'pan-x pan-y' }}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
         >
           {reviews.map((review) => (
             <div
