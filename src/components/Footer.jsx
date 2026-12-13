@@ -89,10 +89,10 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
               <li>
                 <a
                   href="mailto:abhaytiwari2480@gmail.com"
-                  className="inline-flex items-center gap-2 hover:text-sky-700 transition-colors break-all"
+                  className="inline-flex items-center gap-2 hover:text-sky-700 transition-colors break-words"
                 >
                   <Mail className="w-4 h-4 text-slate-500 shrink-0" />
-                  <span>abhaytiwari2480@gmail.com</span>
+                  <span>abhaytiwari2480@<wbr />gmail.com</span>
                 </a>
               </li>
               <li>
