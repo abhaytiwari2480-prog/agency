@@ -197,10 +197,10 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <div
                   key={item.pkgId}
                   onClick={() => onSelectPackage && onSelectPackage(matchedPkg)}
-                  className="group snap-start shrink-0 w-[62%] sm:w-[42%] md:w-[31%] lg:w-auto bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-[0_3px_12px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
+                  className="group snap-start shrink-0 w-[68%] sm:w-[44%] md:w-[32%] lg:w-auto bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-[0_3px_12px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
                 >
-                  {/* Compact Cover Image with Duration & Best Seller Badges */}
-                  <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-slate-200">
+                  {/* Cover Image with Duration & Best Seller Badges (Taller on phone for clarity) */}
+                  <div className="relative h-44 sm:h-40 md:h-36 w-full overflow-hidden bg-slate-200">
                     <img
                       src={matchedPkg.image}
                       alt={item.title}
