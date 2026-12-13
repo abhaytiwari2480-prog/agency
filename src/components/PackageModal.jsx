@@ -372,10 +372,10 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
           <button
             type="button"
             onClick={onBack || onClose}
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/90 text-xs font-semibold text-slate-700 hover:text-slate-950 transition-all shadow-2xs cursor-pointer group"
           >
-            <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>{onBack ? 'Back to Packages' : 'Back'}</span>
+            <ChevronLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <span>Back</span>
           </button>
 
           <button
@@ -959,10 +959,12 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
           {/* Bottom Back Button */}
           <div className="pt-6 pb-2 border-t border-slate-200 flex items-center justify-between">
             <button
+              type="button"
               onClick={onBack || onClose}
-              className="text-xs uppercase tracking-[0.18em] font-bold text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/90 text-xs font-semibold text-slate-700 hover:text-slate-950 transition-all shadow-2xs cursor-pointer group"
             >
-              <span>{onBack ? '← Back to Packages' : '← Back to All Places'}</span>
+              <ChevronLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <span>Back</span>
             </button>
             <div className="text-xs text-slate-400">
               {AGENCY_NAME}

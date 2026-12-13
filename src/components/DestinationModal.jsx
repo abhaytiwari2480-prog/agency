@@ -66,11 +66,12 @@ export default function DestinationModal({
         {/* Fixed Header Bar (Sits cleanly above scrollable content with zero overlap) */}
         <div className="shrink-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-white border-b border-slate-200/80">
           <button
+            type="button"
             onClick={onClose}
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/90 text-xs font-semibold text-slate-700 hover:text-slate-950 transition-all shadow-2xs cursor-pointer group"
           >
-            <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>Back to All Places</span>
+            <ChevronLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <span>Back</span>
           </button>
 
           <button
