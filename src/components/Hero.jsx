@@ -7,7 +7,7 @@ const HERO_SCENES = [
     tag: 'Manali',
     showButton: true,
     image: '/hero-manali-new.jpg',
-    mobileBackdrop: '/hero-manali-backdrop-mobile.jpg',
+    mobileBackdrop: '/hero-manali-snow-backdrop.jpg',
     caption: 'Majestic snow-capped Himalayan peaks and evergreen pine forests of Manali under bright azure skies'
   },
   {
@@ -178,8 +178,8 @@ export default function Hero({ onExploreJourneys }) {
             />
           ))}
 
-          {/* Mobile subtle ambient scrim so floating showcase frame stands out sharply */}
-          <div className="md:hidden absolute inset-0 bg-slate-950/35 z-10 pointer-events-none"></div>
+          {/* Mobile subtle ambient scrim so bright snow backdrop stays airy & fresh behind the showcase card */}
+          <div className="md:hidden absolute inset-0 bg-slate-950/15 z-10 pointer-events-none"></div>
 
           {/* Minimal edge-only scrims so the HD photography stays vibrant, sharp, and natural */}
           <div className="hidden md:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
