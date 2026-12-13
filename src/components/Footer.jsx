@@ -37,9 +37,9 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-12 gap-6 sm:gap-10 pb-8 border-b border-sky-200/80">
           {/* Column 1: Explore */}
           <div className="md:col-span-5">
-            <h4 className="text-[11px] uppercase tracking-[0.2em] text-slate-500 font-bold mb-3.5">
+            <h3 className="font-sans text-[11px] uppercase tracking-[0.2em] text-slate-500 font-bold mb-3.5">
               EXPLORE
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-[13px] sm:text-sm text-slate-800 font-medium">
               <li>
                 <button
@@ -82,9 +82,9 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
 
           {/* Column 2: Contact */}
           <div className="md:col-span-7">
-            <h4 className="text-[11px] uppercase tracking-[0.2em] text-slate-500 font-bold mb-3.5">
+            <h3 className="font-sans text-[11px] uppercase tracking-[0.2em] text-slate-500 font-bold mb-3.5">
               CONTACT
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-[13px] sm:text-sm text-slate-800 font-medium">
               <li>
                 <a

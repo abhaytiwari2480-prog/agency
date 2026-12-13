@@ -210,7 +210,7 @@ export default function Testimonials() {
                 <div className="w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600">
                   <CheckCircle className="w-8 h-8" />
                 </div>
-                <h4 className="font-serif text-2xl font-bold text-[#121F2B]">Review Sent for Approval!</h4>
+                <h3 className="font-serif text-2xl font-bold text-[#121F2B]">Review Sent for Approval!</h3>
                 <p className="text-sm text-[#121F2B]/70">
                   Thank you! Your review has been sent to our team for verification and will appear on the website once approved.
                 </p>

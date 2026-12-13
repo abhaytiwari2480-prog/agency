@@ -95,9 +95,9 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
             {/* Clean Editorial Modal Header */}
             <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
               <div>
-                <h3 className="font-sans text-[26px] sm:text-[32px] font-bold text-slate-900 tracking-tight leading-tight">
+                <h2 className="font-sans text-[26px] sm:text-[32px] font-bold text-slate-900 tracking-tight leading-tight">
                   Plan Your Trip
-                </h3>
+                </h2>
                 <p className="text-[13px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
                   Tell us a few details and our travel desk will get back to you.
                 </p>
@@ -230,7 +230,7 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
             <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h4 className="font-sans text-xl font-bold text-slate-800">Thank You!</h4>
+            <h2 className="font-sans text-xl font-bold text-slate-800">Thank You!</h2>
             <p className="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto leading-relaxed">
               We’ve sent your request for <strong className="text-slate-700">{submittedInfo?.destination}</strong> ({submittedInfo?.peopleCount} {Number(submittedInfo?.peopleCount) === 1 ? 'person' : 'people'}). Our team will reach out on <strong className="text-slate-700">{submittedInfo?.phone}</strong> shortly.
             </p>

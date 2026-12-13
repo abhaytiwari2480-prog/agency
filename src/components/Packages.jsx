@@ -139,9 +139,9 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-emerald-700 block">
                   College &amp; Student Exclusive
                 </span>
-                <h3 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
+                <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
                   Get Extra Student Discount
-                </h3>
+                </h2>
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
@@ -164,9 +164,9 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#0369A1] block">
                   India &amp; Worldwide
                 </span>
-                <h3 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
+                <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
                   Customize Any Package
-                </h3>
+                </h2>
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#0F172A] group-hover:bg-[#0369A1] text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">

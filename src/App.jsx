@@ -20,8 +20,9 @@ const ConciergeModal = lazy(() => import('./components/ConciergeModal'));
 const DownloadBrochureModal = lazy(() => import('./components/DownloadBrochureModal'));
 const VisitorEnquiryModal = lazy(() => import('./components/VisitorEnquiryModal'));
 
-// Data
-import { DESTINATIONS } from './data/travelData';
+// Data & SEO
+import { DESTINATIONS, PACKAGES } from './data/travelData';
+import { applySeoMetadata } from './lib/seo';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -116,6 +117,51 @@ export default function App() {
     }, 15000);
     return () => clearTimeout(timer);
   }, []);
+
+  // Sync initial view if opened via deep-link query URL (?destination=... or ?package=...)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const pkgId = params.get('package');
+      const destId = params.get('destination');
+      if (pkgId) {
+        const matchedPkg = PACKAGES.find((p) => p.id === pkgId);
+        if (matchedPkg) setSelectedPackage(matchedPkg);
+      } else if (destId) {
+        const matchedDest = DESTINATIONS.find((d) => d.id === destId);
+        if (matchedDest) setSelectedDestination(matchedDest);
+      }
+    } catch {
+      // ignore invalid URL params
+    }
+  }, []);
+
+  // Dynamically update page title, meta description, canonical URL, and Open Graph tags
+  useEffect(() => {
+    const seo = applySeoMetadata({
+      activeSection,
+      selectedDestination,
+      selectedPackage,
+      selectedArticle,
+    });
+    if (!seo) return;
+    try {
+      if ((selectedPackage || selectedDestination) && seo.queryPath) {
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (current !== seo.queryPath) {
+          window.history.replaceState(window.history.state, '', seo.queryPath);
+        }
+      } else if (
+        !hasOpenOverlay &&
+        !window.history.state?.auraOverlay &&
+        (window.location.search.includes('destination=') || window.location.search.includes('package='))
+      ) {
+        window.history.replaceState(window.history.state, '', '/');
+      }
+    } catch {
+      // ignore history errors
+    }
+  }, [activeSection, selectedDestination, selectedPackage, selectedArticle, hasOpenOverlay]);
 
   // Apply theme data attribute to document root
   useEffect(() => {

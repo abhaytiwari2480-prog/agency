@@ -413,9 +413,9 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                 </>
               )}
             </div>
-            <h1 className="font-sans text-lg sm:text-xl md:text-2xl font-bold text-slate-950 tracking-tight leading-snug">
+            <h2 className="font-sans text-lg sm:text-xl md:text-2xl font-bold text-slate-950 tracking-tight leading-snug">
               {packageItem.name}
-            </h1>
+            </h2>
           </div>
 
           {/* =======================================================================
@@ -847,7 +847,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
 
                   {/* Pricing Header with (i) Info Icon */}
                   <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                    <h4 className="font-bold text-sm text-slate-900">Pricing</h4>
+                    <h3 className="font-sans font-bold text-sm text-slate-900">Pricing</h3>
                     <Info className="w-4 h-4 text-orange-500 cursor-pointer" />
                   </div>
 

@@ -224,6 +224,9 @@ export default function Hero({ onExploreJourneys }) {
               <div className="absolute bottom-3.5 left-4 right-4 z-30 flex items-end justify-between gap-2">
                 <h1 className="font-sans text-xl font-bold uppercase tracking-wide text-white drop-shadow-sm leading-none">
                   {currentScene.title}
+                  <span className="sr-only">
+                    {' '}— Aura Trills Student Travel Marketplace &amp; Affordable College Trips in India
+                  </span>
                 </h1>
                 <div className="flex items-center gap-1.5">
                   {HERO_SCENES.map((scene, idx) => (
@@ -274,9 +277,12 @@ export default function Hero({ onExploreJourneys }) {
                 }`}
                 style={{ transitionDelay: '220ms' }}
               >
-                <div className="font-sans text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
+                <h1 className="font-sans text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
                   {currentScene.title}
-                </div>
+                  <span className="sr-only">
+                    {' '}— Aura Trills Student Travel Marketplace &amp; Affordable College Trips in India
+                  </span>
+                </h1>
 
                 {/* Scene Filter Pills (Manali, Switzerland, Kerala, Europe) */}
                 <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 mt-4 mb-1">

@@ -92,9 +92,9 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
                 <Download className="w-5 h-5" />
               </div>
 
-              <h3 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
                 Download Trip PDF
-              </h3>
+              </h2>
               <p className="text-xs sm:text-[13px] text-slate-300 mt-1 font-normal truncate px-2">
                 {packageItem.name}
                 {packageItem.duration ? ` • ${packageItem.duration}` : ''}
@@ -203,9 +203,9 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
               Request Confirmed
             </div>
 
-            <h4 className="font-sans text-xl font-bold text-slate-900 leading-snug">
+            <h2 className="font-sans text-xl font-bold text-slate-900 leading-snug">
               Thank You, {submittedInfo?.name}!
-            </h4>
+            </h2>
 
             <p className="text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
               You will soon get your itinerary PDF for <strong className="text-slate-900">{packageItem.name}</strong> on WhatsApp <strong className="text-emerald-700">+91 {submittedInfo?.phone}</strong>.

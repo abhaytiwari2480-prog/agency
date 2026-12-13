@@ -90,9 +90,9 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
             <div className="text-[11px] uppercase tracking-[0.18em] text-sky-600 font-semibold mb-1">
               {isTrekMode ? 'Customize Treks & Camps' : 'Customize Packages'}
             </div>
-            <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 mb-4 leading-snug tracking-tight">
+            <h2 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 mb-4 leading-snug tracking-tight">
               {isTrekMode ? 'Customize All Treks' : 'Customize Any National or International Package'}
-            </h3>
+            </h2>
 
             {/* National vs International Toggle (Package mode only) */}
             {!isTrekMode && (
@@ -246,7 +246,7 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
             <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-3 shadow-xs">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="font-sans text-2xl font-extrabold text-slate-900">Custom Request Sent!</h4>
+            <h2 className="font-sans text-2xl font-extrabold text-slate-900">Custom Request Sent!</h2>
             <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed max-w-sm mx-auto">
               Your custom {isTrekMode ? 'trek & camping' : tripScope} request for <strong className="text-slate-900">{submittedInfo?.destination || 'your trip'}</strong> has been sent. Our team will reach out on <strong className="text-slate-900">{submittedInfo?.contact}</strong> shortly!
             </p>

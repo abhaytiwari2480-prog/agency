@@ -49,9 +49,9 @@ export default function ArticleModal({ article, onClose, onOpenPlanner }) {
           </div>
 
           <div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[var(--theme-primary-dark)] leading-tight mb-2">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[var(--theme-primary-dark)] leading-tight mb-2">
               {article.title}
-            </h1>
+            </h2>
             <p className="font-serif italic text-xl text-[var(--theme-secondary-dark)] font-light">
               {article.subtitle}
             </p>
@@ -70,9 +70,9 @@ export default function ArticleModal({ article, onClose, onOpenPlanner }) {
               <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--theme-gold)] font-semibold mb-1">
                 EXPERIENCE THIS REGION
               </div>
-              <h4 className="font-serif text-xl font-normal">
+              <h3 className="font-serif text-xl font-normal">
                 Ready to craft your private expedition?
-              </h4>
+              </h3>
             </div>
             <button
               onClick={() => {
