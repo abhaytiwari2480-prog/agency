@@ -79,7 +79,7 @@ export default function TreksAndCamping({ onSelectDestination }) {
                   <span
                     className={`text-[8.5px] sm:text-[10px] font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-0.5 rounded-full border ${
                       hasImage
-                        ? 'bg-white/85 backdrop-blur-md text-slate-700 border-white/60 shadow-2xs'
+                        ? 'bg-white/95 text-slate-700 border-white/70 shadow-2xs'
                         : 'bg-white text-slate-600 border-slate-200/90'
                     }`}
                   >
@@ -102,7 +102,7 @@ export default function TreksAndCamping({ onSelectDestination }) {
                   <div
                     className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                       hasImage
-                        ? 'bg-white/20 backdrop-blur-md border-white/30 text-white group-hover:bg-white/35'
+                        ? 'bg-slate-900/45 border-white/35 text-white group-hover:bg-slate-900/65'
                         : 'bg-slate-100 border-slate-200 text-slate-600 group-hover:bg-sky-50 group-hover:border-sky-200 group-hover:text-sky-600'
                     }`}
                   >

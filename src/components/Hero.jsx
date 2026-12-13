@@ -51,6 +51,8 @@ const HERO_SCENES = [
 export default function Hero({ onExploreJourneys }) {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
+  const heroContainerRef = useRef(null);
   const touchStartRef = useRef({ x: 0, y: 0, active: false });
   const loaded = true;
 
@@ -83,32 +85,46 @@ export default function Hero({ onExploreJourneys }) {
     setDragOffsetX(0);
   };
 
-  // Immediately preload scene images + mobile backdrops for instant card switching
+  // Track Hero viewport visibility so timer pauses cleanly when scrolled down
   useEffect(() => {
+    const el = heroContainerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsHeroVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Preload active viewport scene images only (avoid downloading unused mobile backdrops on desktop)
+  useEffect(() => {
+    const isMobile = window.innerWidth < 768;
     HERO_SCENES.forEach((scene, idx) => {
       if (idx > 0) {
         const img = new window.Image();
         img.src = scene.image;
       }
-      if (scene.mobileBackdrop) {
+      if (isMobile && scene.mobileBackdrop) {
         const bg = new window.Image();
         bg.src = scene.mobileBackdrop;
       }
     });
   }, []);
 
-  // Automatically slide hero scenes every 3 seconds (resets cleanly on manual tap)
+  // Automatically slide hero scenes every 3 seconds while visible in viewport
   useEffect(() => {
+    if (!isHeroVisible) return;
     const slideTimer = setTimeout(() => {
       setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
     }, 3000);
     return () => clearTimeout(slideTimer);
-  }, [activeSceneIndex]);
+  }, [activeSceneIndex, isHeroVisible]);
 
   const currentScene = HERO_SCENES[activeSceneIndex];
 
   return (
-    <div id="hero" className="bg-[#F7F9FB]">
+    <div ref={heroContainerRef} id="hero" className="bg-[#F7F9FB]">
       {/* Full-Width Tall Majestic Hero Showcase — Responsive across Phone (<768px) and Tablet/Desktop-Site (>=768px) */}
       <section className="relative w-full min-h-[415px] sm:min-h-[460px] md:h-[520px] lg:h-[76vh] md:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
         {/* Crisp Full-HD Background Images: Complementary Scenic Backdrop on Phone, Full Hero Photo on Tablet/Desktop */}
@@ -222,7 +238,7 @@ export default function Hero({ onExploreJourneys }) {
                   className={`px-3 py-1.5 rounded-full text-[10.5px] font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                     activeSceneIndex === idx
                       ? 'bg-white text-slate-900 shadow-sm'
-                      : 'bg-slate-950/45 text-white/90 border border-white/25 backdrop-blur-sm'
+                      : 'bg-slate-950/60 text-white/95 border border-white/25'
                   }`}
                 >
                   {scene.tag}
@@ -256,7 +272,7 @@ export default function Hero({ onExploreJourneys }) {
                       className={`px-3 lg:px-3.5 py-1.5 rounded-full text-[11px] lg:text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                         activeSceneIndex === idx
                           ? 'bg-white text-slate-900 shadow-sm'
-                          : 'bg-slate-950/35 text-white/90 hover:text-white hover:bg-slate-950/55 border border-white/25 backdrop-blur-sm'
+                          : 'bg-slate-950/55 text-white/95 hover:text-white hover:bg-slate-950/75 border border-white/25'
                       }`}
                     >
                       {scene.tag}

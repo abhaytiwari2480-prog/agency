@@ -14,10 +14,17 @@ export default function InteractiveDotsCanvas({ className = '' }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !canvas.parentElement) return;
+
+    // Skip continuous ambient particle canvas on touch/mobile screens to keep touch scrolling 60 FPS
+    const isCoarseOrSmall =
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      window.innerWidth < 768;
+    if (isCoarseOrSmall) return;
 
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    let animationFrameId = null;
+    let isVisible = true;
     let width = (canvas.width = canvas.parentElement.offsetWidth);
     let height = (canvas.height = canvas.parentElement.offsetHeight);
 
@@ -221,8 +228,8 @@ export default function InteractiveDotsCanvas({ className = '' }) {
     let particles = [];
     const initParticles = () => {
       particles = [];
-      // Clean, well-spaced count (80 - 130 particles)
-      const count = Math.min(Math.max(Math.floor((width * height) / 8000), 75), 130);
+      // Lightweight balanced particle count (35 - 55 particles for zero scroll lag)
+      const count = Math.min(Math.max(Math.floor((width * height) / 22000), 35), 55);
       for (let i = 0; i < count; i++) {
         particles.push(new Particle());
       }
@@ -230,24 +237,30 @@ export default function InteractiveDotsCanvas({ className = '' }) {
 
     initParticles();
 
-    // Subtle, ultra-fine connecting lines (only when close, very clean)
+    // Subtle, ultra-fine connecting lines using fast squared-distance checks
     const drawConstellationThreads = () => {
-      const maxDist = 95;
+      const maxDist = 90;
+      const maxDistSq = maxDist * maxDist;
+      const mouseDistSqMax = 140 * 140;
+      ctx.lineWidth = 0.6;
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p1.x - p2.x;
           const dy = p1.y - p2.y;
-          const dist = Math.hypot(dx, dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < maxDist) {
-            let lineAlpha = (1 - dist / maxDist) * 0.12;
+          if (distSq < maxDistSq) {
+            const ratio = 1 - Math.sqrt(distSq) / maxDist;
+            let lineAlpha = ratio * 0.12;
 
             if (mouse.x !== null && mouse.y !== null && mouse.isHovering) {
-              const mouseDist = Math.hypot(p1.x - mouse.x, p1.y - mouse.y);
-              if (mouseDist < 140) {
-                lineAlpha += (1 - mouseDist / 140) * 0.18;
+              const mdx = p1.x - mouse.x;
+              const mdy = p1.y - mouse.y;
+              const mDistSq = mdx * mdx + mdy * mdy;
+              if (mDistSq < mouseDistSqMax) {
+                lineAlpha += (1 - Math.sqrt(mDistSq) / 140) * 0.16;
               }
             }
 
@@ -255,16 +268,19 @@ export default function InteractiveDotsCanvas({ className = '' }) {
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.strokeStyle = `rgba(148, 163, 184, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
       }
     };
 
-    // 60 FPS animation loop
+    // Pause animation loop automatically when scrolled offscreen
     let startTime = performance.now();
     const animate = () => {
+      if (!isVisible) {
+        animationFrameId = null;
+        return;
+      }
       const now = performance.now();
       const time = (now - startTime) * 0.0012;
 
@@ -303,16 +319,31 @@ export default function InteractiveDotsCanvas({ className = '' }) {
       animationFrameId = requestAnimationFrame(animate);
     };
 
+    const parent = canvas.parentElement;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && animationFrameId === null) {
+          animationFrameId = requestAnimationFrame(animate);
+        } else if (!isVisible && animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(parent);
+
     animate();
 
-    const parent = canvas.parentElement;
-    parent.addEventListener('mousemove', handleMouseMove);
+    parent.addEventListener('mousemove', handleMouseMove, { passive: true });
     parent.addEventListener('mouseleave', handleMouseLeave);
     parent.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       parent.removeEventListener('mousemove', handleMouseMove);
       parent.removeEventListener('mouseleave', handleMouseLeave);
       parent.removeEventListener('mousedown', handleMouseDown);

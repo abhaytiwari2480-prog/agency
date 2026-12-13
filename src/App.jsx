@@ -120,28 +120,28 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', currentTheme);
   }, [currentTheme]);
 
-  // Scroll spy to update active section in navbar
+  // Zero-reflow IntersectionObserver scroll spy to update active section in navbar
   useEffect(() => {
-    const handleScroll = () => {
-      // Section sequence: hero -> packages -> treks-camping -> about -> feedback
-      const sections = ['hero', 'packages', 'treks-camping', 'about', 'feedback'];
-      const scrollPosition = window.scrollY + 200;
+    const sections = ['hero', 'packages', 'treks-camping', 'about', 'feedback'];
+    if (typeof IntersectionObserver === 'undefined') return;
 
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
         }
-      }
-    };
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.01 }
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleOpenPlanner = (initialStyle = '', mode = 'package') => {

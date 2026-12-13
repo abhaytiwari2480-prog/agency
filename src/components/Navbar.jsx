@@ -10,11 +10,18 @@ export default function Navbar({
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const scrolled = window.scrollY > 40;
+        setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+        ticking = false;
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    const timer = setTimeout(() => setLoaded(true), 100);
+    const timer = setTimeout(() => setLoaded(true), 50);
     return () => {
       window.removeEventListener('scroll', handleScroll);
       clearTimeout(timer);
@@ -41,7 +48,7 @@ export default function Navbar({
       }`}
     >
       <div
-        className={`max-w-7xl mx-auto transition-all duration-500 bg-white/95 backdrop-blur-2xl rounded-2xl px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between border border-slate-200/90 text-[#0F172A] ${
+        className={`max-w-7xl mx-auto transition-shadow duration-300 bg-white/[0.98] rounded-2xl px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between border border-slate-200/90 text-[#0F172A] ${
           isScrolled
             ? 'shadow-[0_12px_40px_rgba(15,23,42,0.10)]'
             : 'shadow-[0_6px_24px_rgba(15,23,42,0.06)]'

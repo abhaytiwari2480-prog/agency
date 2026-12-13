@@ -211,7 +211,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-slate-950/45 to-transparent pointer-events-none" />
 
                     {/* Top-Left: Duration on Cover */}
-                    <span className="absolute top-2 left-2 bg-slate-950/70 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+                    <span className="absolute top-2 left-2 bg-slate-950/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
                       {item.durationBadge}
                     </span>
 
@@ -384,7 +384,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
                   <span className={`text-[8.5px] sm:text-[10px] font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-0.5 rounded-full border ${
                     dest.image
-                      ? 'bg-white/85 backdrop-blur-md text-slate-700 border-white/60 shadow-2xs'
+                      ? 'bg-white/95 text-slate-700 border-white/70 shadow-2xs'
                       : 'bg-white text-slate-600 border-slate-200/90'
                   }`}>
                     {tripCount > 0
@@ -403,7 +403,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
 
                   <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                     dest.image
-                      ? 'bg-white/20 backdrop-blur-md border-white/30 text-white group-hover:bg-white/35'
+                      ? 'bg-slate-900/45 border-white/35 text-white group-hover:bg-slate-900/65'
                       : 'bg-slate-100 border-slate-200 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-600'
                   }`}>
                     <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />

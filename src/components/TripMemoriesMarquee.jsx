@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Camera, MapPin, Users, Heart, Sparkles, X, ChevronRight } from 'lucide-react';
 
 const TRIP_MEMORIES_ROW_1 = [
@@ -117,16 +117,36 @@ const TRIP_MEMORIES_ROW_2 = [
 
 export default function TripMemoriesMarquee() {
   const [selectedMemory, setSelectedMemory] = useState(null);
+  const [isInView, setIsInView] = useState(true);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Duplicate arrays for seamless infinite marquee loop
   const row1Doubled = [...TRIP_MEMORIES_ROW_1, ...TRIP_MEMORIES_ROW_1];
   const row2Doubled = [...TRIP_MEMORIES_ROW_2, ...TRIP_MEMORIES_ROW_2];
 
   return (
-    <section id="about" className="py-6 sm:py-8 md:py-10 bg-[#0D1822] text-white relative overflow-hidden border-t border-white/10">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="py-6 sm:py-8 md:py-10 bg-[#0D1822] text-white relative overflow-hidden border-t border-white/10"
+    >
       <span id="why-us" className="absolute -top-20"></span>
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[var(--theme-gold)]/5 rounded-full blur-[120px] pointer-events-none"></div>
+      {/* Subtle Ambient Radial Tint (GPU blur-free for zero scroll lag) */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[320px] pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at center, rgba(198,161,91,0.08) 0%, transparent 70%)' }}
+      ></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-4 sm:mb-6 relative z-10 text-center">
         {/* Label Badge */}
@@ -147,7 +167,10 @@ export default function TripMemoriesMarquee() {
         <div className="absolute left-0 inset-y-0 w-16 sm:w-32 bg-gradient-to-r from-[#0D1822] to-transparent z-10 pointer-events-none"></div>
         <div className="absolute right-0 inset-y-0 w-16 sm:w-32 bg-gradient-to-l from-[#0D1822] to-transparent z-10 pointer-events-none"></div>
 
-        <div className="animate-marquee-left flex gap-3.5 sm:gap-4">
+        <div
+          className="animate-marquee-left flex gap-3.5 sm:gap-4"
+          style={{ animationPlayState: isInView ? 'running' : 'paused' }}
+        >
           {row1Doubled.map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
@@ -171,7 +194,10 @@ export default function TripMemoriesMarquee() {
         <div className="absolute left-0 inset-y-0 w-16 sm:w-32 bg-gradient-to-r from-[#0D1822] to-transparent z-10 pointer-events-none"></div>
         <div className="absolute right-0 inset-y-0 w-16 sm:w-32 bg-gradient-to-l from-[#0D1822] to-transparent z-10 pointer-events-none"></div>
 
-        <div className="animate-marquee-right flex gap-3.5 sm:gap-4">
+        <div
+          className="animate-marquee-right flex gap-3.5 sm:gap-4"
+          style={{ animationPlayState: isInView ? 'running' : 'paused' }}
+        >
           {row2Doubled.map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
