@@ -43,6 +43,37 @@ const PACKAGE_CATEGORY_TABS = [
   }
 ];
 
+const POPULAR_PACKAGES_CONFIG = [
+  {
+    pkgId: 'pkg-manali-kasol-6d',
+    title: 'Manali Kasol',
+    durationBadge: '6D / 5N',
+    priceINR: 7999,
+    badge: 'Best Seller'
+  },
+  {
+    pkgId: 'pkg-goa-4d',
+    title: 'Go Goa',
+    durationBadge: '4D / 3N',
+    priceINR: 10399,
+    badge: ''
+  },
+  {
+    pkgId: 'pkg-kerala-4n5d',
+    title: 'Heavenly Kerala',
+    durationBadge: '5D / 4N',
+    priceINR: 13999,
+    badge: ''
+  },
+  {
+    pkgId: 'pkg-manali-kasol-amritsar-7d',
+    title: 'Manali, Kasol & Amritsar',
+    durationBadge: '7D / 6N',
+    priceINR: 11999,
+    badge: ''
+  }
+];
+
 export default function Packages({ onSelectDestination, onSelectPackage, onOpenPlanner }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -144,6 +175,75 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
             </span>
           </button>
 
+        </div>
+
+        {/* Popular Packages Compact Horizontal Slider Strip */}
+        <div className="mb-8 sm:mb-10">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <h2 className="font-sans text-lg sm:text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              Popular Packages
+            </h2>
+            <span className="lg:hidden text-[11px] font-medium text-slate-400">
+              Slide to view →
+            </span>
+          </div>
+
+          <div className="flex lg:grid lg:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1 -mx-1 px-1">
+            {POPULAR_PACKAGES_CONFIG.map((item) => {
+              const matchedPkg = PACKAGES.find((p) => p.id === item.pkgId);
+              if (!matchedPkg) return null;
+
+              return (
+                <div
+                  key={item.pkgId}
+                  onClick={() => onSelectPackage && onSelectPackage(matchedPkg)}
+                  className="group snap-start shrink-0 w-[62%] sm:w-[42%] md:w-[31%] lg:w-auto bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-[0_3px_12px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
+                >
+                  {/* Compact Cover Image with Duration & Best Seller Badges */}
+                  <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-slate-200">
+                    <img
+                      src={matchedPkg.image}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-slate-950/45 to-transparent pointer-events-none" />
+
+                    {/* Top-Left: Duration on Cover */}
+                    <span className="absolute top-2 left-2 bg-slate-950/70 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+                      {item.durationBadge}
+                    </span>
+
+                    {/* Top-Right: Best Seller Badge (Manali ₹7,999) */}
+                    {item.badge && (
+                      <span className="absolute top-2 right-2 bg-amber-400 text-slate-950 text-[9.5px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full shadow-xs">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Compact Bottom Title & Price */}
+                  <div className="p-3 flex flex-col justify-between gap-1.5 flex-1">
+                    <h3 className="font-sans text-xs sm:text-[13px] font-bold text-slate-900 truncate">
+                      {item.title}
+                    </h3>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline gap-1">
+                        <span className="font-sans text-sm sm:text-[15px] font-extrabold text-slate-900 tabular-nums">
+                          ₹{item.priceINR.toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-[10px] text-slate-500 font-normal">
+                          / person
+                        </span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0369A1] transition-colors shrink-0" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Minimalist Editorial Header + Pill Search + Underline Tabs */}
