@@ -93,9 +93,9 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
         {!submitted ? (
           <div className="p-6 sm:p-7 text-left">
             {/* Clean Human Editorial Modal Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+            <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
               <div>
-                <h3 className="font-sans text-xl sm:text-[22px] font-bold text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-tight">
                   Plan Your Trip
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-500 mt-1">
@@ -110,9 +110,6 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                 <X className="w-4 h-4" />
               </button>
             </div>
-
-            {/* Subtle clean 2-step / brand accent bar */}
-            <div className="w-14 h-[2.5px] bg-[#0284C7] rounded-full -mt-[1.5px] mb-5" />
 
             <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
               <div>
