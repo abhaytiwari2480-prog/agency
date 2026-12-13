@@ -8,7 +8,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
         {/* Top Brand Block */}
         <div className="space-y-3">
           <div className="flex items-center space-x-3">
-            <div className="w-11 h-11 rounded-full border border-slate-200 overflow-hidden flex items-center justify-center bg-white shadow-sm p-1.5 shrink-0">
+            <div className="w-11 h-11 rounded-full border border-black overflow-hidden flex items-center justify-center bg-white shadow-sm p-1.5 shrink-0">
               <img
                 src="/aura-trills-emblem.png"
                 alt="Aura Trills Logo"
