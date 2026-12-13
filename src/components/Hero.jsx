@@ -266,16 +266,18 @@ export default function Hero({ onExploreJourneys }) {
               </div>
             </div>
 
-            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Switzerland, Kerala, Europe, Kedarnath) */}
-            <div className="col-span-7 flex justify-end items-center gap-2 lg:gap-2.5">
-              {HERO_SCENES.map((scene, idx) => (
+            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Switzerland, Kerala, Europe; Kedarnath remains slide-only) */}
+            <div className="col-span-7 flex justify-end items-center gap-2.5 lg:gap-3">
+              {HERO_SCENES.map((scene, idx) => ({ scene, idx }))
+                .filter(({ scene }) => scene.showButton !== false)
+                .map(({ scene, idx }) => (
                 <div
                   key={scene.id}
                   onClick={() => setActiveSceneIndex(idx)}
                   className={`group relative shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl bg-slate-900 border border-white/20 ${
                     activeSceneIndex === idx
-                      ? 'w-20 lg:w-24 xl:w-[116px] h-40 lg:h-48 xl:h-52 scale-105 z-20 opacity-100'
-                      : 'w-16 lg:w-[82px] xl:w-[96px] h-32 lg:h-36 xl:h-40 opacity-85 hover:opacity-100 hover:scale-100 z-10'
+                      ? 'w-20 lg:w-28 xl:w-[128px] h-40 lg:h-48 xl:h-52 scale-105 z-20 opacity-100'
+                      : 'w-[72px] lg:w-24 xl:w-[104px] h-32 lg:h-36 xl:h-42 opacity-85 hover:opacity-100 hover:scale-100 z-10'
                   }`}
                 >
                   <img
@@ -286,8 +288,8 @@ export default function Hero({ onExploreJourneys }) {
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
-                  <div className="absolute bottom-2.5 left-1.5 right-1.5 text-left">
-                    <div className="text-[8px] lg:text-[9px] xl:text-[9.5px] uppercase tracking-wide text-white font-semibold truncate">
+                  <div className="absolute bottom-2.5 left-2 right-2 text-left">
+                    <div className="text-[9px] lg:text-[9.5px] xl:text-[10px] uppercase tracking-wide text-white font-semibold truncate">
                       {scene.tag}
                     </div>
                   </div>
