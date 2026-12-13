@@ -61,15 +61,12 @@ export default function Navbar({
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="flex flex-col leading-none">
+          <div className="flex items-center leading-none">
             <span
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               className="text-base sm:text-xl font-bold tracking-[0.12em] uppercase text-[#070B14] drop-shadow-[0_1px_0_rgba(15,23,42,0.05)]"
             >
               AURA TRILLS
-            </span>
-            <span className="text-[8px] sm:text-[8.5px] tracking-[0.26em] uppercase font-bold mt-1 text-[#7A1E2E]">
-              CURATED EXPEDITIONS
             </span>
           </div>
         </div>
