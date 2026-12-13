@@ -78,21 +78,18 @@ export default function Hero({ onExploreJourneys }) {
     setDragOffsetX(0);
   };
 
-  // Quietly warm browser cache for scenes 2 & 3 (plus mobile scenic backdrops) after initial paint
+  // Immediately preload scene images + mobile backdrops for instant card switching
   useEffect(() => {
-    const preloadTimer = setTimeout(() => {
-      HERO_SCENES.forEach((scene, idx) => {
-        if (idx > 0) {
-          const img = new window.Image();
-          img.src = scene.image;
-        }
-        if (scene.mobileBackdrop) {
-          const bg = new window.Image();
-          bg.src = scene.mobileBackdrop;
-        }
-      });
-    }, 300);
-    return () => clearTimeout(preloadTimer);
+    HERO_SCENES.forEach((scene, idx) => {
+      if (idx > 0) {
+        const img = new window.Image();
+        img.src = scene.image;
+      }
+      if (scene.mobileBackdrop) {
+        const bg = new window.Image();
+        bg.src = scene.mobileBackdrop;
+      }
+    });
   }, []);
 
   // Automatically slide hero scenes every 3 seconds (resets cleanly on manual tap)
@@ -261,15 +258,15 @@ export default function Hero({ onExploreJourneys }) {
             </div>
 
             {/* RIGHT: Cool Floating HD Preview Cards (Manali, Kedarnath, Kerala, Switzerland, Europe) */}
-            <div className="col-span-7 flex justify-end items-center gap-2 lg:gap-2.5 xl:gap-3">
+            <div className="col-span-7 flex justify-end items-center gap-2 lg:gap-2.5">
               {HERO_SCENES.map((scene, idx) => (
                 <div
                   key={scene.id}
                   onClick={() => setActiveSceneIndex(idx)}
-                  className={`group relative shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl ${
+                  className={`group relative shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl bg-slate-900 border border-white/20 ${
                     activeSceneIndex === idx
-                      ? 'w-20 lg:w-24 xl:w-28 h-40 lg:h-48 xl:h-52 scale-105 z-20 opacity-100'
-                      : 'w-14 lg:w-[70px] xl:w-[82px] h-32 lg:h-36 xl:h-40 opacity-80 hover:opacity-100 hover:scale-100 z-10'
+                      ? 'w-20 lg:w-24 xl:w-[116px] h-40 lg:h-48 xl:h-52 scale-105 z-20 opacity-100'
+                      : 'w-16 lg:w-[78px] xl:w-[92px] h-32 lg:h-36 xl:h-40 opacity-85 hover:opacity-100 hover:scale-100 z-10'
                   }`}
                 >
                   <img
@@ -280,8 +277,8 @@ export default function Hero({ onExploreJourneys }) {
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 text-left">
-                    <div className="text-[10px] uppercase tracking-wider text-white font-semibold line-clamp-1">
+                  <div className="absolute bottom-2.5 left-2 right-2 text-left">
+                    <div className="text-[8.5px] lg:text-[9.5px] xl:text-[10px] uppercase tracking-wider text-white font-semibold truncate">
                       {scene.tag}
                     </div>
                   </div>
