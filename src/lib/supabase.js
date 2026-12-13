@@ -1,5 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const googleSheetWebhookUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL;
@@ -7,9 +5,16 @@ const googleSheetWebhookUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL;
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 export const isGoogleSheetConfigured = Boolean(googleSheetWebhookUrl);
 
-export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+let supabaseClientPromise = null;
+async function getSupabaseClient() {
+  if (!isSupabaseConfigured) return null;
+  if (!supabaseClientPromise) {
+    supabaseClientPromise = import('@supabase/supabase-js').then(({ createClient }) =>
+      createClient(supabaseUrl, supabaseAnonKey)
+    );
+  }
+  return supabaseClientPromise;
+}
 
 function getIstTimestampMeta() {
   const now = new Date();
@@ -56,11 +61,10 @@ async function syncLeadToGoogleSheet(sheetPayload) {
 async function insertRecord(table, payload, sheetPayload) {
   const tasks = [];
 
-  if (supabase) {
+  if (isSupabaseConfigured) {
     tasks.push(
-      supabase
-        .from(table)
-        .insert([payload])
+      getSupabaseClient()
+        .then((client) => (client ? client.from(table).insert([payload]) : { error: null }))
         .then(({ error }) => {
           if (error) {
             console.warn(`[Supabase] Insert into "${table}" failed:`, error.message);
@@ -221,9 +225,11 @@ export function saveGuestReview({ name, email, rating, destination, comment }) {
 }
 
 export async function fetchApprovedReviews() {
-  if (!supabase) return [];
+  if (!isSupabaseConfigured) return [];
   try {
-    const { data, error } = await supabase
+    const client = await getSupabaseClient();
+    if (!client) return [];
+    const { data, error } = await client
       .from('guest_reviews')
       .select('id, created_at, name, rating, destination, comment')
       .eq('status', 'approved')

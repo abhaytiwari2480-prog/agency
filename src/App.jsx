@@ -2,14 +2,14 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Packages from './components/Packages';
+import TreksAndCamping from './components/TreksAndCamping';
+import FinalCTA from './components/FinalCTA';
+import Footer from './components/Footer';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 
-// Code-split below-the-fold sections & modals so first paint & mobile load stay ultra-fast
-const TreksAndCamping = lazy(() => import('./components/TreksAndCamping'));
+// Code-split heavy below-the-fold marquee/reviews & modals so initial load stays ultra-fast
 const TripMemoriesMarquee = lazy(() => import('./components/TripMemoriesMarquee'));
 const Testimonials = lazy(() => import('./components/Testimonials'));
-const FinalCTA = lazy(() => import('./components/FinalCTA'));
-const Footer = lazy(() => import('./components/Footer'));
 
 // Code-split modals so initial page load & mobile paint stay fast
 const DestinationModal = lazy(() => import('./components/DestinationModal'));
