@@ -44,27 +44,30 @@ export default function Testimonials() {
 
   useEffect(() => {
     let mounted = true;
-    fetchApprovedReviews().then((approved) => {
-      if (!mounted || !approved.length) return;
-      const mapped = approved.map((r) => ({
-        id: `sb-${r.id}`,
-        name: r.name,
-        initials: (r.name || 'AT')
-          .split(' ')
-          .filter(Boolean)
-          .map((w) => w[0])
-          .slice(0, 2)
-          .join('')
-          .toUpperCase(),
-        location: 'Verified Traveler',
-        trip: r.destination || 'Aura Trills Trip',
-        rating: Number(r.rating) || 5,
-        quote: r.comment
-      }));
-      setReviews([...mapped, ...TESTIMONIALS]);
-    });
+    const timer = setTimeout(() => {
+      fetchApprovedReviews().then((approved) => {
+        if (!mounted || !approved.length) return;
+        const mapped = approved.map((r) => ({
+          id: `sb-${r.id}`,
+          name: r.name,
+          initials: (r.name || 'AT')
+            .split(' ')
+            .filter(Boolean)
+            .map((w) => w[0])
+            .slice(0, 2)
+            .join('')
+            .toUpperCase(),
+          location: 'Verified Traveler',
+          trip: r.destination || 'Aura Trills Trip',
+          rating: Number(r.rating) || 5,
+          quote: r.comment
+        }));
+        setReviews([...mapped, ...TESTIMONIALS]);
+      });
+    }, 800);
     return () => {
       mounted = false;
+      clearTimeout(timer);
     };
   }, []);
 

@@ -7,7 +7,7 @@ const HERO_SCENES = [
     tag: 'Manali',
     showButton: true,
     image: '/hero-manali-new.jpg',
-    mobileBackdrop: '/hero-manali-mountains-4k.jpg',
+    mobileBackdrop: '/hero-manali-backdrop-mobile.jpg',
     caption: 'Majestic snow-capped Himalayan peaks and evergreen pine forests of Manali under bright azure skies'
   },
   {
@@ -52,9 +52,21 @@ export default function Hero({ onExploreJourneys }) {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [dragOffsetX, setDragOffsetX] = useState(0);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width: 768px)').matches : true
+  );
   const heroContainerRef = useRef(null);
   const touchStartRef = useRef({ x: 0, y: 0, active: false });
   const loaded = true;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const handleTouchStart = (e) => {
     if (!e.touches || e.touches.length === 0) return;
@@ -97,20 +109,19 @@ export default function Hero({ onExploreJourneys }) {
     return () => observer.disconnect();
   }, []);
 
-  // Preload active viewport scene images only (avoid downloading unused mobile backdrops on desktop)
+  // Preload only the NEXT single slide 1200ms after first paint/slide to keep startup super fast
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    HERO_SCENES.forEach((scene, idx) => {
-      if (idx > 0) {
-        const img = new window.Image();
-        img.src = scene.image;
-      }
-      if (isMobile && scene.mobileBackdrop) {
+    const nextTimer = setTimeout(() => {
+      const nextScene = HERO_SCENES[(activeSceneIndex + 1) % HERO_SCENES.length];
+      const img = new window.Image();
+      img.src = nextScene.image;
+      if (!isDesktop && nextScene.mobileBackdrop) {
         const bg = new window.Image();
-        bg.src = scene.mobileBackdrop;
+        bg.src = nextScene.mobileBackdrop;
       }
-    });
-  }, []);
+    }, 1200);
+    return () => clearTimeout(nextTimer);
+  }, [activeSceneIndex, isDesktop]);
 
   // Automatically slide hero scenes every 3 seconds while visible in viewport
   useEffect(() => {
@@ -129,25 +140,28 @@ export default function Hero({ onExploreJourneys }) {
       <section className="relative w-full min-h-[415px] sm:min-h-[460px] md:h-[520px] lg:h-[76vh] md:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
         {/* Crisp Full-HD Background Images: Complementary Scenic Backdrop on Phone, Full Hero Photo on Tablet/Desktop */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
-          {/* Mobile Complementary Atmospheric Backdrop (distinct from foreground card) */}
-          {HERO_SCENES.map((scene, idx) => (
-            <img
-              key={`mob-bg-${scene.id}`}
-              src={scene.mobileBackdrop || scene.image}
-              alt=""
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              sizes="100vw"
-              className={`md:hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
-                activeSceneIndex === idx
-                  ? 'opacity-100 z-10'
-                  : 'opacity-0 z-0 pointer-events-none'
-              }`}
-            />
-          ))}
+          {/* Mobile Complementary Atmospheric Backdrop (only mounted on <768px, loads active/next lazily) */}
+          {!isDesktop && HERO_SCENES.map((scene, idx) => {
+            if (idx !== 0 && idx !== activeSceneIndex && idx !== (activeSceneIndex + 1) % HERO_SCENES.length) return null;
+            return (
+              <img
+                key={`mob-bg-${scene.id}`}
+                src={scene.mobileBackdrop || scene.image}
+                alt=""
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                sizes="100vw"
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+                  activeSceneIndex === idx
+                    ? 'opacity-100 z-10'
+                    : 'opacity-0 z-0 pointer-events-none'
+                }`}
+              />
+            );
+          })}
 
-          {/* Tablet / Desktop Background Images (covers 980px Desktop-Site on phones too) */}
-          {HERO_SCENES.map((scene, idx) => (
+          {/* Tablet / Desktop Background Images (only mounted on >=768px, loads active cleanly) */}
+          {isDesktop && HERO_SCENES.map((scene, idx) => (
             <img
               key={scene.id}
               src={scene.image}
@@ -156,7 +170,7 @@ export default function Hero({ onExploreJourneys }) {
               decoding={idx === 0 ? 'sync' : 'async'}
               sizes="100vw"
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`hidden md:block absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -176,7 +190,8 @@ export default function Hero({ onExploreJourneys }) {
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-10 w-full">
           {/* MOBILE VIEW (<768px): Taller High-Quality Framed Showcase Card (Smooth 3s Auto + Finger Swipe) */}
-          <div className="md:hidden space-y-3.5">
+          {!isDesktop && (
+          <div className="space-y-3.5">
             <div
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
@@ -246,9 +261,11 @@ export default function Hero({ onExploreJourneys }) {
               ))}
             </div>
           </div>
+          )}
 
           {/* DESKTOP VIEW (>=768px, includes 980px mobile Desktop-Site mode) */}
-          <div className="hidden md:grid grid-cols-12 gap-4 lg:gap-6 items-center">
+          {isDesktop && (
+          <div className="grid grid-cols-12 gap-4 lg:gap-6 items-center">
             {/* LEFT: Clean, Crisp Headline & Scene Switcher */}
             <div className="col-span-5">
               <div
@@ -313,6 +330,7 @@ export default function Hero({ onExploreJourneys }) {
               ))}
             </div>
           </div>
+          )}
         </div>
       </section>
     </div>

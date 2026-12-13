@@ -202,7 +202,11 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                   {/* Cover Image with Duration & Best Seller Badges (Taller on phone for clarity) */}
                   <div className="relative h-44 sm:h-40 md:h-36 w-full overflow-hidden bg-slate-200">
                     <img
-                      src={matchedPkg.image}
+                      src={
+                        matchedPkg.image.includes('images.unsplash.com')
+                          ? matchedPkg.image.replace('w=1600', 'w=800').replace('q=90', 'q=85')
+                          : matchedPkg.image
+                      }
                       alt={item.title}
                       loading="lazy"
                       decoding="async"

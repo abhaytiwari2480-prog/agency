@@ -2,12 +2,14 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Packages from './components/Packages';
-import TreksAndCamping from './components/TreksAndCamping';
-import TripMemoriesMarquee from './components/TripMemoriesMarquee';
-import Testimonials from './components/Testimonials';
-import FinalCTA from './components/FinalCTA';
-import Footer from './components/Footer';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
+
+// Code-split below-the-fold sections & modals so first paint & mobile load stay ultra-fast
+const TreksAndCamping = lazy(() => import('./components/TreksAndCamping'));
+const TripMemoriesMarquee = lazy(() => import('./components/TripMemoriesMarquee'));
+const Testimonials = lazy(() => import('./components/Testimonials'));
+const FinalCTA = lazy(() => import('./components/FinalCTA'));
+const Footer = lazy(() => import('./components/Footer'));
 
 // Code-split modals so initial page load & mobile paint stay fast
 const DestinationModal = lazy(() => import('./components/DestinationModal'));
@@ -136,12 +138,20 @@ export default function App() {
       { rootMargin: '-25% 0px -55% 0px', threshold: 0.01 }
     );
 
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const attachObservers = () => {
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    };
 
-    return () => observer.disconnect();
+    attachObservers();
+    const lazyAttachTimer = setTimeout(attachObservers, 600);
+
+    return () => {
+      clearTimeout(lazyAttachTimer);
+      observer.disconnect();
+    };
   }, []);
 
   const handleOpenPlanner = (initialStyle = '', mode = 'package') => {
@@ -188,34 +198,28 @@ export default function App() {
         onOpenPlanner={handleOpenPlanner}
       />
 
-      {/* 3. Dedicated Treks & Camping Section */}
-      <TreksAndCamping
-        onSelectDestination={(dest) => setSelectedDestination(dest)}
-        onOpenPlanner={handleOpenPlanner}
-      />
-
-      {/* 4. Moving Trip Memories & Real Group Photos Marquee (About Aura Trills) */}
-      <TripMemoriesMarquee />
-
-      {/* 4. Guest Feedback & Reviews Showcase */}
-      <Testimonials />
-
-      {/* 5. Final Call to Action */}
-      <FinalCTA
-        onPlanJourney={() => handleOpenPlanner()}
-        onTalkToExpert={() => setIsConciergeOpen(true)}
-      />
-
-      {/* 10. Clean Minimal Footer */}
-      <Footer
-        onNavigate={(id) => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }}
-        onOpenPlanner={() => handleOpenPlanner()}
-      />
+      {/* 3-6. Below-the-fold sections lazy-loaded after initial hero paint */}
+      <Suspense fallback={null}>
+        <TreksAndCamping
+          onSelectDestination={(dest) => setSelectedDestination(dest)}
+          onOpenPlanner={handleOpenPlanner}
+        />
+        <TripMemoriesMarquee />
+        <Testimonials />
+        <FinalCTA
+          onPlanJourney={() => handleOpenPlanner()}
+          onTalkToExpert={() => setIsConciergeOpen(true)}
+        />
+        <Footer
+          onNavigate={(id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}
+          onOpenPlanner={() => handleOpenPlanner()}
+        />
+      </Suspense>
 
       {/* 11. Always-Visible Floating WhatsApp Chat Button with Pulse Animation */}
       <WhatsAppFloatingButton
