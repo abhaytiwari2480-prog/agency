@@ -3,7 +3,7 @@ import { Phone, Mail, MessageCircle } from 'lucide-react';
 
 export default function Footer({ onNavigate, onOpenPlanner }) {
   return (
-    <footer className="bg-[#EEF6FD] text-[#0F172A] border-t border-sky-200 pt-10 sm:pt-14 pb-24 sm:pb-10 relative overflow-hidden transition-colors duration-500">
+    <footer className="bg-[#EEF6FD] text-[#0F172A] pt-10 sm:pt-14 pb-24 sm:pb-10 relative overflow-hidden transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-5 sm:px-12 space-y-8">
         {/* Top Brand Block */}
         <div className="space-y-3">
