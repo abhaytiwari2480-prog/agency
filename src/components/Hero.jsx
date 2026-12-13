@@ -24,6 +24,22 @@ const HERO_SCENES = [
     image: '/hero-kerala-new.jpg',
     mobileBackdrop: '/hero-green-hill-standing.jpg',
     caption: 'Lush aerial coconut palm groves and tranquil emerald backwaters of God’s Own Country'
+  },
+  {
+    id: 'switzerland',
+    title: 'Switzerland',
+    tag: 'Switzerland',
+    image: '/hero-switzerland-new.jpg',
+    mobileBackdrop: '/hero-switzerland-backdrop.jpg',
+    caption: 'Cascading Lauterbrunnen Valley cliffs, classic timber Swiss chalets, and snow-dusted Alps'
+  },
+  {
+    id: 'europe',
+    title: 'Europe',
+    tag: 'Europe',
+    image: '/hero-europe-new.jpg',
+    mobileBackdrop: '/hero-europe-backdrop.jpg',
+    caption: 'Sunlit pastel cliffside villages, alpine lakes, and timeless coastal panoramas across Europe'
   }
 ];
 
@@ -193,13 +209,13 @@ export default function Hero({ onExploreJourneys }) {
             </div>
 
             {/* Clean Scene Switcher Pills Below Card */}
-            <div className="flex items-center justify-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               {HERO_SCENES.map((scene, idx) => (
                 <button
                   key={`pill-${scene.id}`}
                   type="button"
                   onClick={() => setActiveSceneIndex(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-[10.5px] font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                     activeSceneIndex === idx
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'bg-slate-950/45 text-white/90 border border-white/25 backdrop-blur-sm'
@@ -212,26 +228,26 @@ export default function Hero({ onExploreJourneys }) {
           </div>
 
           {/* DESKTOP VIEW (>=768px, includes 980px mobile Desktop-Site mode) */}
-          <div className="hidden md:grid grid-cols-12 gap-6 items-center">
+          <div className="hidden md:grid grid-cols-12 gap-4 lg:gap-6 items-center">
             {/* LEFT: Clean, Crisp Headline & Scene Switcher */}
-            <div className="col-span-6">
+            <div className="col-span-5">
               <div
                 className={`relative inline-block transition-all duration-1000 ${
                   loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
                 style={{ transitionDelay: '220ms' }}
               >
-                <div className="font-sans text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
+                <div className="font-sans text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
                   {currentScene.title}
                 </div>
 
                 {/* Scene Filter Pills */}
-                <div className="flex flex-wrap items-center gap-2 mt-4 mb-1">
+                <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 mt-4 mb-1">
                   {HERO_SCENES.map((scene, idx) => (
                     <button
                       key={scene.id}
                       onClick={() => setActiveSceneIndex(idx)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                      className={`px-3 lg:px-3.5 py-1.5 rounded-full text-[11px] lg:text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                         activeSceneIndex === idx
                           ? 'bg-white text-slate-900 shadow-sm'
                           : 'bg-slate-950/35 text-white/90 hover:text-white hover:bg-slate-950/55 border border-white/25 backdrop-blur-sm'
@@ -244,16 +260,16 @@ export default function Hero({ onExploreJourneys }) {
               </div>
             </div>
 
-            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Kedarnath, Kerala) */}
-            <div className="col-span-6 flex justify-end items-center gap-3">
+            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Kedarnath, Kerala, Switzerland, Europe) */}
+            <div className="col-span-7 flex justify-end items-center gap-2 lg:gap-2.5 xl:gap-3">
               {HERO_SCENES.map((scene, idx) => (
                 <div
                   key={scene.id}
                   onClick={() => setActiveSceneIndex(idx)}
-                  className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl ${
+                  className={`group relative shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-2xl ${
                     activeSceneIndex === idx
-                      ? 'w-24 lg:w-28 xl:w-32 h-44 lg:h-52 xl:h-56 scale-105 z-20 opacity-100'
-                      : 'w-20 lg:w-22 xl:w-24 h-36 lg:h-42 xl:h-46 opacity-80 hover:opacity-100 hover:scale-100 z-10'
+                      ? 'w-20 lg:w-24 xl:w-28 h-40 lg:h-48 xl:h-52 scale-105 z-20 opacity-100'
+                      : 'w-14 lg:w-[70px] xl:w-[82px] h-32 lg:h-36 xl:h-40 opacity-80 hover:opacity-100 hover:scale-100 z-10'
                   }`}
                 >
                   <img
