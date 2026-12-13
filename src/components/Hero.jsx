@@ -5,41 +5,46 @@ const HERO_SCENES = [
     id: 'manali',
     title: 'Manali',
     tag: 'Manali',
+    showButton: true,
     image: '/hero-manali-new.jpg',
     mobileBackdrop: '/hero-manali-mountains-4k.jpg',
     caption: 'Majestic snow-capped Himalayan peaks and evergreen pine forests of Manali under bright azure skies'
   },
   {
-    id: 'kedarnath-peaks',
-    title: 'Kedarnath',
-    tag: 'Kedarnath',
-    image: '/hero-kedarnath-new.jpg',
-    mobileBackdrop: '/memories-himalayan-snow-pass.jpg',
-    caption: 'Sacred Kedarnath Temple nestled before towering snow-draped Himalayan summits under crisp morning light'
-  },
-  {
-    id: 'kerala',
-    title: 'Kerala',
-    tag: 'Kerala',
-    image: '/hero-kerala-new.jpg',
-    mobileBackdrop: '/hero-green-hill-standing.jpg',
-    caption: 'Lush aerial coconut palm groves and tranquil emerald backwaters of God’s Own Country'
-  },
-  {
     id: 'switzerland',
     title: 'Switzerland',
     tag: 'Switzerland',
+    showButton: true,
     image: '/hero-switzerland-new.jpg',
     mobileBackdrop: '/hero-switzerland-backdrop.jpg',
     caption: 'Cascading Lauterbrunnen Valley cliffs, classic timber Swiss chalets, and snow-dusted Alps'
   },
   {
+    id: 'kerala',
+    title: 'Kerala',
+    tag: 'Kerala',
+    showButton: true,
+    image: '/hero-kerala-new.jpg',
+    mobileBackdrop: '/hero-green-hill-standing.jpg',
+    caption: 'Lush aerial coconut palm groves and tranquil emerald backwaters of God’s Own Country'
+  },
+  {
     id: 'europe',
     title: 'Europe',
     tag: 'Europe',
+    showButton: true,
     image: '/hero-europe-new.jpg',
     mobileBackdrop: '/hero-europe-backdrop.jpg',
     caption: 'Sunlit pastel cliffside villages, alpine lakes, and timeless coastal panoramas across Europe'
+  },
+  {
+    id: 'kedarnath-peaks',
+    title: 'Kedarnath',
+    tag: 'Kedarnath',
+    showButton: false,
+    image: '/hero-kedarnath-new.jpg',
+    mobileBackdrop: '/memories-himalayan-snow-pass.jpg',
+    caption: 'Sacred Kedarnath Temple nestled before towering snow-draped Himalayan summits under crisp morning light'
   }
 ];
 
@@ -205,9 +210,11 @@ export default function Hero({ onExploreJourneys }) {
               </div>
             </div>
 
-            {/* Clean Scene Switcher Pills Below Card */}
+            {/* Clean Scene Switcher Pills Below Card (Manali, Switzerland, Kerala, Europe) */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              {HERO_SCENES.map((scene, idx) => (
+              {HERO_SCENES.map((scene, idx) => ({ scene, idx }))
+                .filter(({ scene }) => scene.showButton !== false)
+                .map(({ scene, idx }) => (
                 <button
                   key={`pill-${scene.id}`}
                   type="button"
@@ -238,9 +245,11 @@ export default function Hero({ onExploreJourneys }) {
                   {currentScene.title}
                 </div>
 
-                {/* Scene Filter Pills */}
+                {/* Scene Filter Pills (Manali, Switzerland, Kerala, Europe) */}
                 <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 mt-4 mb-1">
-                  {HERO_SCENES.map((scene, idx) => (
+                  {HERO_SCENES.map((scene, idx) => ({ scene, idx }))
+                    .filter(({ scene }) => scene.showButton !== false)
+                    .map(({ scene, idx }) => (
                     <button
                       key={scene.id}
                       onClick={() => setActiveSceneIndex(idx)}
@@ -257,7 +266,7 @@ export default function Hero({ onExploreJourneys }) {
               </div>
             </div>
 
-            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Kedarnath, Kerala, Switzerland, Europe) */}
+            {/* RIGHT: Cool Floating HD Preview Cards (Manali, Switzerland, Kerala, Europe, Kedarnath) */}
             <div className="col-span-7 flex justify-end items-center gap-2 lg:gap-2.5">
               {HERO_SCENES.map((scene, idx) => (
                 <div
