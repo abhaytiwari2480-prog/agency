@@ -124,7 +124,7 @@ export default function Hero() {
   return (
     <div ref={heroContainerRef} id="hero" className="bg-[#F7F9FB]">
       {/* Unified Framed Hero Showcase (Complementary Backdrop + Framed Showcase Box on Phone & Laptop) */}
-      <section className="relative w-full min-h-[415px] sm:min-h-[460px] md:h-[540px] lg:h-[76vh] md:max-h-[650px] flex flex-col justify-center overflow-hidden text-white">
+      <section className="relative w-full min-h-[415px] sm:min-h-[460px] md:h-[570px] lg:h-[78vh] md:max-h-[670px] flex flex-col justify-center overflow-hidden text-white">
         {/* Complementary Scenic Backdrop Layer across all viewports */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
           {HERO_SCENES.map((scene, idx) => {
@@ -155,7 +155,7 @@ export default function Hero() {
         </div>
 
         {/* Hero Main Content: Centered Framed Card Box + Scene Switcher Pills */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-8 md:pt-24 md:pb-8 w-full">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-8 md:pt-28 md:pb-8 w-full">
           <div className="space-y-3.5 md:space-y-4">
             <div
               onTouchStart={handleTouchStart}
