@@ -808,7 +808,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Delhi"],
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-manali.jpg",
     shortDescription: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings. Don't miss the vibrant local markets, offering a blend of traditional handicrafts and delectable local cuisine. Overall, a trip to Manali and Kasol is a unique and unforgettable experience that will leave you with memories to last a lifetime.",
     departureHubs: [
@@ -1010,9 +1010,9 @@ export const PACKAGES = [
     tags: ["Weekend Trips", "Group Trips", "Winter Trips"],
     datesPreview: "03 Nov, 06 Nov, 07 Nov +10 more",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Jibhi", "Aut", "Delhi"],
-    image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-manali.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-manali.jpg",
       "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -2861,9 +2861,9 @@ export const PACKAGES = [
       "Drung Waterfall",
       "Srinagar"
     ],
-    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-kashmir.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-kashmir.jpg",
       "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
@@ -3089,9 +3089,9 @@ export const PACKAGES = [
       "ABC Valley (Aru, Betaab, Chandanwari)",
       "Srinagar"
     ],
-    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-kashmir.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-kashmir.jpg",
       "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
@@ -3302,9 +3302,9 @@ export const PACKAGES = [
     badge: "1 Trip",
     tags: ["Group Trips", "Adventure Trips"],
     startingCity: "Leh",
-    image: "/ladakh-pangong.png",
+    image: "/ladakh.jpg",
     gallery: [
-      "/ladakh-pangong.png",
+      "/ladakh.jpg",
       "/ladakh.jpg",
       "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -4845,9 +4845,9 @@ export const PACKAGES = [
       "Gangaur & Ambrai Ghat",
       "Udaipur Departure"
     ],
-    image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-udaipur.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-udaipur.jpg",
       "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1592635196078-9fe3d54f2377?auto=format&fit=crop&w=1600&q=90"
@@ -5049,9 +5049,9 @@ export const PACKAGES = [
       "Lake Pichola & Ghats",
       "Udaipur Departure"
     ],
-    image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-udaipur.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-udaipur.jpg",
       "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
@@ -5257,9 +5257,9 @@ export const PACKAGES = [
       "Dhoopgarh Sunset",
       "Indore"
     ],
-    image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-pachmarhi.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1600&q=90",
+      "/pkg-pachmarhi.jpg",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -5848,9 +5848,9 @@ export const PACKAGES = [
     badge: "1 Trip",
     tags: ["Adventure Trips", "Himalayan Trek"],
     startingCity: "Rishikesh / Delhi",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
+    image: "/trek-chopta-tungnath.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
+      "/trek-chopta-tungnath.jpg",
       "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "4 Days trek to Tungnath (12,073 ft) - the world's highest Shiva temple, Chandrashila Summit (13,123 ft) with 360° Himalayan views, and camping at Deoria Tal.",
@@ -5923,9 +5923,9 @@ export const PACKAGES = [
       "Atal Tunnel",
       "Manali"
     ],
-    image: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90",
+    image: "/trek-hampta-pass.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1600&q=90",
+      "/trek-hampta-pass.jpg",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -6110,7 +6110,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Kochi", "Munnar", "Thekkady", "Alleppey", "Kochi"],
-    image: "/kerala-new.jpg",
+    image: "/pkg-kerala.jpg",
     shortDescription: "A Kerala Trip (4N/5D) usually begins in Cochin (Kochi), a vibrant city known for its colonial charm, Chinese fishing nets, churches, and cultural heritage. From here, the journey moves towards the beautiful hill station of Munnar, famous for tea plantations, misty mountains, waterfalls, and cool weather. Next, travellers explore Thekkady, home to the famous Periyar Wildlife Sanctuary, spice plantations, and forest experiences. The trip then continues to Alleppey (Alappuzha), where the famous backwaters and houseboat cruises offer a magical experience of Kerala’s natural beauty. This Kerala Trip Package gives you the perfect combination of hills, wildlife, backwaters, and beaches in just 5 days, making it one of the most popular Kerala Tour Packages in India.",
     overviewExpanded: "Why Plan a Kerala Trip?\nA Kerala Trip is perfect for travellers who want relaxation, natural beauty, and cultural experiences all in one journey. Unlike fast-paced city tours, Kerala offers a calm and refreshing environment surrounded by greenery and water bodies. One of the main reasons travellers choose Kerala Tour Packages is the diversity of experiences. In a single trip, you can walk through tea gardens, enjoy wildlife safaris, cruise in traditional houseboats, relax at beaches, and experience authentic Ayurvedic wellness.\n\nWhy Visit Munnar?\nMunnar is one of the most beautiful hill stations included in every Kerala Trip Package. Located in the Western Ghats, it is famous for endless tea plantations, mist-covered hills, waterfalls, and cool weather. Key attractions include Tea Gardens and Tea Museum, Mattupetty Dam, Echo Point, Kundala Lake, and Attukal Waterfalls.\n\nWhy Visit Thekkady?\nThekkady is known for its wildlife, spice plantations, and forest experiences. It is home to the famous Periyar Wildlife Sanctuary, where travellers can enjoy boat rides and spot elephants, deer, and exotic birds. Popular experiences include Periyar Lake boat safari, spice plantation tours, bamboo rafting, and nature walks.\n\nWhy Visit Alleppey?\nAlleppey (Alappuzha) is the most iconic destination in Kerala and a must-visit in every Kerala Trip Package. It is famous for its peaceful backwaters, traditional houseboats, and scenic village life. A houseboat experience in Alleppey is the highlight of any Kerala Trip, offering pure relaxation and unforgettable memories.",
     departureHubs: [
@@ -6300,7 +6300,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Kochi", "Munnar", "Thekkady", "Alleppey", "Varkala", "Kanniyakumari"],
-    image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1600&q=90",
+    image: "/pkg-kerala.jpg",
     shortDescription: "A Kerala Trip (6N/7D) begins in Cochin (Kochi), moves through the lush tea gardens of Munnar, wildlife in Thekkady, iconic backwaters and houseboat cruise in Alleppey, the breathtaking cliffs of Varkala, Jatayu Earth Center, and concludes with the majestic Padmanabhaswamy Temple, Kanyakumari's southernmost tip, and Kovalam beaches.",
     overviewExpanded: "Why Plan a Kerala Trip?\nA Kerala Trip is not just a holiday, it is a journey through nature, culture, and relaxation. From mountains to oceans, Kerala offers a unique combination of landscapes that are hard to find anywhere else in India. One of the main reasons travellers choose Kerala Tour Packages is the variety of experiences. In a single trip, you can walk through tea gardens, enjoy wildlife safaris, cruise through backwaters, relax on beaches, and experience traditional Ayurvedic therapies.\n\nWhy Visit Munnar?\nMunnar is one of the most important highlights of every Kerala Trip Package. Located in the Western Ghats, it is famous for its lush tea estates, misty hills, waterfalls, and pleasant weather. Top attractions include Tea Gardens & Tea Museum, Mattupetty Dam, Echo Point, Kundala Lake, and Attukal Waterfalls.\n\nWhy Visit Thekkady?\nThekkady is known for its wildlife, spice plantations, and natural forest beauty. It is home to the famous Periyar Wildlife Sanctuary. Key experiences include Periyar Lake boat safari, spice plantation tours, and Kalaripayattu martial arts.\n\nWhy Visit Alleppey?\nAlleppey is the heart of Kerala's backwaters and a must-visit destination. Known for its serene canals, coconut trees, and traditional houseboats, a houseboat stay is one of the most memorable parts of a Kerala Trip.\n\nWhy Visit Kovalam & Varkala?\nThe beach destinations of Kovalam and Varkala add the perfect ending to your God's Own Kerala Tour Package. These beaches are known for golden sands, cliffside cafes, dramatic sunsets, and relaxing seaside vibes. This coastal experience completes your Kerala Trip with Family or Friends perfectly.",
     departureHubs: [
@@ -6501,7 +6501,7 @@ export const PACKAGES = [
     rating: 5.0,
     reviewsCount: 96,
     badge: "Ultra-Luxury",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=85",
     shortDescription: "Water villa with private infinity pool and water slide, private manta ray safari, and private sandbank champagne dining under the stars.",
     inclusions: [
       "4 nights in a 1-Bedroom Water Retreat with retractable roof",
@@ -6548,7 +6548,7 @@ export const PACKAGES = [
     rating: 4.95,
     reviewsCount: 142,
     badge: "Haute Urban & Desert",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85",
     shortDescription: "Private desert pool suite at Al Maha conservation reserve, private helicopter skyline flight, and private yacht sunset cruise.",
     inclusions: [
       "2 nights Al Maha Desert Conservation Resort + 2 nights Bulgari Resort Dubai",
@@ -6595,7 +6595,7 @@ export const PACKAGES = [
     rating: 4.99,
     reviewsCount: 165,
     badge: "Grand Continental",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=85",
     shortDescription: "Private vintage Riva boat across Lake Como, Glacier Express Excellence Class over the Swiss Alps, and private Venetian palazzos.",
     inclusions: [
       "9 nights in iconic 5-star grand properties (Passalacqua, Badrutt's Palace, The Chedi)",
@@ -6643,9 +6643,9 @@ export const PACKAGES = [
     droppingCity: "Phuket",
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
-    image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=85",
       "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -6917,9 +6917,9 @@ export const PACKAGES = [
     badge: "Trending",
     tags: ["International Trips"],
     startingCity: "Ho Chi Minh",
-    image: "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1602646993875-70bc0ba52c87?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=85",
       "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Fixed Departure Group size 10 to 30 Travelers - Solo, Couple, and Small Groups. Age Group - Recommended to all adventurers wanting a taste of ancient lantern towns, modern skylines, and mountain peaks.",
@@ -6997,9 +6997,9 @@ export const PACKAGES = [
     badge: "Himalayan Kingdom",
     tags: ["International Trips"],
     startingCity: "Airport",
-    image: "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=85",
       "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1600&q=90"
     ],
     shortDescription: "Discover the Land of the Thunder Dragon with Aura Thrills's 7 Days & 6 Nights Bhutan Trip! Explore Paro Taktsang Tiger's Nest, Thimphu Valley, and Punakha Dzong.",
@@ -7072,9 +7072,9 @@ export const PACKAGES = [
     tags: ["International Trips"],
     startingCity: "Bali",
     datesPreview: "29 Oct, 12 Nov +2 more",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85",
       "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -7148,9 +7148,9 @@ export const PACKAGES = [
     badge: "Central Asia",
     tags: ["International Trips"],
     startingCity: "Almaty",
-    image: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=90",
+    image: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=85",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=90",
+      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&q=85",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90"
     ],
