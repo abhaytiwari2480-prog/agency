@@ -403,10 +403,14 @@ export const DESTINATIONS = [
     name: "Kedarkantha Trek",
     country: "India",
     region: "india",
-    badge: "Custom / Enquire",
-    headline: "Snow-Draped Summit Ridge & Juda Ka Talab Pine Campsites",
-    tagline: "Classic Uttarakhand winter summit trek through dense oak trails, frozen alpine lakes, and 360° Himalayan views.",
-    description: "Kedarkantha trek & base-camp folders are ready for upcoming batch dates and custom family, group & student departures. Enquire now for verified Sankri operators, tents, trek leaders, and group rates.",
+    badge: "1 Trip",
+    headline: "Snow-Draped Summit Ridge (12,500 ft) & Juda Ka Talab Campsites",
+    tagline: "5 Days / 4 Nights classic Uttarakhand winter snow trek from Dehradun to Sankri, Juda Ka Talab, and 12,500 ft Kedarkantha Peak.",
+    description: "Explore the iconic Kedarkantha Winter Summit Trek (5 Days / 4 Nights, 19 km, Easy grade) starting from Dehradun to Sankri Base Camp. Includes guest house & alpine tent camping, all Veg + Egg meals, gaiters & crampons, and certified trek leaders.",
+    duration: "5 Days / 4 Nights",
+    startingPriceINR: 5000,
+    startingPriceUSD: 60,
+    bestSeason: "November to March (Winter Snow Season)",
     image: "/trek-kedarkantha.jpg",
     gallery: ["/trek-kedarkantha.jpg"]
   },
@@ -5417,6 +5421,205 @@ export const PACKAGES = [
       "4-Star luxury property can be arranged upon request; contact our concierge team for upgrades",
       "Accommodations feature double beds with extra mattresses provided for triple/quad sharing arrangements",
       "Open 4x4 Gypsy is included for the full adventure day"
+    ]
+  },
+
+  {
+    id: "pkg-kedarkantha-5d",
+    destinationId: "kedarkantha",
+    destination: "KEDARKANTHA",
+    cleanPlaceName: "Kedarkantha Trek",
+    name: "Kedarkantha Winter Summit Trek",
+    duration: "5 Days / 4 Nights",
+    startingPriceINR: 5000,
+    originalPriceINR: 6499,
+    startingPriceUSD: 60,
+    rating: 4.96,
+    reviewsCount: 198,
+    badge: "Winter Summit Trek",
+    startingCity: "Dehradun",
+    droppingCity: "Dehradun",
+    difficulty: "Easy",
+    groupSize: "15–20 Travelers",
+    tags: ["Kedarkantha Trek", "Sankri", "Juda Ka Talab", "Winter Snow Trek", "Dehradun to Dehradun"],
+    datesPreview: "Winter Months (November to March) | Dehradun to Dehradun",
+    route: [
+      "Dehradun Railway Station",
+      "Sankri Base Camp (6,400 ft)",
+      "Juda Ka Talab (9,100 ft)",
+      "Base Camp (10,100 ft)",
+      "Kedarkantha Peak (12,500 ft)",
+      "Juda Ka Talab",
+      "Sankri",
+      "Dehradun"
+    ],
+    image: "/trek-kedarkantha.jpg",
+    gallery: [
+      "/trek-kedarkantha.jpg",
+      "/hero-kedarnath-new.jpg",
+      "/memories-himalayan-snow-pass.jpg"
+    ],
+    shortDescription:
+      "Summit the 12,500-ft Kedarkantha Peak on this classic 5 Days / 4 Nights (19 km, Easy grade) Himalayan winter snow trek from Dehradun to Sankri, Uttarakhand — featuring Juda Ka Talab forest campsites, guest house & alpine twin-sharing tents, all Veg + Egg meals, gaiters & crampons, and certified trek leaders.",
+    overviewExpanded:
+      "Trek Overview — Sankri, Uttarakhand:\n• Duration: 5 Days / 4 Nights | Max Altitude: 12,500 Ft (3,800 m) | Total Trekking Distance: 19 Kms. | Grade: Easy\n• Pickup & Drop: Dehradun Railway Station (Reporting Time: 7:30 AM | Dropping Time: 9:00 PM) | Services From: Dehradun to Dehradun | Nearest Railhead: Dehradun\n• Base Camp: Sankri | Stay: Guest house & Camping (Twin sharing) | Food: All Meals (Veg + Egg) | Best Season: Winter months November to March\n\nWhy You Will Love This Trek:\nSummit the approximately 12,500-ft Kedarkantha Peak and enjoy sweeping panoramic views of the surrounding Himalayan ranges, and camp beneath Himalayan skies at scenic campsites surrounded by pine forests, alpine meadows, and snow-covered landscapes.",
+    departureHubs: [
+      {
+        id: "dehradun",
+        city: "Dehradun",
+        days: "5 Days / 4 Nights",
+        daysShort: "5 Days",
+        priceINR: 5000,
+        originalPriceINR: 6499,
+        transport: "Dehradun to Sankri Base Camp and return to Dehradun",
+        pickup: "Dehradun Railway Station (7:30 AM)",
+        drop: "Dehradun Railway Station (9:00 PM)"
+      }
+    ],
+    sharingOptions: [
+      {
+        id: "twin-sharing",
+        type: "Twin Sharing",
+        subtitle: "Sankri guest house & twin-sharing alpine tents (Sleeping bag & mattress included)",
+        priceDiffINR: 0,
+        priceExactINR: 5000,
+        originalPriceINR: 6499,
+        tag: "Standard Trek Package"
+      }
+    ],
+    batchMonths: [
+      {
+        month: "ALL",
+        batches: [
+          { date: "Nov – Dec Winter Batches", status: "Available", urgent: false },
+          { date: "20-Dec To 24-Dec", status: "Filling Fast", urgent: true },
+          { date: "27-Dec To 31-Dec", status: "New Year Batch (Filling Fast)", urgent: true },
+          { date: "04-Jan To 08-Jan", status: "Available", urgent: false },
+          { date: "18-Jan To 22-Jan", status: "Available", urgent: false },
+          { date: "01-Feb To 05-Feb", status: "Available", urgent: false },
+          { date: "15-Feb To 19-Feb", status: "Available", urgent: false },
+          { date: "01-Mar To 05-Mar", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "NOV",
+        batches: [
+          { date: "15-Nov To 19-Nov", status: "Available", urgent: false },
+          { date: "22-Nov To 26-Nov", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "DEC",
+        batches: [
+          { date: "06-Dec To 10-Dec", status: "Available", urgent: false },
+          { date: "20-Dec To 24-Dec", status: "Filling Fast", urgent: true },
+          { date: "27-Dec To 31-Dec", status: "New Year Special", urgent: true }
+        ]
+      },
+      {
+        month: "JAN",
+        batches: [
+          { date: "04-Jan To 08-Jan", status: "Available", urgent: false },
+          { date: "18-Jan To 22-Jan", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "FEB",
+        batches: [
+          { date: "01-Feb To 05-Feb", status: "Available", urgent: false },
+          { date: "15-Feb To 19-Feb", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "MAR",
+        batches: [
+          { date: "01-Mar To 05-Mar", status: "Available", urgent: false },
+          { date: "15-Mar To 19-Mar", status: "Available", urgent: false }
+        ]
+      }
+    ],
+    itinerary: [
+      {
+        day: "Day 01",
+        title: "Dehradun to Sankri",
+        meals: "Dinner",
+        stay: "Guest House at Sankri",
+        transit: "Altitude: 1950 m / 6,400 ft. • Drive: 200 km",
+        description:
+          "Report at Dehradun Railway Station by 7:30 AM and meet your trek group. Depart on a scenic 200 km Himalayan drive past Mussoorie, Purola, and the Tons River valley to reach Sankri Base Camp (1,950 m / 6,400 ft). Check in to the guest house, attend evening trek briefing & gear distribution, enjoy hot dinner, and rest for the trail ahead."
+      },
+      {
+        day: "Day 02",
+        title: "Sankri to Juda Ka Talab",
+        meals: "Breakfast, Lunch & Dinner (Veg + Egg)",
+        stay: "Alpine Camping at Juda Ka Talab",
+        transit: "Altitude: 2800 m / 9,100 ft. • Trek Distance: 3–4 km",
+        description:
+          "After morning breakfast at Sankri, begin the gradual 3–4 km ascent through dense pine, maple, and oak forests toward Juda Ka Talab (2,800 m / 9,100 ft). Walk over crisp snow trails beside mountain streams before arriving at the tranquil frozen clearing campsite. Relax with hot soup, dinner in the dining tent, and overnight camping in twin-sharing tents."
+      },
+      {
+        day: "Day 03",
+        title: "Juda Ka Talab to Base Camp",
+        meals: "Breakfast, Lunch & Dinner (Veg + Egg)",
+        stay: "Alpine Camping at Kedarkantha Base Camp",
+        transit: "Altitude: 3100 m / 10,100 ft. • Trek Distance: 3 km",
+        description:
+          "Enjoy breakfast amidst tall pines and trek ~3 km upward along open snow ridges above the treeline to Kedarkantha Base Camp (3,100 m / 10,100 ft). Take in sweeping views of snow-laden Himalayan peaks, attend a short acclimatization & gaiters/crampons briefing by your trek leader, eat an early dinner, and rest ahead of summit night."
+      },
+      {
+        day: "Day 04",
+        title: "Base Camp to Kedarkantha Peak",
+        meals: "Breakfast, Packed Lunch & Dinner (Veg + Egg)",
+        stay: "Alpine Camping at Juda Ka Talab",
+        transit: "Peak Altitude: 3,800 m / 12,500 ft. • Descend to Juda Ka Talab (2800 m / 9,100 ft.) • Distance: 6 km (6 hrs approx.)",
+        description:
+          "Begin the early morning summit climb from Base Camp to Kedarkantha Peak (3,800 m / 12,500 ft) across ~6 km round trip (approx. 6 hours). Reach the summit for breathtaking 360-degree sunrise views of Swargarohini, Bandarpoonch, Black Peak, and Gangotri ranges. After spending time at the top, descend via Base Camp back down to Juda Ka Talab (2,800 m / 9,100 ft) for overnight camping."
+      },
+      {
+        day: "Day 05",
+        title: "Juda Ka Talab to Sankri / Dehradun",
+        meals: "Breakfast",
+        stay: "Tour Concludes",
+        transit: "Drive Distance: 220 km (10 hr approx) • Drop at Dehradun Railway Station (~9:00 PM)",
+        description:
+          "Wake up to crisp mountain air, have breakfast at Juda Ka Talab, and trek down the forest trail back to Sankri. After freshening up, board your return transport from Sankri for the 220 km drive (approx. 10 hours) back to Dehradun Railway Station with an expected dropping time around 9:00 PM."
+      }
+    ],
+    inclusions: [
+      "Accommodation (Guest house, Camping)",
+      "All Meals (Veg. + Egg)",
+      "Transport from Dehradun (Dehradun to Dehradun)",
+      "Trek Completion Certificate",
+      "Camping stool, Walkie talkie",
+      "Gaiters & crampons",
+      "Trek equipments: Sleeping bag, mattress, tent (twin sharing), kitchen & dining tent, toilet tent",
+      "Permits and entry fees",
+      "First aid medical kits, stretcher and oxygen cylinder",
+      "Qualified & professional trek leader, guide and support staff",
+      "Mules to carry the central luggage"
+    ],
+    exclusions: [
+      "Meals during road journeys",
+      "Any kind of insurance",
+      "Any expense of personal nature or anything not specified in the inclusion list",
+      "Carriage of personal luggage during the trek",
+      "Any private individual transfer cost",
+      "Optional tours, extra meals, and beverages ordered",
+      "Laundry, phone calls, and medical expenses",
+      "Bottled water, soft drinks, and alcoholic beverages"
+    ],
+    cancellationPolicy: [
+      "Before 30 Days: Full Refund (after deducting direct expenses incurred for permits, stays, or transport)",
+      "Between 21–30 Days: 75% of the total trek cost will be refunded",
+      "Between 11–20 Days: 50% of the total trek cost will be refunded",
+      "Between 0–10 Days: No refund"
+    ],
+    importantNotes: [
+      "Package Price: ₹5,000 per person (Dehradun to Dehradun, twin sharing Guest House & Camping)",
+      "Pickup & Drop: Dehradun Railway Station — Reporting Time 7:30 AM (Day 1) | Dropping Time 9:00 PM (Day 5)",
+      "Nearest Railhead: Dehradun is the nearest railhead to the Sankri Base Camp",
+      "Best Season: Winter months November to March | Grade: Easy | Max Altitude: 12,500 Ft | Distance: 19 Kms.",
+      "Additional customized trip details, batch inclusions, or add-ons can be confirmed anytime with our team"
     ]
   },
 
