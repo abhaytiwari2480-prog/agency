@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://aura-trills.vercel.app';
+export const SITE_URL = 'https://aura-thrills.vercel.app';
 
 export const DEFAULT_TITLE =
   'Aura Thrills | Student Travel Marketplace & Affordable College Trips in India';

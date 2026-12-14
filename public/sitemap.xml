@@ -1,459 +1,459 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aura-trills.vercel.app/</loc>
+    <loc>https://aura-thrills.vercel.app/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <!-- Destination Categories -->
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=manali</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=manali</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=kerala</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=kerala</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=spiti</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=spiti</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=ladakh</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=ladakh</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=udaipur</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=udaipur</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=pachmarhi</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=pachmarhi</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=hampta-pass</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=hampta-pass</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=kashmir</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=kashmir</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=meghalaya</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=meghalaya</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=goa</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=goa</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=ooty</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=ooty</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=darjeeling</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=darjeeling</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=rishikesh</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=rishikesh</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=varanasi</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=varanasi</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=shimla</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=shimla</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=coorg</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=coorg</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=konkan</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=konkan</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=kedarkantha</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=kedarkantha</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=chopta-tungnath</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=chopta-tungnath</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=triund</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=triund</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=valley-of-flowers</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=valley-of-flowers</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=kuari-pass-pangarchula</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=kuari-pass-pangarchula</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=brahmatal</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=brahmatal</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=dayara-bugyal</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=dayara-bugyal</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=pangarchula</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=pangarchula</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=bali-pass</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=bali-pass</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=roopkund</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=roopkund</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=sar-pass</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=sar-pass</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=dubai</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=dubai</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=bali</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=bali</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=maldives</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=maldives</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=europe</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=europe</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=thailand</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=thailand</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=vietnam</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=vietnam</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=bhutan</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=bhutan</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?destination=almaty</loc>
+    <loc>https://aura-thrills.vercel.app/?destination=almaty</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Individual Travel & Trekking Packages -->
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-kasol-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-kasol-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-kasol-jibhi-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-kasol-jibhi-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-kasol-amritsar-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-kasol-amritsar-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-kasol-shimla-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-kasol-shimla-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-himalayan-getaway-10d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-himalayan-getaway-10d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-couple-special-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-couple-special-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-manali-kasol-jibhi-ex-delhi-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-manali-kasol-jibhi-ex-delhi-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-spiti</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-spiti</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-spiti-circuit-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-spiti-circuit-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kashmir-winter-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kashmir-winter-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kashmir-gurez-doodhpathri-8d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kashmir-gurez-doodhpathri-8d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-leh-nubra-pangong-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-leh-nubra-pangong-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-turtuk-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-turtuk-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-hanle-umlingla-tsomoriri-8d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-hanle-umlingla-tsomoriri-8d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-delhi-manali-delhi-10d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-delhi-manali-delhi-10d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-zanskar-11d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-zanskar-11d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-ladakh-backpacking-hanle-umlingla-11d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-ladakh-backpacking-hanle-umlingla-11d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-udaipur-weekend-2d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-udaipur-weekend-2d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-udaipur-mount-abu-4d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-udaipur-mount-abu-4d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-pachmarhi-4d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-pachmarhi-4d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kuari-pass-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kuari-pass-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kedarkantha-5d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kedarkantha-5d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-chopta-tungnath-4d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-chopta-tungnath-4d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-hampta-pass-5d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-hampta-pass-5d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kerala-4n5d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kerala-4n5d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-kerala-6n7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-kerala-6n7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-maldives</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-maldives</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-dubai</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-dubai</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-europe</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-europe</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-thailand-fullmoon-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-thailand-fullmoon-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-vietnam-8d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-vietnam-8d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-bhutan-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-bhutan-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-bali-7d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-bali-7d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-almaty-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-almaty-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-london-8d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-london-8d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-meghalaya-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-meghalaya-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-meghalaya-adventure-6d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-meghalaya-adventure-6d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aura-trills.vercel.app/?package=pkg-goa-4d</loc>
+    <loc>https://aura-thrills.vercel.app/?package=pkg-goa-4d</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
