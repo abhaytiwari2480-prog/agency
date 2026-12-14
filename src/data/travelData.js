@@ -452,13 +452,17 @@ export const DESTINATIONS = [
   },
   {
     id: "kuari-pass-pangarchula",
-    name: "Kuari Pass with Pangarchula",
+    name: "Kuari Pass Trek",
     country: "India",
     region: "india",
-    badge: "Custom / Enquire",
-    headline: "Lord Curzon's Trail & Pangarchula Summit Push",
-    tagline: "Grand Garhwal ridge walk facing Nanda Devi, Kamet, and Dronagiri peaks combined with Pangarchula peak ascent.",
-    description: "Kuari Pass with Pangarchula itinerary and batch folders are ready. Customize dates, Joshimath transfers, and trek leader packages.",
+    badge: "1 Trip",
+    headline: "Lord Curzon's Winter Trail (12,750 ft) & Khullara Top Meadows",
+    tagline: "6 Days / 5 Nights moderate Himalayan snow trek from Rishikesh to Joshimath, Gulling Top, Khullara Top, and Kuari Pass.",
+    description: "Explore the iconic 6 Days / 5 Nights Kuari Pass Winter Trek (26 km, Moderate grade) from Rishikesh to Joshimath Base Camp. Includes guest house & twin-sharing camping, all Veg + Egg meals, gaiters & crampons, and certified trek leaders.",
+    duration: "6 Days / 5 Nights",
+    startingPriceINR: 6500,
+    startingPriceUSD: 78,
+    bestSeason: "November to March (Winter Snow Season)",
     image: "/trek-kuari-pass.jpg",
     gallery: ["/trek-kuari-pass.jpg"]
   },
@@ -5421,6 +5425,214 @@ export const PACKAGES = [
       "4-Star luxury property can be arranged upon request; contact our concierge team for upgrades",
       "Accommodations feature double beds with extra mattresses provided for triple/quad sharing arrangements",
       "Open 4x4 Gypsy is included for the full adventure day"
+    ]
+  },
+
+  {
+    id: "pkg-kuari-pass-6d",
+    destinationId: "kuari-pass-pangarchula",
+    destination: "KUARI PASS",
+    cleanPlaceName: "Kuari Pass Trek",
+    name: "Kuari Pass Winter Trek",
+    duration: "6 Days / 5 Nights",
+    startingPriceINR: 6500,
+    originalPriceINR: 7999,
+    startingPriceUSD: 78,
+    rating: 4.97,
+    reviewsCount: 176,
+    badge: "Lord Curzon Winter Trail",
+    startingCity: "Rishikesh",
+    droppingCity: "Rishikesh",
+    difficulty: "Moderate",
+    groupSize: "15–20 Travelers",
+    tags: ["Kuari Pass Trek", "Joshimath", "Gulling Top", "Khullara Top", "Rishikesh to Rishikesh"],
+    datesPreview: "Winter Months (Nov – Mar) | Rishikesh to Rishikesh",
+    route: [
+      "Rishikesh",
+      "Devprayag & Rudraprayag",
+      "Joshimath / Pipalkoti (6,152 ft)",
+      "Gulling Top (9,186 ft)",
+      "Khullara Top (10,991 ft)",
+      "Kuari Pass (11,975 ft / 12,750 Ft.)",
+      "Khullara Top",
+      "Joshimath",
+      "Rishikesh"
+    ],
+    image: "/trek-kuari-pass.jpg",
+    gallery: [
+      "/trek-kuari-pass.jpg",
+      "/memories-himalayan-snow-pass.jpg",
+      "/hero-kedarnath-new.jpg"
+    ],
+    shortDescription:
+      "Conquer the historic Kuari Pass Winter Trek (6 Days / 5 Nights, 26 km, Moderate grade, Max Altitude 12,750 Ft.) starting from Rishikesh to Joshimath Base Camp in Uttarakhand — walking oak & rhododendron trails through Gulling Top and Khullara Top with sweeping views of Nanda Devi, Dronagiri, Kamet, and Chaukhamba.",
+    overviewExpanded:
+      "Trek Overview — Uttarakhand (Base Camp: Joshimath):\n• Duration: 6 Days / 5 Nights | Max Altitude: 12,750 Ft. | Total Trekking Distance: 26 Kms | Grade: Moderate\n• Pickup & Drop: Rishikesh (Reporting Time: 7:30 AM | Dropping Time: 6:00 PM) | Services From: Rishikesh to Rishikesh\n• Nearest Railhead: Rishikesh / Haridwar is the nearest railhead to the base camp.\n• Stay: Guest house & Camping (Twin sharing tents + Joshimath hotel) | Food: All Meals (Veg + Egg) | Best Season: Winter months November, December, January, February, March.",
+    departureHubs: [
+      {
+        id: "rishikesh",
+        city: "Rishikesh",
+        days: "6 Days / 5 Nights",
+        daysShort: "6 Days",
+        priceINR: 6500,
+        originalPriceINR: 7999,
+        transport: "Rishikesh to Joshimath / Pipalkoti and return to Rishikesh",
+        pickup: "Rishikesh (Reporting 7:30 AM / Morning pickup)",
+        drop: "Rishikesh (6:00 PM – 9:00 PM)"
+      }
+    ],
+    sharingOptions: [
+      {
+        id: "twin-sharing",
+        type: "Twin Sharing",
+        subtitle: "Hotel / Guest House at Joshimath & twin-sharing alpine tents",
+        priceDiffINR: 0,
+        priceExactINR: 6500,
+        originalPriceINR: 7999,
+        tag: "Standard Trek Package"
+      }
+    ],
+    batchMonths: [
+      {
+        month: "ALL",
+        batches: [
+          { date: "Nov – Mar Winter Departures", status: "Available", urgent: false },
+          { date: "20-Dec To 25-Dec", status: "Filling Fast", urgent: true },
+          { date: "27-Dec To 01-Jan", status: "New Year Batch (Filling Fast)", urgent: true },
+          { date: "05-Jan To 10-Jan", status: "Available", urgent: false },
+          { date: "19-Jan To 24-Jan", status: "Available", urgent: false },
+          { date: "02-Feb To 07-Feb", status: "Available", urgent: false },
+          { date: "16-Feb To 21-Feb", status: "Available", urgent: false },
+          { date: "02-Mar To 07-Mar", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "NOV",
+        batches: [
+          { date: "16-Nov To 21-Nov", status: "Available", urgent: false },
+          { date: "23-Nov To 28-Nov", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "DEC",
+        batches: [
+          { date: "07-Dec To 12-Dec", status: "Available", urgent: false },
+          { date: "20-Dec To 25-Dec", status: "Filling Fast", urgent: true },
+          { date: "27-Dec To 01-Jan", status: "New Year Special", urgent: true }
+        ]
+      },
+      {
+        month: "JAN",
+        batches: [
+          { date: "05-Jan To 10-Jan", status: "Available", urgent: false },
+          { date: "19-Jan To 24-Jan", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "FEB",
+        batches: [
+          { date: "02-Feb To 07-Feb", status: "Available", urgent: false },
+          { date: "16-Feb To 21-Feb", status: "Available", urgent: false }
+        ]
+      },
+      {
+        month: "MAR",
+        batches: [
+          { date: "02-Mar To 07-Mar", status: "Available", urgent: false },
+          { date: "16-Mar To 21-Mar", status: "Available", urgent: false }
+        ]
+      }
+    ],
+    itinerary: [
+      {
+        day: "Day 01",
+        title: "Rishikesh to Joshimath / Pipalkoti",
+        meals: "Dinner",
+        stay: "Hotel at Joshimath / Pipalkoti (Twin / Triple / Quad Sharing)",
+        transit: "Altitude: Approx. 1,875 m (6,152 ft) • Drive Distance: Approx. 250 km • Drive Time: 10–12 Hours",
+        description:
+          "Morning pickup from Rishikesh by the Aura Trills team (05:00 AM – 06:30 AM / 07:30 AM reporting) and depart along the scenic river valley route: Rishikesh – Devprayag – Rudraprayag – Karnaprayag – Joshimath / Pipalkoti. Witness serene views of the Panch Prayag confluences along the way. Arrive in Joshimath, check in to your stay, explore calm nearby shrines such as Shri Shankaracharya Math and Narsingh Temple, and rest overnight."
+      },
+      {
+        day: "Day 02",
+        title: "Joshimath to Trek to Gulling Top",
+        meals: "Breakfast, Lunch & Dinner (Veg + Egg)",
+        stay: "Gulling Top Campsite",
+        transit: "Altitude: Approx. 2,800 m (9,186 ft) • Drive: Joshimath to Dhak Village • Trek: Approx. 6 km (4–5 Hours)",
+        description:
+          "After morning breakfast in Joshimath, drive to the trek starting point near Dhak Village and receive a short briefing from the Aura Trills trek team. Begin the trek through traditional Garhwali mountain villages, terraced fields, and oak, walnut, pine, and rhododendron forests while taking in impressive views of Dronagiri and Hathi Parvat peaks. Reach the peaceful forest campsite at Gulling Top for an overnight tent stay."
+      },
+      {
+        day: "Day 03",
+        title: "Gulling Top to Khullara Top",
+        meals: "Breakfast, Lunch & Dinner (Veg + Egg)",
+        stay: "Khullara Top Campsite",
+        transit: "Altitude: Approx. 3,350 m (10,991 ft) • Trek Distance: Approx. 5 km • Trek Time: 4–5 Hours",
+        description:
+          "Trek upward from Gulling Top through dense walnut, oak, and rhododendron forests alongside gushing mountain streams, passing rocky slopes where Pir Panjal and Shivalik ranges open wide across the horizon (with blooming pink and white rhododendrons in late March). Reach snow-draped meadows at Khullara Top campsite and settle into alpine tents beneath crystal-clear Himalayan night skies."
+      },
+      {
+        day: "Day 04",
+        title: "Khullara Top to Kuari Pass | Return to Khullara Top",
+        meals: "Breakfast, Packed Lunch & Dinner (Veg + Egg)",
+        stay: "Khullara Top Campsite",
+        transit: "Kuari Pass Altitude: Approx. 3,650 m (11,975 ft) • Trek Distance: Approx. 8 km (round trip) • Trek Time: 6–8 Hours",
+        description:
+          "Today is the summit push to Kuari Pass (approx. 3,650 m / 11,975 ft, ridge up to 12,750 Ft.). Traverse mountain ascents, lush/snowy meadows, bridges, and frozen streams while soaking in grand 360-degree Himalayan panoramas featuring Mt. Nanda Devi, Mt. Dronagiri, Mt. Hathi Ghoda, Mt. Chaukhamba, Trishul, and Kamet. After celebrating at Kuari Pass, trek back down to Khullara Top campsite for hot dinner and overnight rest."
+      },
+      {
+        day: "Day 05",
+        title: "Khullara Top to Joshimath / Pipalkoti",
+        meals: "Breakfast & Dinner",
+        stay: "Hotel at Joshimath / Pipalkoti (Twin / Triple / Quad Sharing)",
+        transit: "Altitude: 1,875 m (6,152 ft) • Trek Distance: Approx. 6 km • Trek Time: 4–5 Hours",
+        description:
+          "Enjoy a wholesome breakfast at Khullara Top before beginning the scenic downhill trek through alpine meadows, oak, and rhododendron forests back toward Dhak Village roadhead. Meet your vehicle for the drive back to Joshimath / Pipalkoti, check in to your hotel accommodation, and spend the evening relaxing."
+      },
+      {
+        day: "Day 06",
+        title: "Joshimath / Pipalkoti to Rishikesh",
+        meals: "Breakfast",
+        stay: "Tour Concludes",
+        transit: "Drive Distance: Approx. 250 km • Drive Time: 10–12 Hours • Expected Drop: 07:00 PM – 09:00 PM",
+        description:
+          "Depart early after breakfast for the scenic return drive through the Alaknanda River valley back to Rishikesh, where the Aura Trills team will drop you (expected arrival around 6:00 PM – 9:00 PM depending on route and traffic conditions)."
+      }
+    ],
+    inclusions: [
+      "Accommodation (Guest house, Camping)",
+      "All Meals (Veg. + Egg)",
+      "Transport from Rishikesh (Rishikesh to Rishikesh)",
+      "Trek Completion Certificate",
+      "Camping stool, Walkie talkie",
+      "Gaiters & crampons",
+      "Trek equipments: Sleeping bag, mattress, tent (twin sharing), kitchen & dining tent, toilet tent",
+      "Permits and entry fees",
+      "First aid medical kits, stretcher and oxygen cylinder",
+      "Qualified & professional trek leader, guide and support staff",
+      "Mules to carry the central luggage"
+    ],
+    exclusions: [
+      "Meals during road journeys",
+      "Any kind of insurance",
+      "Any expense of personal nature or anything not specified in the inclusion list",
+      "Carriage of personal luggage during the trek",
+      "Any private individual transfer cost",
+      "Optional tours, extra meals, and beverages ordered",
+      "Laundry, phone calls, and medical expenses",
+      "Bottled water, soft drinks, and alcoholic beverages"
+    ],
+    cancellationPolicy: [
+      "Before 30 Days: Full Refund (after deducting direct expenses incurred for permits, stays, or transport)",
+      "Between 21–30 Days: 75% of the total trek cost will be refunded",
+      "Between 11–20 Days: 50% of the total trek cost will be refunded",
+      "Between 0–10 Days: No refund"
+    ],
+    importantNotes: [
+      "Package Price: ₹6,500 per person (Rishikesh to Rishikesh; Joshimath Guest House/Hotel & Alpine Camping)",
+      "Pickup & Drop: Rishikesh — Reporting Time 7:30 AM (Day 1) | Dropping Time 6:00 PM – 9:00 PM (Day 6)",
+      "Nearest Railhead: Rishikesh / Haridwar is the nearest railhead to the Joshimath Base Camp",
+      "Best Season: Winter months November, December, January, February, March | Grade: Moderate | Max Altitude: 12,750 Ft. | Distance: 26 Kms"
     ]
   },
 
