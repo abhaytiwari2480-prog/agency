@@ -60,7 +60,7 @@ function normalizeCancellationPolicyItem(item) {
   } else if (/no\s*refund/i.test(rest)) {
     refund = 'No Refund';
     note = /^no\s*refund$/i.test(rest)
-      ? 'Non-refundable due to advance hotel & transport blocking'
+      ? 'Non-refundable due to advance hotel & transport bookings'
       : rest;
   }
 
@@ -227,7 +227,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
       { timing: 'More than 30 Days before departure', refund: '90% Refund', note: 'Or 100% Aura Thrills Expedition Voucher valid for 12 months' },
       { timing: '21 to 30 Days before departure', refund: '75% Refund', note: 'Direct refund to source payment method within 5-7 working days' },
       { timing: '11 to 20 Days before departure', refund: '50% Refund', note: 'Standard processing deduction applies' },
-      { timing: '0 to 10 Days before departure', refund: 'Non-refundable', note: 'Due to advance fleet and high-camp blocking' }
+      { timing: '0 to 10 Days before departure', refund: 'Non-refundable', note: 'Due to advance fleet, hotel & transport bookings' }
     ];
     const cancellationPolicy = rawCancellationPolicy.map(normalizeCancellationPolicyItem);
 

@@ -929,7 +929,7 @@ export const PACKAGES = [
       { timing: "Before 30 Days", refund: "Full Refund", note: "After Deducting Any Expenses that have been Incurred for Hotel Bookings, Transport, etc." },
       { timing: "Between 21-30 Days", refund: "75% Refund", note: "75% of the Total Trip Cost will be Refunded." },
       { timing: "Between 11-20 Days", refund: "50% Refund", note: "50% of the Total Trip cost will be Refunded." },
-      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport blocking" }
+      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport bookings" }
     ],
     importantNotes: [
       "Early check-in at the hotel is subject to availability Standard check-in time is at 12:00 PM",
@@ -6230,7 +6230,7 @@ export const PACKAGES = [
       { timing: "Before 30 Days", refund: "Full Refund", note: "After Deducting Any Expenses that have been Incurred for Hotel Bookings, Transport, etc." },
       { timing: "Between 21-30 Days", refund: "75% Refund", note: "75% of the Total Trip Cost will be Refunded" },
       { timing: "Between 11-20 Days", refund: "50% Refund", note: "50% of the Total Trip cost will be Refunded" },
-      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport blocking" }
+      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport bookings" }
     ],
     importantNotes: [
       "If you are looking for a 4-star property, it can be arranged upon request. Please contact our team for further assistance.",
@@ -6419,7 +6419,7 @@ export const PACKAGES = [
       { timing: "Before 30 Days", refund: "Full Refund", note: "After Deducting Any Expenses that have been Incurred for Hotel Bookings, Transport, etc." },
       { timing: "Between 21-30 Days", refund: "75% Refund", note: "75% of the Total Trip Cost will be Refunded." },
       { timing: "Between 11-20 Days", refund: "50% Refund", note: "50% of the Total Trip cost will be Refunded." },
-      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport blocking" }
+      { timing: "Between 0-10 Days", refund: "No Refund", note: "Non-refundable due to advance hotel & transport bookings" }
     ],
     importantNotes: [
       "5% GST will be Applicable.",
