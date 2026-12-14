@@ -36,7 +36,7 @@ export default function CustomTripBanner({ onOpenPlanner, onTalkToExpert }) {
 
             {/* Explanatory Paragraph in Clean, Luxury English */}
             <p className="mt-3 sm:mt-4 text-white/85 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed">
-              Even if your dream destination or package isn’t listed on our website — <strong className="text-white font-semibold">every journey at Aura Trills is 100% tailor-made</strong>. Wherever you wish to explore across India or worldwide, our specialists design and coordinate the complete expedition tailored to your dates, private stays, and preferences.
+              Even if your dream destination or package isn’t listed on our website — <strong className="text-white font-semibold">every journey at Aura Thrills is 100% tailor-made</strong>. Wherever you wish to explore across India or worldwide, our specialists design and coordinate the complete expedition tailored to your dates, private stays, and preferences.
             </p>
 
             {/* 3 Value Highlights Strip */}
@@ -85,7 +85,7 @@ export default function CustomTripBanner({ onOpenPlanner, onTalkToExpert }) {
               
               {/* WhatsApp Direct Inquiry Button */}
               <a
-                href="https://wa.me/918446345207?text=Hello%20Aura%20Trills,%20I%20want%20to%20plan%20a%20customized%20trip%20to%20a%20destination%20not%20listed%20on%20the%20website.%20Please%20help%20me%20design%20an%20itinerary."
+                href="https://wa.me/918446345207?text=Hello%20Aura%20Thrills,%20I%20want%20to%20plan%20a%20customized%20trip%20to%20a%20destination%20not%20listed%20on%20the%20website.%20Please%20help%20me%20design%20an%20itinerary."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm tracking-wide flex items-center space-x-2.5 shadow-lg shadow-emerald-950/40 hover:scale-105 active:scale-95 transition-all duration-300 border border-emerald-400/30"

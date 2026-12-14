@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
     {
       icon: Gift,
       tag: 'WELCOME SURPRISE',
-      title: 'Aura Trills Welcome Hamper & Keepsake',
+      title: 'Aura Thrills Welcome Hamper & Keepsake',
       description: 'Custom insulated mountain bottle, thermal headwear, energy packs, and handcrafted local artisan keepsake presented upon arrival.',
       badge: 'Free Welcome Kit'
     }
@@ -95,7 +95,7 @@ export default function WhyChooseUs() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="text-[11px] uppercase tracking-[0.28em] text-[var(--theme-gold)] font-bold mb-3 flex items-center justify-center gap-2">
             <span className="w-6 h-px bg-[var(--theme-gold)]"></span>
-            <span>WHY TRAVEL WITH AURA TRILLS</span>
+            <span>WHY TRAVEL WITH AURA THRILLS</span>
             <span className="w-6 h-px bg-[var(--theme-gold)]"></span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
@@ -162,13 +162,13 @@ export default function WhyChooseUs() {
           </div>
         </div>
 
-        {/* SECTION 2: WHAT MAKES AURA TRILLS UNIQUE (Special Discounts, Student Surprise & Exclusive Perks) */}
+        {/* SECTION 2: WHAT MAKES AURA THRILLS UNIQUE (Special Discounts, Student Surprise & Exclusive Perks) */}
         <div className="mt-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[var(--theme-gold)] font-bold mb-2">
                 <Sparkles className="w-4 h-4" />
-                <span>EXCLUSIVELY WITH AURA TRILLS</span>
+                <span>EXCLUSIVELY WITH AURA THRILLS</span>
               </div>
               <h3 className="font-sans text-3xl sm:text-4xl font-bold text-white">
                 Unique Advantages You Won’t Find Anywhere Else

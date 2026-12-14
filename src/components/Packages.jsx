@@ -125,7 +125,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           {/* Action 1: Student Discount */}
           <a
             href={`https://wa.me/918446345207?text=${encodeURIComponent(
-              'Hello Aura Trills! I want to know more about the Student Discount on your packages.'
+              'Hello Aura Thrills! I want to know more about the Student Discount on your packages.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -246,7 +246,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100">
                       <a
                         href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                          `Hello Aura Trills! I would like to enquire about the ${item.title} (₹${item.priceINR.toLocaleString('en-IN')}) package.`
+                          `Hello Aura Thrills! I would like to enquire about the ${item.title} (₹${item.priceINR.toLocaleString('en-IN')}) package.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

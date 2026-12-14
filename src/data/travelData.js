@@ -1,6 +1,6 @@
-// AURA TRILLS LUXURY EXPEDITIONS DATA REPOSITORY
+// AURA THRILLS LUXURY EXPEDITIONS DATA REPOSITORY
 
-export const AGENCY_NAME = "AURA TRILLS";
+export const AGENCY_NAME = "AURA THRILLS";
 export const AGENCY_TAGLINE = "Curated journeys. Meaningful experiences.";
 export const AGENCY_SUBTITLE = "HAUTE EXPEDITIONS & PRIVATE SANCTUARIES";
 
@@ -358,7 +358,7 @@ export const DESTINATIONS = [
     badge: "Custom / Enquire",
     headline: "Sacred Ghats, Dawn Boats & Timeless Heritage",
     tagline: "Dashashwamedh Ghat Ganga Aarti, sunrise wooden boat rides along Kashi ghats, Sarnath heritage, and sacred temples.",
-    description: "Spiritual, heritage, and custom Kashi / Ayodhya trips are being prepared for this destination slot. Contact our Aura Trills travel team for verified guided tours, family pilgrimages, and group travel.",
+    description: "Spiritual, heritage, and custom Kashi / Ayodhya trips are being prepared for this destination slot. Contact our Aura Thrills travel team for verified guided tours, family pilgrimages, and group travel.",
     image: "/varanasi-slot.jpg",
     gallery: ["/varanasi-slot.jpg"]
   },
@@ -984,7 +984,7 @@ export const PACKAGES = [
       {
         day: "Day 06",
         title: "New Delhi Arrival",
-        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Trills. Head home with a backpack full of memories, stories, and snapshots from the mountains.",
+        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Thrills. Head home with a backpack full of memories, stories, and snapshots from the mountains.",
         meals: "None",
         stay: "Departure",
         transit: "Arrival in Delhi"
@@ -1255,7 +1255,7 @@ export const PACKAGES = [
         meals: "None",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Trills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
+        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Thrills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
       }
     ]
   },
@@ -1531,7 +1531,7 @@ export const PACKAGES = [
         meals: "None",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Trills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
+        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Thrills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
       }
     ]
   },
@@ -1797,7 +1797,7 @@ export const PACKAGES = [
         meals: "None",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Trills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
+        description: "Reach Delhi in the morning, marking the end of your unforgettable Himalayan journey with Aura Thrills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
       }
     ]
   },
@@ -1995,7 +1995,7 @@ export const PACKAGES = [
         meals: "None",
         stay: "Departure Day",
         transit: "Volvo Arrival at Delhi ISBT Kashmiri Gate",
-        description: "Arrive at ISBT Kashmiri Gate, New Delhi in the early morning hours (approx. 06:00 AM – 08:00 AM). Conclude your epic 10-day Himalayan Getaway expedition with Aura Trills, returning home with cherished memories, lifelong friendships, and unforgettable mountain stories."
+        description: "Arrive at ISBT Kashmiri Gate, New Delhi in the early morning hours (approx. 06:00 AM – 08:00 AM). Conclude your epic 10-day Himalayan Getaway expedition with Aura Thrills, returning home with cherished memories, lifelong friendships, and unforgettable mountain stories."
       }
     ],
     inclusions: [
@@ -2007,9 +2007,9 @@ export const PACKAGES = [
       "Toll tax, parking charges, fuel & driver allowances",
       "All sightseeings as mentioned in the itinerary",
       "Sanitized, verified & premium hotels and camps with hot water facilities",
-      "24x7 Aura Trills Trip Captain & on-ground operational assistance",
+      "24x7 Aura Thrills Trip Captain & on-ground operational assistance",
       "First aid kit & emergency medical travel coordination",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% extra applicable",
@@ -2189,7 +2189,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Departure Day",
         transit: "Volvo Arrival at Delhi ISBT Kashmiri Gate",
-        description: "Reach New Delhi by morning (approx. 07:00 AM – 09:00 AM). This romantic mountain journey concludes with fond memories, romantic photographs, and unforgettable moments curated by Aura Trills."
+        description: "Reach New Delhi by morning (approx. 07:00 AM – 09:00 AM). This romantic mountain journey concludes with fond memories, romantic photographs, and unforgettable moments curated by Aura Thrills."
       }
     ],
     inclusions: [
@@ -2200,8 +2200,8 @@ export const PACKAGES = [
       "Special Honeymoon Inclusion: Romantic Candle Light Dinner & Cake",
       "All Sightseeings Mentioned in Itinerary (Hadimba Temple, Mall Road, Atal Tunnel, Sissu, Solang, Kullu, Kasol, Manikaran)",
       "Hygienic & Verified Campsite & Hotel with hot water facilities",
-      "24x7 Aura Trills Trip Captain & Concierge Assistance",
-      "Memories for a lifetime curated by Aura Trills"
+      "24x7 Aura Thrills Trip Captain & Concierge Assistance",
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% extra applicable",
@@ -2389,7 +2389,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Departure Day",
         transit: "Volvo Arrival at Delhi ISBT Kashmiri Gate",
-        description: "Reach Delhi in the morning at ISBT Kashmiri Gate, marking the end of your unforgettable Himalayan journey with Aura Trills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
+        description: "Reach Delhi in the morning at ISBT Kashmiri Gate, marking the end of your unforgettable Himalayan journey with Aura Thrills. Head home with a backpack full of memories, stories, and snapshots from the mountains."
       }
     ],
     inclusions: [
@@ -2400,8 +2400,8 @@ export const PACKAGES = [
       "One Night Riverside Camping at Kasol with Music & Bonfire",
       "All Sightseeings Mentioned in Itinerary (Hadimba Temple, Van Vihar, Mall Road, Atal Tunnel, Sissu, Solang, Kullu, Banjara Waterfall, Manikaran, Jibhi Waterfall, Mini Thailand)",
       "Hygienic & Verified Campsite & Hotels",
-      "24x7 Aura Trills Trip Assistant & On-Ground Support",
-      "Memories for a Lifetime curated by Aura Trills"
+      "24x7 Aura Thrills Trip Assistant & On-Ground Support",
+      "Memories for a Lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% extra applicable",
@@ -2620,7 +2620,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Tour Concludes",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Reach Delhi in the morning (ISBT Kashmiri Gate, 06:00 AM – 08:00 AM), marking the end of your unforgettable Himalayan winter journey with Aura Trills. Head home with a backpack full of memories, stories, and breathtaking winter snapshots."
+        description: "Reach Delhi in the morning (ISBT Kashmiri Gate, 06:00 AM – 08:00 AM), marking the end of your unforgettable Himalayan winter journey with Aura Thrills. Head home with a backpack full of memories, stories, and breathtaking winter snapshots."
       }
     ],
     inclusions: [
@@ -2635,7 +2635,7 @@ export const PACKAGES = [
       "Hygienic and verified Hotel/Homestay accommodations",
       "24*7 Trip Assistance & Support",
       "First Aid Kit",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "Any cost incurred due to any Emergency or Calamity (landslides, roadblock, heavy snowfall)",
@@ -2656,7 +2656,7 @@ export const PACKAGES = [
       "Visit to Hikkim, Komic, and Langza is subject to weather conditions. 4x4 vehicle is not included in base package for any sightseeing and can be arranged on-site if required",
       "Rooms offer extra mattress options instead of additional beds for more than two guests in a room or camp",
       "During snowfall and black ice conditions, the Tempo Traveler will only visit locations permitted by BRO",
-      "These are fixed departure dates; custom private dates can also be personalized via Aura Trills Concierge",
+      "These are fixed departure dates; custom private dates can also be personalized via Aura Thrills Concierge",
       "Triple Sharing accommodation standard (₹17,499/-); Double Sharing room available at ₹19,499/- per person"
     ]
   },
@@ -3016,7 +3016,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Tour Concludes",
         transit: "Transfer to Srinagar Airport / TRC Bus Stand",
-        description: "After breakfast, check out from the hotel and transfer to Srinagar Airport or Bus Stand as per your onward travel schedule. End of tour with unforgettable snow memories and lifelong friendships curated by Aura Trills."
+        description: "After breakfast, check out from the hotel and transfer to Srinagar Airport or Bus Stand as per your onward travel schedule. End of tour with unforgettable snow memories and lifelong friendships curated by Aura Thrills."
       }
     ],
     inclusions: [
@@ -3030,7 +3030,7 @@ export const PACKAGES = [
       "24*7 Trip Support & Ground Assistance",
       "First Aid Kit",
       "AC Sleeper Bus Tickets (Delhi – Srinagar – Delhi) included for Ex-Delhi packages",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST (5%) extra applicable",
@@ -3051,7 +3051,7 @@ export const PACKAGES = [
     ],
     importantNotes: [
       "4X4 vehicle for transfers in case of heavy snowfall is not included and can be arranged on-site for an additional fee",
-      "These are fixed departure dates; custom dates can also be personalized via Aura Trills Concierge",
+      "These are fixed departure dates; custom dates can also be personalized via Aura Thrills Concierge",
       "For Christmas & New Year special departures, connect with our concierge team early as slots fill fast",
       "In the case of heavy snowfall, some sightseeing locations may be closed or inaccessible to regular vehicles",
       "Triple Sharing accommodation is standard (₹13,999/-); Double Sharing room available at ₹15,999/- per person"
@@ -3249,7 +3249,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Tour Concludes",
         transit: "Airport Transfer (~90 km | Est. 3 hrs)",
-        description: "After breakfast, check out from the hotel and proceed towards Srinagar. Direct transfer to Srinagar Airport for your onward journey with beautiful lifelong memories of offbeat Kashmir curated by Aura Trills."
+        description: "After breakfast, check out from the hotel and proceed towards Srinagar. Direct transfer to Srinagar Airport for your onward journey with beautiful lifelong memories of offbeat Kashmir curated by Aura Thrills."
       }
     ],
     inclusions: [
@@ -3262,7 +3262,7 @@ export const PACKAGES = [
       "Driver allowance, toll tax, fuel, and parking charges",
       "All sightseeing as mentioned in the itinerary",
       "24/7 travel concierge & ground assistance",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "Flight tickets to and from Srinagar",
@@ -3528,7 +3528,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Departure Day",
         transit: "Hotel Transfer to Leh Kushok Bakula Rimpochee Airport",
-        description: "Enjoy breakfast at the hotel and check out. Our transfer driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your scheduled flight timing. Depart with cherished memories, dramatic photographs, and lifelong friendships from your Himalayan expedition with Aura Trills."
+        description: "Enjoy breakfast at the hotel and check out. Our transfer driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your scheduled flight timing. Depart with cherished memories, dramatic photographs, and lifelong friendships from your Himalayan expedition with Aura Thrills."
       }
     ],
     inclusions: [
@@ -3545,7 +3545,7 @@ export const PACKAGES = [
       "All Inner Line Permits (ILP) and Ladakh Wildlife / Ecology fees",
       "Riding gear provided: standard ISI helmet, Level-2 riding jacket, and knee guards",
       "All road taxes, state entry fees, and parking tolls",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -3571,7 +3571,7 @@ export const PACKAGES = [
       "RE Himalayan 411cc is provided; upgrade to RE Himalayan 450cc available upon request",
       "Valid Driving License (Motorcycle with Gear) is mandatory for riders; photo ID mandatory for all travelers",
       "Day 1 complete acclimatization in Leh is essential to prevent Acute Mountain Sickness (AMS)",
-      "Fixed departure group tour; custom dates and private vehicle departures available via Aura Trills Concierge"
+      "Fixed departure group tour; custom dates and private vehicle departures available via Aura Thrills Concierge"
     ]
   },
   {
@@ -3748,7 +3748,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Departure Day",
         transit: "Hotel Transfer to Leh Kushok Bakula Rimpochee Airport",
-        description: "After breakfast, check out from the hotel. Our driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your flight timing. Depart with unforgettable memories, photographs, and friendships from your Ladakh & Turtuk expedition with Aura Trills."
+        description: "After breakfast, check out from the hotel. Our driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your flight timing. Depart with unforgettable memories, photographs, and friendships from your Ladakh & Turtuk expedition with Aura Thrills."
       }
     ],
     inclusions: [
@@ -3765,7 +3765,7 @@ export const PACKAGES = [
       "All Inner Line Permits (ILP) and Ladakh wildlife / ecology fees",
       "Riding gear provided: standard helmet, Level-2 riding jacket, and knee guards",
       "First Aid Box & all state toll fees",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -3976,7 +3976,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Departure Day",
         transit: "Hotel Transfer to Leh Kushok Bakula Rimpochee Airport",
-        description: "Enjoy breakfast at the hotel and check out. Our driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your flight timing. Conclude the ultimate high-altitude Ladakh & Umling La expedition with Aura Trills."
+        description: "Enjoy breakfast at the hotel and check out. Our driver will drop you at Leh Kushok Bakula Rimpochee Airport as per your flight timing. Conclude the ultimate high-altitude Ladakh & Umling La expedition with Aura Thrills."
       }
     ],
     inclusions: [
@@ -3993,7 +3993,7 @@ export const PACKAGES = [
       "All Inner Line Permits (ILP) including Umling La, Hanle & Tso Moriri permits and ecology fees",
       "Riding gear provided: standard helmet, Level-2 riding jacket, and knee guards",
       "First Aid Box & all state toll fees",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -4020,7 +4020,7 @@ export const PACKAGES = [
       "RE Himalayan 411cc is provided; upgrade to RE Himalayan 450cc available upon request",
       "Valid Driving License (Motorcycle with Gear) is mandatory for riders; photo ID mandatory for all travelers",
       "Day 1 complete acclimatization in Leh is essential to prevent Acute Mountain Sickness (AMS)",
-      "Fixed departure group tour; custom dates and private vehicle departures available via Aura Trills Concierge"
+      "Fixed departure group tour; custom dates and private vehicle departures available via Aura Thrills Concierge"
     ]
   },
   {
@@ -4222,7 +4222,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM. Tour concludes with unforgettable memories, lifelong friends, and a camera full of breathtaking moments from the ultimate Himalayan ride with Aura Trills."
+        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM. Tour concludes with unforgettable memories, lifelong friends, and a camera full of breathtaking moments from the ultimate Himalayan ride with Aura Thrills."
       }
     ],
     inclusions: [
@@ -4239,7 +4239,7 @@ export const PACKAGES = [
       "All Inner Line Permits (ILP) and ecology fees",
       "Riding gear provided: standard helmet, Level-2 riding jacket, and knee pads",
       "First Aid Box & all state toll fees",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -4263,7 +4263,7 @@ export const PACKAGES = [
       "Triple sharing accommodation standard; double sharing room available at ₹2,000 per person extra",
       "RE Himalayan 411cc is provided; upgrade to RE Himalayan 450cc available upon request",
       "Valid Driving License (Motorcycle with Gear) is mandatory for riders; photo ID mandatory for all travelers",
-      "Fixed departure group tour; custom private departures can also be arranged via Aura Trills Concierge"
+      "Fixed departure group tour; custom private departures can also be arranged via Aura Thrills Concierge"
     ]
   },
   {
@@ -4473,7 +4473,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM. Tour concludes with unforgettable memories, lifelong friends, and a camera full of breathtaking moments from the ultimate Leh-Ladakh & Zanskar grand expedition with Aura Trills."
+        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM. Tour concludes with unforgettable memories, lifelong friends, and a camera full of breathtaking moments from the ultimate Leh-Ladakh & Zanskar grand expedition with Aura Thrills."
       }
     ],
     inclusions: [
@@ -4491,7 +4491,7 @@ export const PACKAGES = [
       "All Inner Line Permits (ILP) and ecology fees",
       "Riding gear provided: standard helmet, Level-2 riding jacket, and knee pads",
       "First Aid Box & all state toll fees",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -4515,7 +4515,7 @@ export const PACKAGES = [
       "Triple sharing accommodation standard; double sharing room available at ₹2,000 per person extra",
       "RE Himalayan 411cc is provided; upgrade to RE Himalayan 450cc available upon request",
       "Valid Driving License (Motorcycle with Gear) is mandatory for riders; photo ID mandatory for all travelers",
-      "Fixed departure group tour; custom private departures can also be arranged via Aura Trills Concierge"
+      "Fixed departure group tour; custom private departures can also be arranged via Aura Thrills Concierge"
     ]
   },
   {
@@ -4774,7 +4774,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Departure Day",
         transit: "Volvo Arrival at ISBT Kashmiri Gate, Delhi",
-        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM (subject to traffic conditions). Tour concludes with unforgettable memories, new lifelong friends, and a camera full of breathtaking moments from the ultimate Ladakh backpacking odyssey with Aura Trills."
+        description: "Arrive in Delhi at ISBT Kashmiri Gate around 6–8 AM (subject to traffic conditions). Tour concludes with unforgettable memories, new lifelong friends, and a camera full of breathtaking moments from the ultimate Ladakh backpacking odyssey with Aura Thrills."
       }
     ],
     inclusions: [
@@ -4786,7 +4786,7 @@ export const PACKAGES = [
       "Dedicated experienced Tour Captain (for group size 10+ pax)",
       "24x7 Trip Support & Ground Assistance",
       "First Aid Kit & Emergency Medical Oxygen Cylinder",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% applicable on total package cost",
@@ -5388,7 +5388,7 @@ export const PACKAGES = [
         meals: "No Meal",
         stay: "Tour Concludes",
         transit: "Arrival at Radisson Square, Indore (Early Morning)",
-        description: "Reach Indore at Radisson Square by early morning (06:00 AM – 08:00 AM). End of trip with unforgettable memories, new lifelong friends, and a camera full of stunning moments from the Queen of Satpura with Aura Trills."
+        description: "Reach Indore at Radisson Square by early morning (06:00 AM – 08:00 AM). End of trip with unforgettable memories, new lifelong friends, and a camera full of stunning moments from the Queen of Satpura with Aura Thrills."
       }
     ],
     inclusions: [
@@ -5403,7 +5403,7 @@ export const PACKAGES = [
       "Dedicated experienced Tour Captain (at least 10 Pax required)",
       "24*7 Trip Assistance & Support",
       "First Aid Kit",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "Lunches on both days",
@@ -5551,7 +5551,7 @@ export const PACKAGES = [
         stay: "Hotel at Joshimath / Pipalkoti (Twin / Triple / Quad Sharing)",
         transit: "Altitude: Approx. 1,875 m (6,152 ft) • Drive Distance: Approx. 250 km • Drive Time: 10–12 Hours",
         description:
-          "Morning pickup from Rishikesh by the Aura Trills team (05:00 AM – 06:30 AM / 07:30 AM reporting) and depart along the scenic river valley route: Rishikesh – Devprayag – Rudraprayag – Karnaprayag – Joshimath / Pipalkoti. Witness serene views of the Panch Prayag confluences along the way. Arrive in Joshimath, check in to your stay, explore calm nearby shrines such as Shri Shankaracharya Math and Narsingh Temple, and rest overnight."
+          "Morning pickup from Rishikesh by the Aura Thrills team (05:00 AM – 06:30 AM / 07:30 AM reporting) and depart along the scenic river valley route: Rishikesh – Devprayag – Rudraprayag – Karnaprayag – Joshimath / Pipalkoti. Witness serene views of the Panch Prayag confluences along the way. Arrive in Joshimath, check in to your stay, explore calm nearby shrines such as Shri Shankaracharya Math and Narsingh Temple, and rest overnight."
       },
       {
         day: "Day 02",
@@ -5560,7 +5560,7 @@ export const PACKAGES = [
         stay: "Gulling Top Campsite",
         transit: "Altitude: Approx. 2,800 m (9,186 ft) • Drive: Joshimath to Dhak Village • Trek: Approx. 6 km (4–5 Hours)",
         description:
-          "After morning breakfast in Joshimath, drive to the trek starting point near Dhak Village and receive a short briefing from the Aura Trills trek team. Begin the trek through traditional Garhwali mountain villages, terraced fields, and oak, walnut, pine, and rhododendron forests while taking in impressive views of Dronagiri and Hathi Parvat peaks. Reach the peaceful forest campsite at Gulling Top for an overnight tent stay."
+          "After morning breakfast in Joshimath, drive to the trek starting point near Dhak Village and receive a short briefing from the Aura Thrills trek team. Begin the trek through traditional Garhwali mountain villages, terraced fields, and oak, walnut, pine, and rhododendron forests while taking in impressive views of Dronagiri and Hathi Parvat peaks. Reach the peaceful forest campsite at Gulling Top for an overnight tent stay."
       },
       {
         day: "Day 03",
@@ -5596,7 +5596,7 @@ export const PACKAGES = [
         stay: "Tour Concludes",
         transit: "Drive Distance: Approx. 250 km • Drive Time: 10–12 Hours • Expected Drop: 07:00 PM – 09:00 PM",
         description:
-          "Depart early after breakfast for the scenic return drive through the Alaknanda River valley back to Rishikesh, where the Aura Trills team will drop you (expected arrival around 6:00 PM – 9:00 PM depending on route and traffic conditions)."
+          "Depart early after breakfast for the scenic return drive through the Alaknanda River valley back to Rishikesh, where the Aura Thrills team will drop you (expected arrival around 6:00 PM – 9:00 PM depending on route and traffic conditions)."
       }
     ],
     inclusions: [
@@ -6053,7 +6053,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Tour Concludes",
         transit: "Drive Chatru to Manali (~65 km / 3-4 hrs)",
-        description: "Wake up early in the morning, freshen up, and have breakfast. Check out from Chatru campsite and board vehicles towards Manali via the engineering marvel Atal Tunnel (9.02 km). Arrive back at Manali Mall Road by afternoon (02:00 PM – 04:00 PM). Tour concludes with unforgettable memories, new friendships, and proud achievements from the great Hampta Pass crossover trek with Aura Trills."
+        description: "Wake up early in the morning, freshen up, and have breakfast. Check out from Chatru campsite and board vehicles towards Manali via the engineering marvel Atal Tunnel (9.02 km). Arrive back at Manali Mall Road by afternoon (02:00 PM – 04:00 PM). Tour concludes with unforgettable memories, new friendships, and proud achievements from the great Hampta Pass crossover trek with Aura Thrills."
       }
     ],
     inclusions: [
@@ -6066,7 +6066,7 @@ export const PACKAGES = [
       "Forest permits, wildlife entry fees, and all necessary trekking permissions",
       "Chandratal Lake excursion (14,000 ft) transport included",
       "24*7 Trip Assistance & Support",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "Transportation from home city to Manali and return",
@@ -7002,7 +7002,7 @@ export const PACKAGES = [
       "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1585409677983-0f6c41ca0c3b?auto=format&fit=crop&w=1600&q=90"
     ],
-    shortDescription: "Discover the Land of the Thunder Dragon with Aura Trills's 7 Days & 6 Nights Bhutan Trip! Explore Paro Taktsang Tiger's Nest, Thimphu Valley, and Punakha Dzong.",
+    shortDescription: "Discover the Land of the Thunder Dragon with Aura Thrills's 7 Days & 6 Nights Bhutan Trip! Explore Paro Taktsang Tiger's Nest, Thimphu Valley, and Punakha Dzong.",
     overviewExpanded: "Discover the Land of the Thunder Dragon on an enchanting 7-day expedition into Bhutan. Cross misty Himalayan valleys, witness ancient fortress-monasteries (dzongs), gaze at the snow-capped peaks from Dochula Pass (3,100m) with 108 chortens, and conquer the legendary pilgrimage trek to Tiger's Nest (Paro Taktsang) clinging to a 3,000-foot cliff.",
     route: ["Paro", "Thimphu", "Dochula Pass", "Punakha", "Tiger's Nest"],
     inclusions: [
@@ -7078,7 +7078,7 @@ export const PACKAGES = [
       "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1600&q=90"
     ],
-    shortDescription: "Experience the magic of Bali with Aura Trills's 7 Days & 6 Nights group trip! Explore Ubud, Nusa Penida, Kuta & Uluwatu cliff sunset.",
+    shortDescription: "Experience the magic of Bali with Aura Thrills's 7 Days & 6 Nights group trip! Explore Ubud, Nusa Penida, Kuta & Uluwatu cliff sunset.",
     overviewExpanded: "Experience the magic of Bali across 7 unforgettable days. Explore the cultural haven of Ubud with its emerald rice terraces, sacred monkey forest, and roaring waterfalls. Board a fast boat to Nusa Penida island to photograph the world-famous T-Rex shaped Kelingking Beach, Angel's Billabong, and Broken Beach, followed by surf vibes in Kuta and the sacred Uluwatu clifftop temple fire dance.",
     route: ["Kuta", "Ubud", "Nusa Penida", "Seminyak", "Uluwatu"],
     inclusions: [
@@ -7154,7 +7154,7 @@ export const PACKAGES = [
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90"
     ],
-    shortDescription: "Explore Kazakhstan's vibrant charm with Aura Trills's 6 Days & 5 Nights Almaty Trip! Visit Charyn Canyon, Big Almaty Lake, Medeu & Shymbulak.",
+    shortDescription: "Explore Kazakhstan's vibrant charm with Aura Thrills's 6 Days & 5 Nights Almaty Trip! Visit Charyn Canyon, Big Almaty Lake, Medeu & Shymbulak.",
     overviewExpanded: "Explore Kazakhstan's vibrant alpine charm with a 6-day journey through Almaty. Marvel at the azure waters of Big Almaty Lake set against snow-crested Tien Shan peaks, ride the cable cars of Shymbulak Mountain Resort, explore the breathtaking geological marvel of Charyn Canyon (Central Asia's Grand Canyon), and savor the vibrant culture of Almaty's cosmopolitan avenues.",
     route: ["Almaty City", "Medeu & Shymbulak", "Big Almaty Lake", "Charyn Canyon", "Kok Tobe"],
     inclusions: [
@@ -7456,7 +7456,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Tour Concludes",
         transit: "Shillong to Guwahati Airport (~100 km / 3 hrs)",
-        description: "Breakfast & checkout from hotel. Scenic drive to Guwahati Airport / Railway Station. Trip ends with sweet memories, lifelong friendships, and a mobile gallery full of beautiful captures from the Abode of Clouds with Aura Trills."
+        description: "Breakfast & checkout from hotel. Scenic drive to Guwahati Airport / Railway Station. Trip ends with sweet memories, lifelong friendships, and a mobile gallery full of beautiful captures from the Abode of Clouds with Aura Thrills."
       }
     ],
     inclusions: [
@@ -7468,7 +7468,7 @@ export const PACKAGES = [
       "Dedicated experienced Tour Coordinator",
       "24*7 Trip Support & Ground Assistance",
       "First Aid Kit",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST 5% extra applicable",
@@ -7683,7 +7683,7 @@ export const PACKAGES = [
       "Dedicated Tour Captain and Certified Activity Experts (minimum 10 Pax)",
       "24*7 Trip Assistance & Support",
       "First Aid Kit",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "GST (5%) extra applicable",
@@ -7869,7 +7869,7 @@ export const PACKAGES = [
         meals: "Breakfast",
         stay: "Tour Concludes",
         transit: "Hotel Checkout & Private Car Transfer to Airport / Railway Station",
-        description: "After breakfast, check out from hotel. Private transfer to Goa Airport or Railway Station with wonderful and lifetime memories of Goa spent with your loved ones curated by Aura Trills."
+        description: "After breakfast, check out from hotel. Private transfer to Goa Airport or Railway Station with wonderful and lifetime memories of Goa spent with your loved ones curated by Aura Thrills."
       }
     ],
     inclusions: [
@@ -7880,7 +7880,7 @@ export const PACKAGES = [
       "3 Buffet Breakfasts included at the hotel",
       "1-Hour Sunset Boat Cruise on Mandovi River with live entertainment",
       "24*7 Trip Support & Ground Assistance",
-      "Memories for a lifetime curated by Aura Trills"
+      "Memories for a lifetime curated by Aura Thrills"
     ],
     exclusions: [
       "Airfare, Train Fare, and Travel Insurance",
@@ -8026,7 +8026,7 @@ export const TESTIMONIALS = [
     location: "Pune, Maharashtra",
     trip: "Manali & Solang Valley Group Trip",
     rating: 5,
-    quote: "Hum 6 college friends ne Manali wala package book kiya tha aur sach bolu toh pehli baar bina kisi tension ke trip complete hui. Volvo bus se leke Old Manali ke hotel tak sab time pe mila, aur Atal Tunnel wale din jab thoda traffic laga toh Aura Trills ke coordinator ne khud call karke route adjust karwaya. Budget ke hisab se best trip rahi!"
+    quote: "Hum 6 college friends ne Manali wala package book kiya tha aur sach bolu toh pehli baar bina kisi tension ke trip complete hui. Volvo bus se leke Old Manali ke hotel tak sab time pe mila, aur Atal Tunnel wale din jab thoda traffic laga toh Aura Thrills ke coordinator ne khud call karke route adjust karwaya. Budget ke hisab se best trip rahi!"
   },
   {
     id: 2,
@@ -8035,7 +8035,7 @@ export const TESTIMONIALS = [
     location: "Ahmedabad, Gujarat",
     trip: "Kedarnath & Haridwar Yatra",
     rating: 4.5,
-    quote: "I traveled with my parents for Kedarnath and was honestly worried about the trek and stay near Sonprayag. Aura Trills planned the halts really well with clean rooms, hot water, and warm breakfast before our early morning climb. Whenever we had doubts on WhatsApp during the yatra, their team replied within minutes. My parents came back super happy."
+    quote: "I traveled with my parents for Kedarnath and was honestly worried about the trek and stay near Sonprayag. Aura Thrills planned the halts really well with clean rooms, hot water, and warm breakfast before our early morning climb. Whenever we had doubts on WhatsApp during the yatra, their team replied within minutes. My parents came back super happy."
   },
   {
     id: 3,
@@ -8044,7 +8044,7 @@ export const TESTIMONIALS = [
     location: "Delhi NCR",
     trip: "Spiti Valley Road Expedition",
     rating: 5,
-    quote: "Spiti Valley ka plan hum 3 mahine se bana rahe the par road conditions aur homestay ka samajh nahi aa raha tha. Aura Trills ne Kaza, Key Monastery aur Chandratal camp sab itna smoothly arrange kar diya ki hume sirf views enjoy karne pade. Driver bhaiya local the toh har chhote dhabe aur photo spot pe le gaye. Totally paisa vasool experience."
+    quote: "Spiti Valley ka plan hum 3 mahine se bana rahe the par road conditions aur homestay ka samajh nahi aa raha tha. Aura Thrills ne Kaza, Key Monastery aur Chandratal camp sab itna smoothly arrange kar diya ki hume sirf views enjoy karne pade. Driver bhaiya local the toh har chhote dhabe aur photo spot pe le gaye. Totally paisa vasool experience."
   },
   {
     id: 4,
@@ -8053,7 +8053,7 @@ export const TESTIMONIALS = [
     location: "Bengaluru, Karnataka",
     trip: "Kerala — Munnar & Alleppey",
     rating: 4,
-    quote: "Booked a 5-day Kerala trip with my cousins through Aura Trills. Loved that they didn't pack too many rushed spots into one day—we actually got time to sit by the Munnar tea gardens and enjoy a quiet houseboat evening in Alleppey. Cab driver politeness and hotel check-ins were handled smoothly without us following up once."
+    quote: "Booked a 5-day Kerala trip with my cousins through Aura Thrills. Loved that they didn't pack too many rushed spots into one day—we actually got time to sit by the Munnar tea gardens and enjoy a quiet houseboat evening in Alleppey. Cab driver politeness and hotel check-ins were handled smoothly without us following up once."
   },
   {
     id: 5,
@@ -8062,7 +8062,7 @@ export const TESTIMONIALS = [
     location: "Lucknow, Uttar Pradesh",
     trip: "Kuari Pass Winter Trek",
     rating: 4.5,
-    quote: "Mera first Himalayan snow trek tha isliye thoda nervous tha ki gear aur camp kaisa hoga. Trek leader ne base camp se hi har step guide kiya, garam khana aur sleeping bags bhi bilkul clean mile. Summit morning pe jo snow mountains dikhe uske liye words kam pad jayenge. Aura Trills ki team ne return bus booking tak help ki."
+    quote: "Mera first Himalayan snow trek tha isliye thoda nervous tha ki gear aur camp kaisa hoga. Trek leader ne base camp se hi har step guide kiya, garam khana aur sleeping bags bhi bilkul clean mile. Summit morning pe jo snow mountains dikhe uske liye words kam pad jayenge. Aura Thrills ki team ne return bus booking tak help ki."
   },
   {
     id: 6,
@@ -8071,7 +8071,7 @@ export const TESTIMONIALS = [
     location: "Nagpur, Maharashtra",
     trip: "Goa Friends Escape",
     rating: 3.5,
-    quote: "College farewell trip ke liye Goa jana tha aur hum 9 log the, toh budget sabse bada concern tha. Aura Trills ne North Goa beach ke paas stay aur scooty rentals achhe rate me arrange kar diye. Pehle din room ka AC slow tha aur check-in me thoda wait laga, par call karne par team ne 1 ghante me room shift karwa diya—overall helpful support raha."
+    quote: "College farewell trip ke liye Goa jana tha aur hum 9 log the, toh budget sabse bada concern tha. Aura Thrills ne North Goa beach ke paas stay aur scooty rentals achhe rate me arrange kar diye. Pehle din room ka AC slow tha aur check-in me thoda wait laga, par call karne par team ne 1 ghante me room shift karwa diya—overall helpful support raha."
   },
   {
     id: 7,

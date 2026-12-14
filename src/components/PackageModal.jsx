@@ -224,7 +224,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
 
     // Cancellation policy
     const rawCancellationPolicy = packageItem.cancellationPolicy || [
-      { timing: 'More than 30 Days before departure', refund: '90% Refund', note: 'Or 100% Aura Trills Expedition Voucher valid for 12 months' },
+      { timing: 'More than 30 Days before departure', refund: '90% Refund', note: 'Or 100% Aura Thrills Expedition Voucher valid for 12 months' },
       { timing: '21 to 30 Days before departure', refund: '75% Refund', note: 'Direct refund to source payment method within 5-7 working days' },
       { timing: '11 to 20 Days before departure', refund: '50% Refund', note: 'Standard processing deduction applies' },
       { timing: '0 to 10 Days before departure', refund: 'Non-refundable', note: 'Due to advance fleet and high-camp blocking' }
@@ -311,7 +311,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
   // Handle WhatsApp direct enquiry (single clean package line)
   const handleWhatsAppInquiry = () => {
     const text = encodeURIComponent(
-      `Hello Aura Trills! I want to talk with you regarding the *${packageItem.name}* package.`
+      `Hello Aura Thrills! I want to talk with you regarding the *${packageItem.name}* package.`
     );
     window.open(`https://wa.me/918446345207?text=${text}`, '_blank');
   };

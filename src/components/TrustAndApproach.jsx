@@ -49,7 +49,7 @@ export default function TrustAndApproach({ onOpenPlanner }) {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-emerald-900/10 bg-slate-900 aspect-[4/3] sm:aspect-[16/11]">
                 <img
                   src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=85"
-                  alt="Young travelers camping in the Himalayas with Aura Trills"
+                  alt="Young travelers camping in the Himalayas with Aura Thrills"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
@@ -143,7 +143,7 @@ export default function TrustAndApproach({ onOpenPlanner }) {
             {/* Action CTA Row */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href="https://wa.me/918446345207?text=Hello%20Aura%20Trills,%20I%20want%20to%20plan%20a%20safe%20and%20memorable%20Himalayan%20trip%20with%20your%20team."
+                href="https://wa.me/918446345207?text=Hello%20Aura%20Thrills,%20I%20want%20to%20plan%20a%20safe%20and%20memorable%20Himalayan%20trip%20with%20your%20team."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:-translate-y-0.5 flex items-center gap-2"

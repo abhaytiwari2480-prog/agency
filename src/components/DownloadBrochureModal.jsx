@@ -78,7 +78,7 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
       >
         {!submitted ? (
           <div>
-            {/* Dark Navy Header Banner (Aura Trills palette, Screenshot-2 compact format) */}
+            {/* Dark Navy Header Banner (Aura Thrills palette, Screenshot-2 compact format) */}
             <div className="relative bg-[#10192A] text-white px-6 pt-7 pb-6 text-center border-b-2 border-sky-500">
               <button
                 onClick={onClose}
@@ -214,7 +214,7 @@ export default function DownloadBrochureModal({ packageItem, isOpen, onClose }) 
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
               <a
                 href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                  `Hello Aura Trills! Please share the itinerary PDF for *${packageItem.name}* (${submittedInfo?.peopleCount} Person(s)).`
+                  `Hello Aura Thrills! Please share the itinerary PDF for *${packageItem.name}* (${submittedInfo?.peopleCount} Person(s)).`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

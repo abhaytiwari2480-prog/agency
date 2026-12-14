@@ -1,5 +1,5 @@
 /**
- * Aura Trills — Live Google Sheets / Excel Auto-Sync Webhook
+ * Aura Thrills — Live Google Sheets / Excel Auto-Sync Webhook
  *
  * SETUP (1 Minute):
  * 1. Open https://sheets.new (creates a new Google Sheet, downloadable as .xlsx anytime).

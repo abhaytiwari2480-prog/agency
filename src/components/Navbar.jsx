@@ -54,7 +54,7 @@ export default function Navbar({
             : 'shadow-[0_6px_24px_rgba(15,23,42,0.06)]'
         }`}
       >
-        {/* LEFT: Brand Logo (AURA TRILLS - Crisp Circular Crest & Balanced Wordmark) */}
+        {/* LEFT: Brand Logo (AURA THRILLS - Crisp Circular Crest & Balanced Wordmark) */}
         <div
           onClick={() => scrollTo('hero')}
           className={`cursor-pointer group flex items-center space-x-3 transition-all duration-700 ${
@@ -64,7 +64,7 @@ export default function Navbar({
           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-2xs p-1.5 border shrink-0 bg-white border-black">
             <img
               src="/aura-trills-emblem.png"
-              alt="Aura Trills Logo"
+              alt="Aura Thrills Logo"
               className="w-full h-full object-contain"
             />
           </div>
@@ -73,7 +73,7 @@ export default function Navbar({
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               className="text-base sm:text-xl font-bold tracking-[0.12em] uppercase text-[#070B14] drop-shadow-[0_1px_0_rgba(15,23,42,0.05)]"
             >
-              AURA TRILLS
+              AURA THRILLS
             </span>
           </div>
         </div>

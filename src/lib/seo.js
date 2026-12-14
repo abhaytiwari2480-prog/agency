@@ -1,10 +1,10 @@
 export const SITE_URL = 'https://aura-trills.vercel.app';
 
 export const DEFAULT_TITLE =
-  'Aura Trills | Student Travel Marketplace & Affordable College Trips in India';
+  'Aura Thrills | Student Travel Marketplace & Affordable College Trips in India';
 
 export const DEFAULT_DESCRIPTION =
-  'Aura Trills is a trusted student travel agency and student travel marketplace connecting college students with verified operators for affordable student trips, college trips in India, trekking packages, and budget travel packages.';
+  'Aura Thrills is a trusted student travel agency and student travel marketplace connecting college students with verified operators for affordable student trips, college trips in India, trekking packages, and budget travel packages.';
 
 export const DEFAULT_IMAGE = `${SITE_URL}/hero-manali-new.jpg`;
 
@@ -15,27 +15,27 @@ const SECTION_SEO = {
     canonical: `${SITE_URL}/`,
   },
   packages: {
-    title: 'Budget Travel Packages & Affordable Student Trips | Aura Trills',
+    title: 'Budget Travel Packages & Affordable Student Trips | Aura Thrills',
     description:
-      'Explore affordable student trips, college trips in India, and budget travel packages across Manali, Spiti, Ladakh, Goa, and Kerala on the Aura Trills student travel marketplace.',
+      'Explore affordable student trips, college trips in India, and budget travel packages across Manali, Spiti, Ladakh, Goa, and Kerala on the Aura Thrills student travel marketplace.',
     canonical: `${SITE_URL}/`,
   },
   'treks-camping': {
-    title: 'Trekking Packages & Himalayan Student Camps | Aura Trills',
+    title: 'Trekking Packages & Himalayan Student Camps | Aura Thrills',
     description:
-      'Discover guided Himalayan trekking packages and college camping adventures including Hampta Pass, Kedarkantha, Chopta Tungnath, and Triund via Aura Trills.',
+      'Discover guided Himalayan trekking packages and college camping adventures including Hampta Pass, Kedarkantha, Chopta Tungnath, and Triund via Aura Thrills.',
     canonical: `${SITE_URL}/`,
   },
   about: {
-    title: 'Student Trip Memories & Himalayan Adventures | Aura Trills',
+    title: 'Student Trip Memories & Himalayan Adventures | Aura Thrills',
     description:
-      'Browse real student travel moments and Himalayan expeditions organized through Aura Trills and trusted partner agencies across India.',
+      'Browse real student travel moments and Himalayan expeditions organized through Aura Thrills and trusted partner agencies across India.',
     canonical: `${SITE_URL}/`,
   },
   feedback: {
-    title: 'Student Reviews & College Trip Stories | Aura Trills',
+    title: 'Student Reviews & College Trip Stories | Aura Thrills',
     description:
-      'Read honest experiences from Indian college students and travelers who explored India with affordable student trips and trekking packages from Aura Trills.',
+      'Read honest experiences from Indian college students and travelers who explored India with affordable student trips and trekking packages from Aura Thrills.',
     canonical: `${SITE_URL}/`,
   },
 };
@@ -92,12 +92,12 @@ export function buildSeoPayload({
       : '';
     const title = `${selectedPackage.name}${
       selectedPackage.duration ? ` (${selectedPackage.duration})` : ''
-    } | Aura Trills`;
+    } | Aura Thrills`;
     const baseDesc =
       selectedPackage.shortDescription ||
       selectedPackage.tagline ||
-      `Book ${selectedPackage.name} college & student trip package with Aura Trills.`;
-    const suffix = priceText ? ` ${priceText} per person on Aura Trills.` : '';
+      `Book ${selectedPackage.name} college & student trip package with Aura Thrills.`;
+    const suffix = priceText ? ` ${priceText} per person on Aura Thrills.` : '';
     return {
       title,
       description: truncateDescription(`${baseDesc}${suffix}`),
@@ -114,14 +114,14 @@ export function buildSeoPayload({
         `${selectedDestination.name} ${selectedDestination.headline || ''}`
       );
     const label = isTrek ? 'Trekking Packages' : 'Affordable Student Trips & Packages';
-    const title = `${selectedDestination.name} ${label} | Aura Trills`;
+    const title = `${selectedDestination.name} ${label} | Aura Thrills`;
     const priceText = selectedDestination.startingPriceINR
       ? ` Starting ₹${Number(selectedDestination.startingPriceINR).toLocaleString('en-IN')}.`
       : '';
     const descSource =
       selectedDestination.tagline ||
       selectedDestination.description ||
-      `Explore ${selectedDestination.name} college trips and budget travel packages with Aura Trills.`;
+      `Explore ${selectedDestination.name} college trips and budget travel packages with Aura Thrills.`;
     return {
       title,
       description: truncateDescription(`${descSource}${priceText}`),
@@ -133,7 +133,7 @@ export function buildSeoPayload({
 
   if (selectedArticle) {
     return {
-      title: `${selectedArticle.title} | Aura Trills Journal`,
+      title: `${selectedArticle.title} | Aura Thrills Journal`,
       description: truncateDescription(selectedArticle.subtitle || DEFAULT_DESCRIPTION),
       canonical: `${SITE_URL}/`,
       image: toAbsoluteUrl(selectedArticle.image),

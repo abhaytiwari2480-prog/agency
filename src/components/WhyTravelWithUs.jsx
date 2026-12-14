@@ -15,7 +15,7 @@ export default function WhyTravelWithUs({ onOpenPlanner }) {
     {
       id: 'student-community',
       title: 'Nagpur’s Own Student Travel Community.',
-      description: 'Born out of a passionate student community in Nagpur, Aura Trills connects college travelers & young explorers across India for safe, unforgettable group & custom expeditions.',
+      description: 'Born out of a passionate student community in Nagpur, Aura Thrills connects college travelers & young explorers across India for safe, unforgettable group & custom expeditions.',
       icon: Users,
     },
     {
@@ -67,7 +67,7 @@ export default function WhyTravelWithUs({ onOpenPlanner }) {
             <span>NAGPUR'S STUDENT TRAVEL PLATFORM</span>
           </div>
           <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#1E293B] tracking-tight leading-tight">
-            Why Travel With Aura Trills?
+            Why Travel With Aura Thrills?
           </h2>
           <p className="mt-2.5 sm:mt-3 text-slate-500 text-xs sm:text-base font-normal leading-relaxed">
             India’s trusted student community platform: we strictly analyze & partner with verified agencies to end fraud & price confusion — and give <span className="font-semibold text-slate-700">50% of our commission back to students</span> as an instant discount.
@@ -105,7 +105,7 @@ export default function WhyTravelWithUs({ onOpenPlanner }) {
               <div className="relative overflow-hidden rounded-2xl bg-slate-200 border border-slate-200/80 shadow-[0_10px_28px_rgba(15,23,42,0.08)] aspect-[4/5]">
                 <img
                   src="/aura-trills-bike-expedition.jpg"
-                  alt="Aura Trills Himalayan Bike and Trek Expeditions"
+                  alt="Aura Thrills Himalayan Bike and Trek Expeditions"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
                   loading="lazy"
                 />

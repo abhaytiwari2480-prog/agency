@@ -14,14 +14,14 @@ class RootErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('[AuraTrills] Render error caught:', error, errorInfo);
+    console.error('[AuraThrills] Render error caught:', error, errorInfo);
   }
 
   render() {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-white text-slate-900 text-center">
-          <h1 className="text-xl font-bold mb-2">Aura Trills</h1>
+          <h1 className="text-xl font-bold mb-2">Aura Thrills</h1>
           <p className="text-sm text-slate-600 mb-4">Something went wrong loading this view.</p>
           <button
             type="button"

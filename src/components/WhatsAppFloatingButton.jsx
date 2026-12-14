@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function WhatsAppFloatingButton({ phoneNumber = "918446345207", defaultMessage = "Hello Aura Trills! I am exploring your website and want to plan a trip. Please share your package options and details." }) {
+export default function WhatsAppFloatingButton({ phoneNumber = "918446345207", defaultMessage = "Hello Aura Thrills! I am exploring your website and want to plan a trip. Please share your package options and details." }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
@@ -24,7 +24,7 @@ export default function WhatsAppFloatingButton({ phoneNumber = "918446345207", d
         onMouseLeave={() => setIsHovered(false)}
         className="group relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 cursor-pointer whatsapp-glow"
         aria-label="Direct WhatsApp Concierge Chat"
-        title="Chat with Aura Trills Concierge on WhatsApp"
+        title="Chat with Aura Thrills Concierge on WhatsApp"
       >
         {/* Subtle Radar Ripple Rings */}
         <span className="absolute -inset-1 rounded-full bg-[#25D366]/40 animate-ping pointer-events-none"></span>

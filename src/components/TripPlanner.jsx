@@ -558,7 +558,7 @@ export default function TripPlanner({ initialStyle = '', currency = 'INR' }) {
                   Plan Another Journey
                 </button>
                 <a
-                  href="https://wa.me/918446345207?text=Hello%20Aura%20Trills%20Concierge%2C%20I%20have%20submitted%20my%20custom%20trip%20planning%20request"
+                  href="https://wa.me/918446345207?text=Hello%20Aura%20Thrills%20Concierge%2C%20I%20have%20submitted%20my%20custom%20trip%20planning%20request"
                   target="_blank"
                   rel="noreferrer"
                   className="py-3 px-8 rounded-md bg-[var(--theme-gold)] text-[var(--theme-primary-dark)] font-semibold text-xs uppercase tracking-[0.2em] hover:bg-[var(--theme-gold-light)] transition-all shadow-lg"

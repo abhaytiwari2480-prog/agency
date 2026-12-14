@@ -126,7 +126,7 @@ export default function Destinations({ onSelectPackage, onOpenPlanner }) {
                   <div className="grid grid-cols-2 gap-2.5 w-full">
                     <a
                       href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                        `Hello Aura Trills, I would like to enquire about ${placeName} (${pkg.duration}).`
+                        `Hello Aura Thrills, I would like to enquire about ${placeName} (${pkg.duration}).`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

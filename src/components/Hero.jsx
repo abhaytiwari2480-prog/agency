@@ -192,7 +192,7 @@ export default function Hero() {
                 <h1 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-wide text-white drop-shadow-sm leading-none">
                   {currentScene.title}
                   <span className="sr-only">
-                    {' '}— Aura Trills Student Travel Marketplace &amp; Affordable College Trips in India
+                    {' '}— Aura Thrills Student Travel Marketplace &amp; Affordable College Trips in India
                   </span>
                 </h1>
                 <div className="flex items-center gap-1.5 md:gap-2">

@@ -194,7 +194,7 @@ export default function DestinationModal({
                       <div className="grid grid-cols-2 gap-2">
                         {/* Enquire Button - Directly opens WhatsApp to 8446345207 */}
                         <a
-                          href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Trills, I would like to enquire about ${pkg.name} (${pkg.duration}).`)}`}
+                          href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Thrills, I would like to enquire about ${pkg.name} (${pkg.duration}).`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="py-2.5 px-2 rounded-xl border border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center justify-center text-center shadow-sm"
@@ -241,7 +241,7 @@ export default function DestinationModal({
                   </p>
                   <div className="pt-2 flex flex-wrap gap-2.5">
                     <a
-                      href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Trills! I want to enquire about ${destination.name} packages for family, group, or student travel.`)}`}
+                      href={`https://wa.me/918446345207?text=${encodeURIComponent(`Hello Aura Thrills! I want to enquire about ${destination.name} packages for family, group, or student travel.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"

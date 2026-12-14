@@ -47,7 +47,7 @@ export default function LoginModal({ isOpen, onClose }) {
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-serif text-2xl font-bold text-[#0F172A]">Welcome to Aura Trills</h3>
+            <h3 className="font-serif text-2xl font-bold text-[#0F172A]">Welcome to Aura Thrills</h3>
             <p className="text-sm text-slate-600">Logged in successfully. Redirecting you to your concierge portal...</p>
           </div>
         ) : (

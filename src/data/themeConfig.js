@@ -1,4 +1,4 @@
-// AURA TRILLS LUXURY COLOR THEMES SPECIFICATION
+// AURA THRILLS LUXURY COLOR THEMES SPECIFICATION
 // Curated for bright, luminous luxury with champagne gold accents and deep slate navy contrast
 // (NO heavy red/maroon; warm ivory, pure whites, champagne gold, and deep midnight slate)
 

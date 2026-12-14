@@ -28,7 +28,7 @@ export default function TravelJournal({ onSelectArticle }) {
 
           <div className="text-xs uppercase tracking-[0.2em] text-[var(--theme-gold)] font-semibold flex items-center gap-2">
             <BookOpen className="w-4 h-4" />
-            <span>Curated by Aura Trills Editorial Board</span>
+            <span>Curated by Aura Thrills Editorial Board</span>
           </div>
         </div>
 

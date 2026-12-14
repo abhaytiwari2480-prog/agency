@@ -152,7 +152,7 @@ export default function TripMemoriesMarquee() {
         {/* Label Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-[var(--theme-border-gold)] text-[var(--theme-gold)] text-[10px] uppercase tracking-[0.22em] font-semibold mb-2">
           <Camera className="w-3.5 h-3.5" />
-          <span>AURA TRILLS TRIP MEMORIES & REAL GROUPS</span>
+          <span>AURA THRILLS TRIP MEMORIES & REAL GROUPS</span>
         </div>
 
         {/* Section Title */}
@@ -260,7 +260,7 @@ export default function TripMemoriesMarquee() {
               </p>
 
               <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
-                <span>Verified Aura Trills Group Journey</span>
+                <span>Verified Aura Thrills Group Journey</span>
                 <span className="text-[var(--theme-gold)] font-medium flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Unfiltered Real Memory</span>

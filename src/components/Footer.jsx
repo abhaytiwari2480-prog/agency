@@ -11,7 +11,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
             <div className="w-11 h-11 rounded-full border border-black overflow-hidden flex items-center justify-center bg-white shadow-sm p-1.5 shrink-0">
               <img
                 src="/aura-trills-emblem.png"
-                alt="Aura Trills Logo"
+                alt="Aura Thrills Logo"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -20,7 +20,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 className="tracking-[0.12em] text-lg sm:text-xl font-bold uppercase text-[#070B14]"
               >
-                AURA TRILLS
+                AURA THRILLS
               </span>
               <span className="text-[8px] tracking-[0.24em] uppercase text-[#7A1E2E] font-bold mt-1">
                 CURATED EXPEDITIONS
@@ -107,7 +107,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
               <li>
                 <a
                   href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                    'Hello Aura Trills! I am exploring your website and want to plan a trip.'
+                    'Hello Aura Thrills! I am exploring your website and want to plan a trip.'
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -123,7 +123,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
 
         {/* Clean Minimal Bottom Copyright */}
         <div className="text-center text-xs text-slate-500">
-          © 2026 Aura Trills. All rights reserved.
+          © 2026 Aura Thrills. All rights reserved.
         </div>
       </div>
     </footer>
