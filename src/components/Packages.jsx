@@ -140,7 +140,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                   College &amp; Student Exclusive
                 </span>
                 <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
-                  Get Extra Student Discount
+                  Get Extra Student Discount Up to ₹5,000
                 </h2>
               </div>
             </div>
