@@ -808,7 +808,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Delhi"],
-    image: "/pkg-manali.jpg",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings.",
     overviewExpanded: "Discover the mesmerizing beauty of Manali and Kasol on an unforgettable trip. Manali, nestled amidst the majestic Himalayas, boasts snow-capped peaks, lush valleys, and gushing rivers. Adventure enthusiasts can enjoy thrilling activities like skiing, zip line, paragliding, and rafting, while spiritual seekers can explore ancient temples and find solace in the tranquil surroundings. Don't miss the vibrant local markets, offering a blend of traditional handicrafts and delectable local cuisine. Overall, a trip to Manali and Kasol is a unique and unforgettable experience that will leave you with memories to last a lifetime.",
     departureHubs: [
@@ -1010,9 +1010,9 @@ export const PACKAGES = [
     tags: ["Weekend Trips", "Group Trips", "Winter Trips"],
     datesPreview: "03 Nov, 06 Nov, 07 Nov +10 more",
     route: ["Delhi", "Manali", "Atal Tunnel", "Sissu", "Solang Valley", "Kullu", "Kasol", "Manikaran", "Jibhi", "Aut", "Delhi"],
-    image: "/pkg-manali.jpg",
+    image: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "/pkg-manali.jpg",
+      "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -2861,9 +2861,9 @@ export const PACKAGES = [
       "Drung Waterfall",
       "Srinagar"
     ],
-    image: "/pkg-kashmir.jpg",
+    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "/pkg-kashmir.jpg",
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
@@ -3089,9 +3089,9 @@ export const PACKAGES = [
       "ABC Valley (Aru, Betaab, Chandanwari)",
       "Srinagar"
     ],
-    image: "/pkg-kashmir.jpg",
+    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "/pkg-kashmir.jpg",
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1600&q=90"
@@ -3302,9 +3302,9 @@ export const PACKAGES = [
     badge: "1 Trip",
     tags: ["Group Trips", "Adventure Trips"],
     startingCity: "Leh",
-    image: "/ladakh.jpg",
+    image: "/ladakh-pangong.png",
     gallery: [
-      "/ladakh.jpg",
+      "/ladakh-pangong.png",
       "/ladakh.jpg",
       "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=90"
     ],
@@ -4845,9 +4845,9 @@ export const PACKAGES = [
       "Gangaur & Ambrai Ghat",
       "Udaipur Departure"
     ],
-    image: "/pkg-udaipur.jpg",
+    image: "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "/pkg-udaipur.jpg",
+      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1592635196078-9fe3d54f2377?auto=format&fit=crop&w=1600&q=90"
@@ -5049,9 +5049,9 @@ export const PACKAGES = [
       "Lake Pichola & Ghats",
       "Udaipur Departure"
     ],
-    image: "/pkg-udaipur.jpg",
+    image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
     gallery: [
-      "/pkg-udaipur.jpg",
+      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1588096344356-9a29a008c267?auto=format&fit=crop&w=1600&q=90",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=90"
@@ -6110,7 +6110,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Kochi", "Munnar", "Thekkady", "Alleppey", "Kochi"],
-    image: "/pkg-kerala.jpg",
+    image: "/kerala-new.jpg",
     shortDescription: "A Kerala Trip (4N/5D) usually begins in Cochin (Kochi), a vibrant city known for its colonial charm, Chinese fishing nets, churches, and cultural heritage. From here, the journey moves towards the beautiful hill station of Munnar, famous for tea plantations, misty mountains, waterfalls, and cool weather. Next, travellers explore Thekkady, home to the famous Periyar Wildlife Sanctuary, spice plantations, and forest experiences. The trip then continues to Alleppey (Alappuzha), where the famous backwaters and houseboat cruises offer a magical experience of Kerala’s natural beauty. This Kerala Trip Package gives you the perfect combination of hills, wildlife, backwaters, and beaches in just 5 days, making it one of the most popular Kerala Tour Packages in India.",
     overviewExpanded: "Why Plan a Kerala Trip?\nA Kerala Trip is perfect for travellers who want relaxation, natural beauty, and cultural experiences all in one journey. Unlike fast-paced city tours, Kerala offers a calm and refreshing environment surrounded by greenery and water bodies. One of the main reasons travellers choose Kerala Tour Packages is the diversity of experiences. In a single trip, you can walk through tea gardens, enjoy wildlife safaris, cruise in traditional houseboats, relax at beaches, and experience authentic Ayurvedic wellness.\n\nWhy Visit Munnar?\nMunnar is one of the most beautiful hill stations included in every Kerala Trip Package. Located in the Western Ghats, it is famous for endless tea plantations, mist-covered hills, waterfalls, and cool weather. Key attractions include Tea Gardens and Tea Museum, Mattupetty Dam, Echo Point, Kundala Lake, and Attukal Waterfalls.\n\nWhy Visit Thekkady?\nThekkady is known for its wildlife, spice plantations, and forest experiences. It is home to the famous Periyar Wildlife Sanctuary, where travellers can enjoy boat rides and spot elephants, deer, and exotic birds. Popular experiences include Periyar Lake boat safari, spice plantation tours, bamboo rafting, and nature walks.\n\nWhy Visit Alleppey?\nAlleppey (Alappuzha) is the most iconic destination in Kerala and a must-visit in every Kerala Trip Package. It is famous for its peaceful backwaters, traditional houseboats, and scenic village life. A houseboat experience in Alleppey is the highlight of any Kerala Trip, offering pure relaxation and unforgettable memories.",
     departureHubs: [
@@ -6300,7 +6300,7 @@ export const PACKAGES = [
     difficulty: "Easy–Moderate",
     groupSize: "15–20 Travelers",
     route: ["Kochi", "Munnar", "Thekkady", "Alleppey", "Varkala", "Kanniyakumari"],
-    image: "/pkg-kerala.jpg",
+    image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "A Kerala Trip (6N/7D) begins in Cochin (Kochi), moves through the lush tea gardens of Munnar, wildlife in Thekkady, iconic backwaters and houseboat cruise in Alleppey, the breathtaking cliffs of Varkala, Jatayu Earth Center, and concludes with the majestic Padmanabhaswamy Temple, Kanyakumari's southernmost tip, and Kovalam beaches.",
     overviewExpanded: "Why Plan a Kerala Trip?\nA Kerala Trip is not just a holiday, it is a journey through nature, culture, and relaxation. From mountains to oceans, Kerala offers a unique combination of landscapes that are hard to find anywhere else in India. One of the main reasons travellers choose Kerala Tour Packages is the variety of experiences. In a single trip, you can walk through tea gardens, enjoy wildlife safaris, cruise through backwaters, relax on beaches, and experience traditional Ayurvedic therapies.\n\nWhy Visit Munnar?\nMunnar is one of the most important highlights of every Kerala Trip Package. Located in the Western Ghats, it is famous for its lush tea estates, misty hills, waterfalls, and pleasant weather. Top attractions include Tea Gardens & Tea Museum, Mattupetty Dam, Echo Point, Kundala Lake, and Attukal Waterfalls.\n\nWhy Visit Thekkady?\nThekkady is known for its wildlife, spice plantations, and natural forest beauty. It is home to the famous Periyar Wildlife Sanctuary. Key experiences include Periyar Lake boat safari, spice plantation tours, and Kalaripayattu martial arts.\n\nWhy Visit Alleppey?\nAlleppey is the heart of Kerala's backwaters and a must-visit destination. Known for its serene canals, coconut trees, and traditional houseboats, a houseboat stay is one of the most memorable parts of a Kerala Trip.\n\nWhy Visit Kovalam & Varkala?\nThe beach destinations of Kovalam and Varkala add the perfect ending to your God's Own Kerala Tour Package. These beaches are known for golden sands, cliffside cafes, dramatic sunsets, and relaxing seaside vibes. This coastal experience completes your Kerala Trip with Family or Friends perfectly.",
     departureHubs: [
@@ -6595,7 +6595,7 @@ export const PACKAGES = [
     rating: 4.99,
     reviewsCount: 165,
     badge: "Grand Continental",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1600&q=90",
     shortDescription: "Private vintage Riva boat across Lake Como, Glacier Express Excellence Class over the Swiss Alps, and private Venetian palazzos.",
     inclusions: [
       "9 nights in iconic 5-star grand properties (Passalacqua, Badrutt's Palace, The Chedi)",
