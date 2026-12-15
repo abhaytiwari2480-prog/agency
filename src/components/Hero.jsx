@@ -26,7 +26,8 @@ const HERO_SCENES = [
     showButton: true,
     image: '/hero-kerala-new.jpg',
     mobileBackdrop: '/hero-green-hill-standing.jpg',
-    caption: 'Lush aerial coconut palm groves and tranquil emerald backwaters of God’s Own Country'
+    objectPosition: '50% 65%',
+    caption: 'Sunlit Varkala coastal cliffs, coconut palm groves, beachside cafes, and Arabian Sea waves in Kerala'
   },
   {
     id: 'europe',
@@ -182,6 +183,7 @@ export default function Hero() {
                       decoding={idx === 0 ? 'sync' : 'async'}
                       fetchPriority={idx === 0 ? 'high' : 'low'}
                       sizes="(max-width: 767px) 512px, 860px"
+                      style={scene.objectPosition ? { objectPosition: scene.objectPosition } : undefined}
                       className="w-full h-full object-cover object-center"
                     />
                   </div>
