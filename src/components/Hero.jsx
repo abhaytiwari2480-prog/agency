@@ -50,11 +50,17 @@ const HERO_SCENES = [
 ];
 
 export default function Hero() {
-  const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [activeSceneIndex, setActiveSceneIndex] = useState(1); // Start with Switzerland for 5s on initial open
   const [dragOffsetX, setDragOffsetX] = useState(0);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const heroContainerRef = useRef(null);
   const touchStartRef = useRef({ x: 0, y: 0, active: false });
+  const isFirstCycleRef = useRef(true);
+
+  const selectScene = (targetIndex) => {
+    isFirstCycleRef.current = false;
+    setActiveSceneIndex(targetIndex);
+  };
 
   const handleTouchStart = (e) => {
     if (!e.touches || e.touches.length === 0) return;
@@ -78,8 +84,10 @@ export default function Hero() {
     if (!touchStartRef.current.active) return;
     touchStartRef.current.active = false;
     if (dragOffsetX <= -35) {
+      isFirstCycleRef.current = false;
       setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
     } else if (dragOffsetX >= 35) {
+      isFirstCycleRef.current = false;
       setActiveSceneIndex((prev) => (prev - 1 + HERO_SCENES.length) % HERO_SCENES.length);
     }
     setDragOffsetX(0);
@@ -100,7 +108,11 @@ export default function Hero() {
   // Preload only the NEXT single slide 1200ms after first paint/slide to keep startup super fast
   useEffect(() => {
     const nextTimer = setTimeout(() => {
-      const nextScene = HERO_SCENES[(activeSceneIndex + 1) % HERO_SCENES.length];
+      const nextIdx =
+        isFirstCycleRef.current && activeSceneIndex === 1
+          ? 0
+          : (activeSceneIndex + 1) % HERO_SCENES.length;
+      const nextScene = HERO_SCENES[nextIdx];
       const img = new window.Image();
       img.src = nextScene.image;
       if (nextScene.mobileBackdrop) {
@@ -111,12 +123,20 @@ export default function Hero() {
     return () => clearTimeout(nextTimer);
   }, [activeSceneIndex]);
 
-  // Automatically slide hero scenes every 3 seconds while visible in viewport
+  // First-time load: show Switzerland for 5s, then transition to Manali and advance every 3s thereafter
   useEffect(() => {
     if (!isHeroVisible) return;
+    const isInitialSwitzerland = isFirstCycleRef.current && activeSceneIndex === 1;
+    const delayMs = isInitialSwitzerland ? 5000 : 3000;
     const slideTimer = setTimeout(() => {
-      setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
-    }, 3000);
+      if (isInitialSwitzerland) {
+        isFirstCycleRef.current = false;
+        setActiveSceneIndex(0);
+      } else {
+        isFirstCycleRef.current = false;
+        setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
+      }
+    }, delayMs);
     return () => clearTimeout(slideTimer);
   }, [activeSceneIndex, isHeroVisible]);
 
@@ -137,7 +157,7 @@ export default function Hero() {
                 key={`hero-bg-${scene.id}`}
                 src={scene.mobileBackdrop || scene.image}
                 alt=""
-                loading={idx === 0 ? 'eager' : 'lazy'}
+                loading={idx === 1 ? 'eager' : 'lazy'}
                 decoding="async"
                 sizes="100vw"
                 className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
@@ -179,9 +199,9 @@ export default function Hero() {
                     <img
                       src={scene.image}
                       alt={scene.caption}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      decoding={idx === 0 ? 'sync' : 'async'}
-                      fetchPriority={idx === 0 ? 'high' : 'low'}
+                      loading={idx === 1 ? 'eager' : 'lazy'}
+                      decoding={idx === 1 ? 'sync' : 'async'}
+                      fetchPriority={idx === 1 ? 'high' : 'low'}
                       sizes="(max-width: 767px) 512px, 860px"
                       style={scene.objectPosition ? { objectPosition: scene.objectPosition } : undefined}
                       className="w-full h-full object-cover object-center"
@@ -202,7 +222,7 @@ export default function Hero() {
                     <button
                       key={`dot-${scene.id}`}
                       type="button"
-                      onClick={() => setActiveSceneIndex(idx)}
+                      onClick={() => selectScene(idx)}
                       aria-label={`View ${scene.title}`}
                       className={`h-1.5 md:h-2 rounded-full transition-all duration-300 cursor-pointer ${
                         activeSceneIndex === idx
