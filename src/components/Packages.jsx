@@ -388,6 +388,11 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                       loading="lazy"
                       decoding="async"
                       sizes="(max-width: 640px) 50vw, 33vw"
+                      style={
+                        dest.id === 'kerala'
+                          ? { filter: 'brightness(1.08) contrast(1.05) saturate(1.08)' }
+                          : undefined
+                      }
                       className="w-full h-full object-cover object-center"
                       onError={(e) => {
                         if (dest.id === 'meghalaya') {
@@ -403,7 +408,13 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     />
 
                     {/* Soft Scrim for Text Legibility Without Darkening Photo */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent transition-opacity duration-300 group-hover:from-slate-950/75 pointer-events-none"></div>
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t to-transparent transition-opacity duration-300 pointer-events-none ${
+                        dest.id === 'kerala'
+                          ? 'from-slate-950/45 via-transparent group-hover:from-slate-950/55'
+                          : 'from-slate-950/65 via-slate-950/15 group-hover:from-slate-950/75'
+                      }`}
+                    ></div>
                   </>
                 )}
 

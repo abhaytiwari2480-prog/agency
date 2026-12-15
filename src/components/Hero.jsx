@@ -27,6 +27,8 @@ const HERO_SCENES = [
     image: '/hero-kerala-new.jpg',
     mobileBackdrop: '/hero-green-hill-standing.jpg',
     objectPosition: '50% 65%',
+    imageFilter: 'brightness(1.08) contrast(1.08) saturate(1.14)',
+    backdropFilter: 'brightness(1.07) contrast(1.04)',
     caption: 'Sunlit Varkala coastal cliffs, coconut palm groves, beachside cafes, and Arabian Sea waves in Kerala'
   },
   {
@@ -160,6 +162,7 @@ export default function Hero() {
                 loading={idx === 1 ? 'eager' : 'lazy'}
                 decoding="async"
                 sizes="100vw"
+                style={scene.backdropFilter ? { filter: scene.backdropFilter } : undefined}
                 className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                   activeSceneIndex === idx
                     ? 'opacity-100 z-10'
@@ -170,7 +173,11 @@ export default function Hero() {
           })}
 
           {/* Subtle ambient scrim so backdrop stays bright & airy while framing the center showcase box */}
-          <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none"></div>
+          <div
+            className={`absolute inset-0 z-10 pointer-events-none transition-colors duration-700 ${
+              currentScene.id === 'kerala' ? 'bg-slate-950/10' : 'bg-slate-950/20'
+            }`}
+          ></div>
           <div className="hidden md:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/25 via-transparent to-transparent z-10 pointer-events-none"></div>
           <div className="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
         </div>
@@ -203,15 +210,28 @@ export default function Hero() {
                       decoding={idx === 1 ? 'sync' : 'async'}
                       fetchPriority={idx === 1 ? 'high' : 'low'}
                       sizes="(max-width: 767px) 512px, 860px"
-                      style={scene.objectPosition ? { objectPosition: scene.objectPosition } : undefined}
+                      style={
+                        scene.objectPosition || scene.imageFilter
+                          ? {
+                              ...(scene.objectPosition ? { objectPosition: scene.objectPosition } : {}),
+                              ...(scene.imageFilter ? { filter: scene.imageFilter } : {}),
+                            }
+                          : undefined
+                      }
                       className="w-full h-full object-cover object-center"
                     />
                   </div>
                 ))}
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-24 md:h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent z-20 pointer-events-none" />
+              <div
+                className={`absolute inset-x-0 bottom-0 h-24 md:h-28 bg-gradient-to-t to-transparent z-20 pointer-events-none transition-colors duration-500 ${
+                  currentScene.id === 'kerala'
+                    ? 'from-slate-950/45 via-slate-950/10'
+                    : 'from-slate-950/75 via-slate-950/20'
+                }`}
+              />
               <div className="absolute bottom-3.5 left-4 right-4 md:bottom-5 md:left-6 md:right-6 z-30 flex items-end justify-between gap-2">
-                <h1 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-wide text-white drop-shadow-sm leading-none">
+                <h1 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] leading-none">
                   {currentScene.title}
                   <span className="sr-only">
                     {' '}— Aura Thrills Student Travel Marketplace &amp; Affordable College Trips in India
