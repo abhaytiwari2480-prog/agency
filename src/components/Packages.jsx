@@ -167,6 +167,9 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
                   Customize Any Package
                 </h2>
+                <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  Trip not listed on website? Customize for any destination.
+                </p>
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#0F172A] group-hover:bg-[#0369A1] text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
