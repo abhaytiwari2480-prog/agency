@@ -203,7 +203,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-indigo-600 group-hover:bg-indigo-700 text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
               <MessageCircle className="w-3.5 h-3.5" />
-              <span>Play &amp; Win</span>
+              <span>Play</span>
             </span>
           </a>
 
