@@ -200,7 +200,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                   Play Games with Your Group &amp; Win Extra Discounts!
                 </h2>
                 <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                  Book your slot token to unlock live group games &mdash; lead the scoreboard &amp; grab bonus discounts over student offers!
+                  Book your slot token to unlock live group games.
                 </p>
               </div>
             </div>
