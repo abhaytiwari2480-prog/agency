@@ -8,7 +8,8 @@ import {
   MessageCircle,
   SlidersHorizontal,
   Search,
-  X
+  X,
+  Gamepad2
 } from 'lucide-react';
 
 const PACKAGE_CATEGORY_TABS = [
@@ -119,8 +120,8 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative z-20">
         
-        {/* Minimalist Unified Utility Bar — Soft Restrained Color Accents (Sage Emerald + Coastal Sky) */}
-        <div className="mb-8 sm:mb-10 bg-white rounded-2xl border border-slate-200/85 shadow-[0_8px_28px_rgba(15,23,42,0.05)] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/75 overflow-hidden">
+        {/* Minimalist Unified Utility Bar — Soft Restrained Color Accents (Sage Emerald + Coastal Sky + Squad Arena Indigo) */}
+        <div className="mb-8 sm:mb-10 bg-white rounded-2xl border border-slate-200/85 shadow-[0_8px_28px_rgba(15,23,42,0.05)] grid grid-cols-1 md:grid-cols-2 overflow-hidden">
           
           {/* Action 1: Student Discount */}
           <a
@@ -129,7 +130,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-50/35 hover:bg-emerald-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
+            className="order-1 border-b md:border-r border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-50/35 hover:bg-emerald-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-emerald-100/80 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
@@ -154,7 +155,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           <button
             type="button"
             onClick={() => onOpenPlanner && onOpenPlanner()}
-            className="group px-4 py-3.5 sm:px-6 sm:py-4 bg-sky-50/35 hover:bg-sky-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer text-left"
+            className="order-3 md:order-2 md:border-b border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-sky-50/35 hover:bg-sky-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer text-left"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-sky-100/80 text-[#0369A1] border border-sky-200/60 flex items-center justify-center shrink-0 group-hover:bg-[#0369A1] group-hover:text-white group-hover:border-[#0369A1] transition-colors">
@@ -177,6 +178,37 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
               <span>Customize</span>
             </span>
           </button>
+
+          {/* Action 3: Booked Group Game Arena & Leaderboard Bonus Discount */}
+          <a
+            href={`https://wa.me/918446345207?text=${encodeURIComponent(
+              'Hello Aura Thrills! I want to play games with my group and win extra discounts!'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="order-2 md:order-3 md:col-span-2 border-b md:border-b-0 border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-indigo-50/35 hover:bg-indigo-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-indigo-100/80 text-indigo-700 border border-indigo-200/60 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors">
+                <Gamepad2 className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-indigo-700 block">
+                  Squad Game Arena &bull; After Slot Token
+                </span>
+                <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
+                  Play Games with Your Group &amp; Win Extra Discounts!
+                </h2>
+                <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  Book your slot token to unlock live group games &mdash; lead the scoreboard &amp; grab bonus discounts over student offers!
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-indigo-600 group-hover:bg-indigo-700 text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Play &amp; Win</span>
+            </span>
+          </a>
 
         </div>
 
