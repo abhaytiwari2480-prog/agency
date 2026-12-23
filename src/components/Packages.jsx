@@ -194,11 +194,8 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
               </div>
               <div className="min-w-0">
                 <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
-                  Play Games with Your Group &amp; Win Extra Discounts!
+                  Play Games and Win Extra Discount
                 </h2>
-                <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                  Book your slot token to unlock live group games.
-                </p>
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-indigo-600 group-hover:bg-indigo-700 text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
