@@ -138,7 +138,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-emerald-700 block">
-                  College &amp; Student Exclusive
+                  College &amp; Pass-out Students
                 </span>
                 <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
                   Get Extra Student Discount Up to ₹5,000
