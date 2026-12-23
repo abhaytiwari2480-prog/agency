@@ -193,9 +193,6 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                 <Gamepad2 className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-indigo-700 block">
-                  Squad Game Arena &bull; After Slot Token
-                </span>
                 <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
                   Play Games with Your Group &amp; Win Extra Discounts!
                 </h2>
