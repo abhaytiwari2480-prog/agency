@@ -130,7 +130,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="order-1 border-b md:border-r border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-50/35 hover:bg-emerald-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
+            className="border-b md:border-b-0 md:border-r border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-50/35 hover:bg-emerald-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-emerald-100/80 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
@@ -151,42 +151,14 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
             </span>
           </a>
 
-          {/* Action 2: Customize Any Package */}
-          <button
-            type="button"
-            onClick={() => onOpenPlanner && onOpenPlanner()}
-            className="order-3 md:order-2 md:border-b border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-sky-50/35 hover:bg-sky-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer text-left"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-sky-100/80 text-[#0369A1] border border-sky-200/60 flex items-center justify-center shrink-0 group-hover:bg-[#0369A1] group-hover:text-white group-hover:border-[#0369A1] transition-colors">
-                <Globe className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#0369A1] block">
-                  India &amp; Worldwide
-                </span>
-                <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
-                  Customize Any Package
-                </h2>
-                <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                  Trip not listed on website? Customize for any destination.
-                </p>
-              </div>
-            </div>
-            <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#0F172A] group-hover:bg-[#0369A1] text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
-              <SlidersHorizontal className="w-3 h-3" />
-              <span>Customize</span>
-            </span>
-          </button>
-
-          {/* Action 3: Booked Group Game Arena & Leaderboard Bonus Discount */}
+          {/* Action 2: Booked Group Game Arena & Leaderboard Bonus Discount */}
           <a
             href={`https://wa.me/918446345207?text=${encodeURIComponent(
               'Hello Aura Thrills! I want to play games with my group and win extra discounts!'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="order-2 md:order-3 md:col-span-2 border-b md:border-b-0 border-slate-200/75 group px-4 py-3.5 sm:px-6 sm:py-4 bg-indigo-50/35 hover:bg-indigo-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
+            className="group px-4 py-3.5 sm:px-6 sm:py-4 bg-indigo-50/35 hover:bg-indigo-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-indigo-100/80 text-indigo-700 border border-indigo-200/60 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors">
@@ -481,6 +453,36 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           })}
         </div>
         )}
+
+        {/* Customize Any Package Tab (Moved below Explore Destinations grid) */}
+        <div className="mt-6 sm:mt-8 bg-white rounded-2xl border border-slate-200/85 shadow-[0_8px_28px_rgba(15,23,42,0.05)] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => onOpenPlanner && onOpenPlanner()}
+            className="w-full group px-4 py-3.5 sm:px-6 sm:py-4 bg-sky-50/35 hover:bg-sky-50/75 transition-colors flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer text-left"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-sky-100/80 text-[#0369A1] border border-sky-200/60 flex items-center justify-center shrink-0 group-hover:bg-[#0369A1] group-hover:text-white group-hover:border-[#0369A1] transition-colors">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#0369A1] block">
+                  India &amp; Worldwide
+                </span>
+                <h2 className="font-sans text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug">
+                  Customize Any Package
+                </h2>
+                <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  Trip not listed on website? Customize for any destination.
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#0F172A] group-hover:bg-[#0369A1] text-white text-[11px] font-medium tracking-wide shadow-2xs transition-colors whitespace-nowrap">
+              <SlidersHorizontal className="w-3 h-3" />
+              <span>Customize</span>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );
