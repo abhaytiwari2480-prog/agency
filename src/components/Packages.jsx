@@ -473,7 +473,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                   Customize Any Package
                 </h2>
                 <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                  Trip not listed on website? Customize for any destination.
+                  All trip packages are customizable as per your need.
                 </p>
               </div>
             </div>
