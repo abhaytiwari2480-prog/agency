@@ -1,4 +1,4 @@
--- Aura Trills — Supabase Postgres Schema & Row-Level Security Policies
+-- Aora Thrills — Supabase Postgres Schema & Row-Level Security Policies
 -- Run this script once in Supabase Dashboard -> SQL Editor -> New Query -> Run
 
 -- 1. 15-Second Visitor Enquiry Popup

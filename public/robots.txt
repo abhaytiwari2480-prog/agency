@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aura-thrills.vercel.app/sitemap.xml
+Sitemap: https://aora-thrills.vercel.app/sitemap.xml
