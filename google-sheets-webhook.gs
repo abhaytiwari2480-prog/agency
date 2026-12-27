@@ -1,5 +1,5 @@
 /**
- * AuraGo — Live Google Sheets / Excel Auto-Sync Webhook
+ * AoraTake — Live Google Sheets / Excel Auto-Sync Webhook
  *
  * SETUP (1 Minute):
  * 1. Open https://sheets.new (creates a new Google Sheet, downloadable as .xlsx anytime).
@@ -41,7 +41,7 @@ function ensureSheetHeaders(sheet) {
 
 function doGet() {
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, message: 'AuraGo Google Sheet Webhook Active' }))
+    .createTextOutput(JSON.stringify({ ok: true, message: 'AoraTake Google Sheet Webhook Active' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 

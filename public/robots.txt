@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aurago-travel.vercel.app/sitemap.xml
+Sitemap: https://aoratake.vercel.app/sitemap.xml

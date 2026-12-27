@@ -3,7 +3,7 @@ import { ArrowRight, PhoneCall, Sparkles } from 'lucide-react';
 
 export default function FinalCTA({ onPlanJourney }) {
   const talkToExpertWhatsApp = `https://wa.me/918446345207?text=${encodeURIComponent(
-    'Hello AuraGo! I want to talk with you regarding a trip enquiry. Please share a good time or reply here.'
+    'Hello AoraTake! I want to talk with you regarding a trip enquiry. Please share a good time or reply here.'
   )}`;
 
   return (

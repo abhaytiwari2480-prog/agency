@@ -1,4 +1,4 @@
-// AuraGo LUXURY COLOR THEMES SPECIFICATION
+// AoraTake LUXURY COLOR THEMES SPECIFICATION
 // Curated for bright, luminous luxury with champagne gold accents and deep slate navy contrast
 // (NO heavy red/maroon; warm ivory, pure whites, champagne gold, and deep midnight slate)
 

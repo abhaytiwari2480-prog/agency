@@ -1,4 +1,4 @@
--- AuraGo — Supabase Postgres Schema & Row-Level Security Policies
+-- AoraTake — Supabase Postgres Schema & Row-Level Security Policies
 -- Run this script once in Supabase Dashboard -> SQL Editor -> New Query -> Run
 
 -- 1. 15-Second Visitor Enquiry Popup
