@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aora-thrills.vercel.app/sitemap.xml
+Sitemap: https://aurago-travel.vercel.app/sitemap.xml

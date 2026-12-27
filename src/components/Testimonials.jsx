@@ -58,7 +58,7 @@ export default function Testimonials() {
             .join('')
             .toUpperCase(),
           location: 'Verified Traveler',
-          trip: r.destination || 'Aora Thrills Trip',
+          trip: r.destination || 'AuraGo Trip',
           rating: Number(r.rating) || 5,
           quote: r.comment
         }));
@@ -222,10 +222,10 @@ export default function Testimonials() {
                     TRAVELER VOICE
                   </div>
                   <h3 className="font-serif text-2xl font-bold text-[#121F2B]">
-                    Share Your Aora Thrills Experience
+                    Share Your AuraGo Experience
                   </h3>
                   <p className="text-xs text-[#121F2B]/70 mt-1">
-                    Tell fellow travelers how your trip or trek went with Aora Thrills.
+                    Tell fellow travelers how your trip or trek went with AuraGo.
                   </p>
                 </div>
 

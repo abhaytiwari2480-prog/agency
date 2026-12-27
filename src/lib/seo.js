@@ -1,9 +1,9 @@
-export const SITE_URL = 'https://aora-thrills.vercel.app';
+export const SITE_URL = 'https://aurago-travel.vercel.app';
 
-export const DEFAULT_TITLE = 'Aora Thrills | Student Travel Agency';
+export const DEFAULT_TITLE = 'AuraGo | Student Travel Agency';
 
 export const DEFAULT_DESCRIPTION =
-  'Aora Thrills is a trusted student travel agency and student travel marketplace connecting college students with verified operators for affordable student trips, college trips in India, trekking packages, and budget travel packages.';
+  'AuraGo is a trusted student travel agency and student travel marketplace connecting college students with verified operators for affordable student trips, college trips in India, trekking packages, and budget travel packages.';
 
 export const DEFAULT_IMAGE = `${SITE_URL}/hero-manali-new.jpg`;
 
@@ -14,27 +14,27 @@ const SECTION_SEO = {
     canonical: `${SITE_URL}/`,
   },
   packages: {
-    title: 'Budget Travel Packages & Affordable Student Trips | Aora Thrills',
+    title: 'Budget Travel Packages & Affordable Student Trips | AuraGo',
     description:
-      'Explore affordable student trips, college trips in India, and budget travel packages across Manali, Spiti, Ladakh, Goa, and Kerala on the Aora Thrills student travel marketplace.',
+      'Explore affordable student trips, college trips in India, and budget travel packages across Manali, Spiti, Ladakh, Goa, and Kerala on the AuraGo student travel marketplace.',
     canonical: `${SITE_URL}/`,
   },
   'treks-camping': {
-    title: 'Trekking Packages & Himalayan Student Camps | Aora Thrills',
+    title: 'Trekking Packages & Himalayan Student Camps | AuraGo',
     description:
-      'Discover guided Himalayan trekking packages and college camping adventures including Hampta Pass, Kedarkantha, Chopta Tungnath, and Triund via Aora Thrills.',
+      'Discover guided Himalayan trekking packages and college camping adventures including Hampta Pass, Kedarkantha, Chopta Tungnath, and Triund via AuraGo.',
     canonical: `${SITE_URL}/`,
   },
   about: {
-    title: 'Student Trip Memories & Himalayan Adventures | Aora Thrills',
+    title: 'Student Trip Memories & Himalayan Adventures | AuraGo',
     description:
-      'Browse real student travel moments and Himalayan expeditions organized through Aora Thrills and trusted partner agencies across India.',
+      'Browse real student travel moments and Himalayan expeditions organized through AuraGo and trusted partner agencies across India.',
     canonical: `${SITE_URL}/`,
   },
   feedback: {
-    title: 'Student Reviews & College Trip Stories | Aora Thrills',
+    title: 'Student Reviews & College Trip Stories | AuraGo',
     description:
-      'Read honest experiences from Indian college students and travelers who explored India with affordable student trips and trekking packages from Aora Thrills.',
+      'Read honest experiences from Indian college students and travelers who explored India with affordable student trips and trekking packages from AuraGo.',
     canonical: `${SITE_URL}/`,
   },
 };
@@ -91,12 +91,12 @@ export function buildSeoPayload({
       : '';
     const title = `${selectedPackage.name}${
       selectedPackage.duration ? ` (${selectedPackage.duration})` : ''
-    } | Aora Thrills`;
+    } | AuraGo`;
     const baseDesc =
       selectedPackage.shortDescription ||
       selectedPackage.tagline ||
-      `Book ${selectedPackage.name} college & student trip package with Aora Thrills.`;
-    const suffix = priceText ? ` ${priceText} per person on Aora Thrills.` : '';
+      `Book ${selectedPackage.name} college & student trip package with AuraGo.`;
+    const suffix = priceText ? ` ${priceText} per person on AuraGo.` : '';
     return {
       title,
       description: truncateDescription(`${baseDesc}${suffix}`),
@@ -113,14 +113,14 @@ export function buildSeoPayload({
         `${selectedDestination.name} ${selectedDestination.headline || ''}`
       );
     const label = isTrek ? 'Trekking Packages' : 'Affordable Student Trips & Packages';
-    const title = `${selectedDestination.name} ${label} | Aora Thrills`;
+    const title = `${selectedDestination.name} ${label} | AuraGo`;
     const priceText = selectedDestination.startingPriceINR
       ? ` Starting ₹${Number(selectedDestination.startingPriceINR).toLocaleString('en-IN')}.`
       : '';
     const descSource =
       selectedDestination.tagline ||
       selectedDestination.description ||
-      `Explore ${selectedDestination.name} college trips and budget travel packages with Aora Thrills.`;
+      `Explore ${selectedDestination.name} college trips and budget travel packages with AuraGo.`;
     return {
       title,
       description: truncateDescription(`${descSource}${priceText}`),
@@ -132,7 +132,7 @@ export function buildSeoPayload({
 
   if (selectedArticle) {
     return {
-      title: `${selectedArticle.title} | Aora Thrills Journal`,
+      title: `${selectedArticle.title} | AuraGo Journal`,
       description: truncateDescription(selectedArticle.subtitle || DEFAULT_DESCRIPTION),
       canonical: `${SITE_URL}/`,
       image: toAbsoluteUrl(selectedArticle.image),

@@ -49,7 +49,7 @@ export default function TrustAndApproach({ onOpenPlanner }) {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-emerald-900/10 bg-slate-900 aspect-[4/3] sm:aspect-[16/11]">
                 <img
                   src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=85"
-                  alt="Young travelers camping in the Himalayas with Aora Thrills"
+                  alt="Young travelers camping in the Himalayas with AuraGo"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />

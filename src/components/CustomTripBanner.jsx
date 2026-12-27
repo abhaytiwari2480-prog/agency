@@ -36,7 +36,7 @@ export default function CustomTripBanner({ onOpenPlanner, onTalkToExpert }) {
 
             {/* Explanatory Paragraph in Clean, Luxury English */}
             <p className="mt-3 sm:mt-4 text-white/85 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed">
-              Even if your dream destination or package isn’t listed on our website — <strong className="text-white font-semibold">every journey at Aora Thrills is 100% tailor-made</strong>. Wherever you wish to explore across India or worldwide, our specialists design and coordinate the complete expedition tailored to your dates, private stays, and preferences.
+              Even if your dream destination or package isn’t listed on our website — <strong className="text-white font-semibold">every journey at AuraGo is 100% tailor-made</strong>. Wherever you wish to explore across India or worldwide, our specialists design and coordinate the complete expedition tailored to your dates, private stays, and preferences.
             </p>
 
             {/* 3 Value Highlights Strip */}

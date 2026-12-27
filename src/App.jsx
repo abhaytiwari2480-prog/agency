@@ -270,7 +270,7 @@ export default function App() {
       {/* 11. Always-Visible Floating WhatsApp Chat Button with Pulse Animation */}
       <WhatsAppFloatingButton
         phoneNumber="918446345207"
-        defaultMessage="Hello Aora Thrills! I am exploring your website and want to plan a trip. Please share your package options and details."
+        defaultMessage="Hello AuraGo! I am exploring your website and want to plan a trip. Please share your package options and details."
       />
 
       {/* INTERACTIVE MODALS (Code-split & lazy-loaded on demand) */}

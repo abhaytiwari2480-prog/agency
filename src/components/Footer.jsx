@@ -10,17 +10,17 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
           <div className="flex items-center space-x-3">
             <div className="w-11 h-11 rounded-full border border-black overflow-hidden flex items-center justify-center bg-white shadow-sm p-1.5 shrink-0">
               <img
-                src="/aora-thrills-emblem.png"
-                alt="Aora Thrills Logo"
+                src="/aurago-emblem.png"
+                alt="AuraGo Logo"
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col leading-none">
               <span
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                className="tracking-[0.12em] text-lg sm:text-xl font-bold uppercase text-[#070B14]"
+                className="tracking-[0.06em] text-lg sm:text-xl font-bold text-[#070B14]"
               >
-                AORA THRILLS
+                AuraGo
               </span>
               <span className="text-[8px] tracking-[0.24em] uppercase text-[#7A1E2E] font-bold mt-1">
                 CURATED EXPEDITIONS
@@ -107,7 +107,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
               <li>
                 <a
                   href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                    'Hello Aora Thrills! I am exploring your website and want to plan a trip.'
+                    'Hello AuraGo! I am exploring your website and want to plan a trip.'
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -123,7 +123,7 @@ export default function Footer({ onNavigate, onOpenPlanner }) {
 
         {/* Clean Minimal Bottom Copyright */}
         <div className="text-center text-xs text-slate-500">
-          © 2026 Aora Thrills. All rights reserved.
+          © 2026 AuraGo. All rights reserved.
         </div>
       </div>
     </footer>

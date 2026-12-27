@@ -126,7 +126,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           {/* Action 1: Student Discount */}
           <a
             href={`https://wa.me/918446345207?text=${encodeURIComponent(
-              'Hello Aora Thrills! I want to know more about the Student Discount on your packages.'
+              'Hello AuraGo! I want to know more about the Student Discount on your packages.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -154,7 +154,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
           {/* Action 2: Booked Group Game Arena & Leaderboard Bonus Discount */}
           <a
             href={`https://wa.me/918446345207?text=${encodeURIComponent(
-              'Hello Aora Thrills! I want to play games with my group and win extra discounts!'
+              'Hello AuraGo! I want to play games with my group and win extra discounts!'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -247,7 +247,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                     <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100">
                       <a
                         href={`https://wa.me/918446345207?text=${encodeURIComponent(
-                          `Hello Aora Thrills! I would like to enquire about the ${item.title} (₹${item.priceINR.toLocaleString('en-IN')}) package.`
+                          `Hello AuraGo! I would like to enquire about the ${item.title} (₹${item.priceINR.toLocaleString('en-IN')}) package.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
