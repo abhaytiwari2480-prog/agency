@@ -1,7 +1,6 @@
 export const SITE_URL = 'https://aora-thrills.vercel.app';
 
-export const DEFAULT_TITLE =
-  'Aora Thrills | Student Travel Marketplace & Affordable College Trips in India';
+export const DEFAULT_TITLE = 'Aora Thrills | Student Travel Agency';
 
 export const DEFAULT_DESCRIPTION =
   'Aora Thrills is a trusted student travel agency and student travel marketplace connecting college students with verified operators for affordable student trips, college trips in India, trekking packages, and budget travel packages.';
